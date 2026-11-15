@@ -23,6 +23,12 @@ FD 2 枚と LOADLIN.X からも起動。512 バイトセクターの SCSI ID 0 �
 - BusyBox と uClibc-ng は 68000 / noMMU / bFLT 用にビルド。
 - 最初の rootfs はカーネル内蔵 initramfs。Linux の SCSI / FS は後続段階。
 
+## Debian Ports（準備中）
+
+68060・MMUあり・140MiB構成向けに、[Debian Ports m68kのstage1 rootfs](docs/debian/README.md)を準備中。
+署名・ハッシュ検証済みパッケージを展開した段階で、Debianの起動成功や設定済みminbaseはまだ主張しない。
+既存のMC68000 noMMU構成とは別の実験。
+
 ## ビルド
 
 macOS から Docker の Linux 環境を使用する。Linux ソースは大文字小文字を

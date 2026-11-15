@@ -1,2 +1,7 @@
 # Serial logs preserve raw CRLF and the trailing space in the shell prompt.
 logs/*.log -text whitespace=-blank-at-eol,cr-at-eol
+
+# Preserve exact readelf and gpgv output for Debian stage1 evidence.
+docs/debian/dash-elf.txt -text whitespace=-blank-at-eol
+docs/debian/loader-elf.txt -text whitespace=-blank-at-eol
+logs/debian/stage1-signature.log -text whitespace=-blank-at-eol,cr-at-eol

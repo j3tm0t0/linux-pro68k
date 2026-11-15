@@ -1,0 +1,148 @@
+{
+  "architecture": "m68k",
+  "variant": "stage1",
+  "authentication": {
+    "archive": "https://deb.debian.org/debian-ports",
+    "suite": "unstable",
+    "codename": "sid",
+    "date": "Sun, 15 Nov 2026 12:22:55 +0000",
+    "valid_until": "Sun, 22 Nov 2026 12:22:55 +0000",
+    "inrelease_sha256": "58ac3288b4c9b185fe6245530bd571bc2a1ad887beb37e9f2c7a51ff120c2b49",
+    "release_sha256": "00c54e0ac0488d67d9516fa731997d32e4c8a0ecb77f9fd46f54a3c73f0e3b03",
+    "validated_signing_fingerprints": [
+      "5FFACC4B97F15BF3636639EBC6894E6BB25B9C99"
+    ],
+    "keyring_sha256": "7d5da83561d53da68cc44141fc34fba1c174ce073f379576091a8d9ea21bf793",
+    "keyring_package_version": "2026.02.04~deb13u1",
+    "indexes": [
+      {
+        "architecture": "m68k",
+        "release_path": "main/binary-m68k/Packages.xz",
+        "url": "https://deb.debian.org/debian-ports/dists/unstable/main/binary-m68k/by-hash/SHA256/70c71a8fc8eea9d0635976d81fb8f6bd3d3c5510aaaa729505d7044e02f22775",
+        "sha256": "70c71a8fc8eea9d0635976d81fb8f6bd3d3c5510aaaa729505d7044e02f22775",
+        "bytes": 16139372,
+        "local_path": "Packages-m68k.xz"
+      },
+      {
+        "architecture": "all",
+        "release_path": "main/binary-all/Packages.xz",
+        "url": "https://deb.debian.org/debian-ports/dists/unstable/main/binary-all/by-hash/SHA256/8b1dfd3ff18ac76e2a151d3c4587e83eab2a8aaf360c1fb2f89153df0683add8",
+        "sha256": "8b1dfd3ff18ac76e2a151d3c4587e83eab2a8aaf360c1fb2f89153df0683add8",
+        "bytes": 11051508,
+        "local_path": "Packages-all.xz"
+      }
+    ]
+  },
+  "roots": [
+    "dash",
+    "base-files"
+  ],
+  "packages": [
+    {
+      "Package": "base-files",
+      "Version": "14.2",
+      "Architecture": "m68k",
+      "Pre-Depends": "awk",
+      "Provides": "base, usr-is-merged",
+      "Filename": "pool-m68k/main/b/base-files/base-files_14.2_m68k.deb",
+      "Size": "87920",
+      "SHA256": "6c830ddfd70da10838288a4cdc28c7da554c197a721e43198cb58240012a8053",
+      "Installed-Size": "499",
+      "Essential": "yes",
+      "Priority": "required"
+    },
+    {
+      "Package": "dash",
+      "Version": "0.5.12-12",
+      "Architecture": "m68k",
+      "Depends": "debianutils (>= 5.6-0.1)",
+      "Pre-Depends": "libc6 (>= 2.38)",
+      "Filename": "pool-m68k/main/d/dash/dash_0.5.12-12_m68k.deb",
+      "Size": "90716",
+      "SHA256": "8628c63f49017fffd2d7524554e8cd323a91ed0fe7e57423bece20266b080f58",
+      "Installed-Size": "186",
+      "Essential": "yes",
+      "Priority": "required"
+    },
+    {
+      "Package": "debianutils",
+      "Version": "5.24",
+      "Architecture": "m68k",
+      "Pre-Depends": "libc6 (>= 2.38)",
+      "Filename": "pool-m68k/main/d/debianutils/debianutils_5.24_m68k.deb",
+      "Size": "91584",
+      "SHA256": "18f74e33ab8e57e28670d0e92e23ba5e282aea1be671a1f7fa0cf2d2bb75a4b5",
+      "Installed-Size": "205",
+      "Essential": "yes",
+      "Priority": "required"
+    },
+    {
+      "Package": "gcc-16-base",
+      "Version": "16.2.0-3",
+      "Architecture": "m68k",
+      "Filename": "pool-m68k/main/g/gcc-16/gcc-16-base_16.2.0-3_m68k.deb",
+      "Size": "38768",
+      "SHA256": "383d34360375f477783f510b78c13ad4bdba3533b3a919c67ef511acb61ac3d2",
+      "Installed-Size": "106",
+      "Priority": "optional",
+      "Source": "gcc-16"
+    },
+    {
+      "Package": "libc-gconv-modules-extra",
+      "Version": "2.43-7",
+      "Architecture": "m68k",
+      "Filename": "pool-m68k/main/g/glibc/libc-gconv-modules-extra_2.43-7_m68k.deb",
+      "Size": "1054348",
+      "SHA256": "00cd2baea62ea500b42e09417ad90c6b8e9c65bb46d1bfbfe93edee40fde7af9",
+      "Installed-Size": "5962",
+      "Priority": "optional",
+      "Source": "glibc"
+    },
+    {
+      "Package": "libc6",
+      "Version": "2.43-7",
+      "Architecture": "m68k",
+      "Depends": "libgcc-s2, libc-gconv-modules-extra (= 2.43-7)",
+      "Filename": "pool-m68k/main/g/glibc/libc6_2.43-7_m68k.deb",
+      "Size": "1246040",
+      "SHA256": "1124ebf417391d1b0306b541f626537f46d819450634aab192a22b21bc48dc30",
+      "Installed-Size": "3245",
+      "Priority": "optional",
+      "Source": "glibc"
+    },
+    {
+      "Package": "libgcc-s2",
+      "Version": "16.2.0-3",
+      "Architecture": "m68k",
+      "Depends": "gcc-16-base (= 16.2.0-3), libc6 (>= 2.35)",
+      "Provides": "libgcc2 (= 1:16.2.0-3)",
+      "Filename": "pool-m68k/main/g/gcc-16/libgcc-s2_16.2.0-3_m68k.deb",
+      "Size": "30428",
+      "SHA256": "d1caf4caf1b426571a7baaea7cc474c1e54bec8b6833a568e10d31b52861685d",
+      "Installed-Size": "91",
+      "Priority": "optional",
+      "Source": "gcc-16"
+    },
+    {
+      "Package": "mawk",
+      "Version": "1.3.4.20260302-2",
+      "Architecture": "m68k",
+      "Depends": "libc6 (>= 2.43)",
+      "Provides": "awk",
+      "Filename": "pool-m68k/main/m/mawk/mawk_1.3.4.20260302-2_m68k.deb",
+      "Size": "123776",
+      "SHA256": "c1144e19281449d971e8d163b7250b476987a6d98362d17d6a3bf5e518ea8b66",
+      "Installed-Size": "270",
+      "Priority": "required"
+    }
+  ],
+  "local_bootstrap_overrides": [
+    "merged-/usr bin/sbin/lib symlinks",
+    "/bin/sh -> dash",
+    "/dev/console and /dev/null",
+    "/init validation script",
+    "/tmp mode 1777"
+  ],
+  "package_state": "authenticated payloads extracted; maintainer scripts not executed; dpkg not configured",
+  "boot_status": "not yet executed on target"
+}

@@ -1,0 +1,32 @@
+{
+  "archive": "https://deb.debian.org/debian-ports",
+  "suite": "unstable",
+  "codename": "sid",
+  "date": "Sun, 15 Nov 2026 12:22:55 +0000",
+  "valid_until": "Sun, 22 Nov 2026 12:22:55 +0000",
+  "inrelease_sha256": "58ac3288b4c9b185fe6245530bd571bc2a1ad887beb37e9f2c7a51ff120c2b49",
+  "release_sha256": "00c54e0ac0488d67d9516fa731997d32e4c8a0ecb77f9fd46f54a3c73f0e3b03",
+  "validated_signing_fingerprints": [
+    "5FFACC4B97F15BF3636639EBC6894E6BB25B9C99"
+  ],
+  "keyring_sha256": "7d5da83561d53da68cc44141fc34fba1c174ce073f379576091a8d9ea21bf793",
+  "keyring_package_version": "2026.02.04~deb13u1",
+  "indexes": [
+    {
+      "architecture": "m68k",
+      "release_path": "main/binary-m68k/Packages.xz",
+      "url": "https://deb.debian.org/debian-ports/dists/unstable/main/binary-m68k/by-hash/SHA256/70c71a8fc8eea9d0635976d81fb8f6bd3d3c5510aaaa729505d7044e02f22775",
+      "sha256": "70c71a8fc8eea9d0635976d81fb8f6bd3d3c5510aaaa729505d7044e02f22775",
+      "bytes": 16139372,
+      "local_path": "Packages-m68k.xz"
+    },
+    {
+      "architecture": "all",
+      "release_path": "main/binary-all/Packages.xz",
+      "url": "https://deb.debian.org/debian-ports/dists/unstable/main/binary-all/by-hash/SHA256/8b1dfd3ff18ac76e2a151d3c4587e83eab2a8aaf360c1fb2f89153df0683add8",
+      "sha256": "8b1dfd3ff18ac76e2a151d3c4587e83eab2a8aaf360c1fb2f89153df0683add8",
+      "bytes": 11051508,
+      "local_path": "Packages-all.xz"
+    }
+  ]
+}

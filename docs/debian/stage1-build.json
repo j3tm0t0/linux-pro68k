@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-16",
+  "issue": 43,
+  "stage": "authenticated Debian Ports m68k payload rootfs; target execution pending",
+  "packages": 8,
+  "package_versions": {
+    "base-files": "14.2",
+    "dash": "0.5.12-12",
+    "debianutils": "5.24",
+    "gcc-16-base": "16.2.0-3",
+    "libc-gconv-modules-extra": "2.43-7",
+    "libc6": "2.43-7",
+    "libgcc-s2": "16.2.0-3",
+    "mawk": "1.3.4.20260302-2"
+  },
+  "signature_fingerprints": [
+    "5FFACC4B97F15BF3636639EBC6894E6BB25B9C99"
+  ],
+  "inrelease_sha256": "58ac3288b4c9b185fe6245530bd571bc2a1ad887beb37e9f2c7a51ff120c2b49",
+  "valid_until": "Sun, 22 Nov 2026 12:22:55 +0000",
+  "kernel_requirements": [
+    "MMU",
+    "BINFMT_ELF",
+    "BINFMT_SCRIPT",
+    "BLK_DEV_INITRD / initramfs",
+    "DEVTMPFS or embedded console node",
+    "FUTEX and m68k TLS for glibc as required"
+  ],
+  "elf": {
+    "class": "ELF32",
+    "byte_order": "big endian",
+    "machine": "EM_68K (readelf displays MC68000; not proof of 68000 instruction compatibility)",
+    "dash_type": "ET_DYN PIE",
+    "interpreter": "/lib/ld.so.1",
+    "load_alignment": "0x2000"
+  },
+  "artifacts": {
+    "debian-stage1.cpio": {
+      "bytes": 10117120,
+      "sha256": "e61478435afce1015f85fe8344327bec4d392a753077bdc8f581c9936a641587"
+    },
+    "debian-stage1.cpio.gz": {
+      "bytes": 4629964,
+      "sha256": "e1b9dd2ca39bac02976bf6e2aac9722eba3bfea6bd3b9711e5ac90d7ea80cc8f"
+    }
+  },
+  "not_claimed": [
+    "Debian stable release architecture",
+    "configured dpkg installation",
+    "minbase second stage",
+    "XEiJ execution",
+    "physical machine execution"
+  ],
+  "checks": [
+    "InRelease gpgv signature and archive identity",
+    "Release Date / Valid-Until",
+    "m68k and all Packages.xz SHA256 / sizes",
+    "8 .deb SHA256 / sizes / control identity",
+    "ELF32 big-endian interpreter and PT_LOAD inspection",
+    "tampered InRelease rejected",
+    "wrong .deb SHA256 rejected before replacing final file",
+    "pack-rootfs.sh reproduces existing cpio and gzip byte-for-byte",
+    "Python compile / Bash and sh syntax"
+  ],
+  "scripts": {
+    "scripts/debian/prepare-rootfs.py": "7800b4d62e9647c31726309e97ea2ca47378ce335cfbcc2f63e0e912cb2711f5",
+    "scripts/debian/pack-rootfs.sh": "0c4ccb68db8d228a97d198e0fff4e9b44402ed97793969fe4a7a1e690e60b676",
+    "scripts/setup-debian-rootfs.sh": "81c6bd8fef2b3a50482cb876647ad9959dfc13afe4ed1e7b2214dbdecf000f7b",
+    "docker/debian-rootfs.Dockerfile": "edf01d277935d3606afcf79d3e0b1057f627bf451bf712d87691aa31ac391708"
+  },
+  "review_whitespace_validation": {
+    "original_check": "git diff --check (working-tree-only before adding generated files)",
+    "original_limitation": "The initial working-tree check did not cover untracked raw output; main...fc259db returned exit 2 during review.",
+    "initial_pr_head": "fc259db6b7eac5503f648ccf8b45a40a1f1be878",
+    "initial_full_diff_exit_code": 2,
+    "resolution": "Exact raw output preserved; .gitattributes allows trailing whitespace only for the two readelf files and the gpgv signature log.",
+    "final_command": "git diff --check main...HEAD",
+    "main_at_validation": "2c3ca88a60230b4659230c5077a76986d36c6b9f",
+    "final_exit_code": 0,
+    "raw_output_sha256": {
+      "docs/debian/dash-elf.txt": "963e853bc1f0900c506a6be585efdf36114d6582c2b90fb184d54dc3cd30179b",
+      "docs/debian/loader-elf.txt": "bd823a28dc7e7eaff864b3576764d386df19416d0a1868e5e20e3e88d0e4b7c1",
+      "logs/debian/stage1-signature.log": "ba4f84edfaea94da35d66c33a5208bb37d4f6ffe673acdd8bed6489d98bd6580"
+    }
+  },
+  "source_metadata_sync": {
+    "method": "Read Source control field from the already authenticated .deb archives and recheck each SHA256.",
+    "added": {
+      "gcc-16-base": "gcc-16",
+      "libc-gconv-modules-extra": "glibc",
+      "libc6": "glibc",
+      "libgcc-s2": "gcc-16"
+    },
+    "rootfs_payload_changed": false
+  }
+}
