@@ -1,0 +1,18 @@
+{
+  "case": "boot",
+  "entry": "ROM -> SCSI0 standalone IPL -> relocated 68060 stage2 -> normal MMU Linux -> Debian stage1",
+  "CPU": "MC68060",
+  "MHz": 75,
+  "base_MiB": 12,
+  "local_MiB": 128,
+  "serial": "SCC-A 78125 8N1",
+  "samples": 1,
+  "media_sha256": "74e70a6b972ec1229656d1f3e1f418e85977ce5fb4d4fb3e34fcd174c85ee7c1",
+  "RAM_injection": false,
+  "Human68k": false,
+  "FD": false,
+  "HFS": false,
+  "result": "Debian loader + dash fork/wait + UART arithmetic/mawk PASS",
+  "power_to_prompt_host_seconds": 24.458551708,
+  "timing": "host monotonic wall clock; power request through 100ms polling agent to observed # prompt; one sample"
+}

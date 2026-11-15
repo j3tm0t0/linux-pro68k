@@ -22,27 +22,49 @@ public class BootAgent {
    System.out.println("BOOT bytes="+b.length+" address="+a[2]+" emulated_ps="+get(cpu,"mpuClockTime")+" MHz="+get(cpu,"mpuClockMHz")+" MPU="+get(cpu,"currentMPU"));
    cpu.getMethod("mpuStart").invoke(null);
   }else if(a[0].equals("linuxmmu")){
+   byte[] kernel=Files.readAllBytes(Path.of(a[1]));int end=Integer.decode(a[2]);
+   final int stubAddress=0x300000, stackTop=0x3f0000;
+   byte[] stub=Files.readAllBytes(Path.of(a[4]));
+   if(end<0x1000 || kernel.length>end-0x1000 || (long)end+4096>stubAddress || stub.length>0x10000)
+    throw new IllegalArgumentException("kernel/bootinfo overlaps reserved bootstrap/stack area; use an external initrd");
+   byte[] initrd=a.length>6?Files.readAllBytes(Path.of(a[6])):null;
+   byte[] local=null;
+   final int initrdPhysical=0x14000000, localBase=0x10000000;
+   if(initrd!=null){
+    local=(byte[])get(cpu,"busLocalMemoryArray");
+    if(!a[5].equals("local128") || local.length<0x08000000 || initrd.length==0 || initrd.length>0x04000000)
+     throw new IllegalArgumentException("external initrd requires 128MiB local RAM and size <=64MiB");
+   }
    cpu.getMethod("mpuStop",String.class).invoke(null,(Object)null);
    Class.forName("xeij.MC68060").getMethod("mmuReset").invoke(null);
-   byte[] kernel=Files.readAllBytes(Path.of(a[1]));int end=Integer.decode(a[2]);
    Arrays.fill(m,0x1000,end+4096,(byte)0);System.arraycopy(kernel,0,m,0x1000,kernel.length);
    var records=java.nio.ByteBuffer.wrap(m).order(java.nio.ByteOrder.BIG_ENDIAN);records.position(end);
    int type=Integer.decode(a[3]);
    for(int[] r:new int[][]{{1,15},{2,type},{3,type==8?8:0},{4,type}}){records.putShort((short)r[0]);records.putShort((short)8);records.putInt(r[1]);}
    records.putShort((short)5);records.putShort((short)12);records.putInt(0);records.putInt(0xc00000);
    if(a.length>5 && a[5].equals("local128")){records.putShort((short)5);records.putShort((short)12);records.putInt(0x10000000);records.putInt(0x08000000);}
+   if(initrd!=null){
+    System.arraycopy(initrd,0,local,initrdPhysical-localBase,initrd.length);
+    records.putShort((short)6);records.putShort((short)12);records.putInt(initrdPhysical);records.putInt(initrd.length);
+   }
    byte[] line="console=ttyX0,78125 loglevel=8 rdinit=/init\0".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
    int size=(line.length+7)&~3;records.putShort((short)7);records.putShort((short)size);records.put(line);records.position(records.position()+size-4-line.length);
    records.putShort((short)0);records.putShort((short)4);
-   byte[] stub=Files.readAllBytes(Path.of(a[4]));System.arraycopy(stub,0,m,0x300000,stub.length);
+   System.arraycopy(stub,0,m,stubAddress,stub.length);
    set("regSRS",0x2000);set("regSRI",0x700);set("regSRT1",0);set("regSRM",0);set("regCCR",0);set("mpuVBR",0);
-   ((int[])get(cpu,"regRn"))[15]=0x3f0000;set("regPC",0x300000);
-   System.out.println("MMUBOOT bytes="+kernel.length+" bootinfo="+Integer.toHexString(end)+" type="+type+" MHz="+get(cpu,"mpuClockMHz")+" MPU="+get(cpu,"currentMPU"));
+   ((int[])get(cpu,"regRn"))[15]=stackTop;set("regPC",stubAddress);
+   System.out.println("MMUBOOT bytes="+kernel.length+" bootinfo="+Integer.toHexString(end)+" type="+type+" MHz="+get(cpu,"mpuClockMHz")+" MPU="+get(cpu,"currentMPU")+" initrd="+(initrd==null?"none":Integer.toHexString(initrdPhysical)+":"+initrd.length));
    cpu.getMethod("mpuStart").invoke(null);
+  }else if(a[0].equals("quit")){
+   cpu.getField("prgTiniLog").setBoolean(null,true);
+   cpu.getMethod("prgTini").invoke(null);
   }else if(a[0].equals("mmustatus")){
    Class<?> mmu=Class.forName("xeij.MC68060");
    for(String f:new String[]{"mmuTCR","mmuEnabled","mmuSRP","mmuURP"})System.out.println(f+"="+get(mmu,f));
    System.out.println("CPU="+get(cpu,"currentMPU")+" MHz="+get(cpu,"mpuClockMHz")+" FPU="+get(cpu,"currentOnchipFPU"));
+   System.out.println("RAM base="+get(mem,"mmrMemorySizeCurrent")+" local="+get(cpu,"busLocalMemorySize")+" mappedStart="+get(cpu,"busExMemoryStart")+" mappedBytes="+get(cpu,"busExMemorySize"));
+   Class<?> crt=Class.forName("xeij.CRTC");
+   System.out.println("DISPLAY panel="+get(cpu,"pnlScreenWidth")+"x"+get(cpu,"pnlScreenHeight")+" columnTicks="+get(crt,"crtColumnTime")+" totalColumns="+get(crt,"crtHTotalColumn")+" timerHz="+get(cpu,"TMR_FREQ"));
   }else if(a[0].equals("keytap")){
    int scan=Integer.decode(a[1]);Class<?> keyboard=Class.forName("xeij.Keyboard");
    keyboard.getMethod("kbdCommandPress",int.class).invoke(null,scan);

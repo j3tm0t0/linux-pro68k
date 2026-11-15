@@ -1,0 +1,24 @@
+{
+  "media_sha256_before_after": "74e70a6b972ec1229656d1f3e1f418e85977ce5fb4d4fb3e34fcd174c85ee7c1",
+  "inputs_restored": true,
+  "tests": [
+    {
+      "case": "kernel/bootinfo overlaps reserved layout",
+      "exit": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nAssertionError: kernel/bootinfo exceeds supported low-RAM layout\n",
+      "media_unchanged": true
+    },
+    {
+      "case": "empty external initrd",
+      "exit": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nAssertionError\n",
+      "media_unchanged": true
+    },
+    {
+      "case": "existing output disk cannot be replaced",
+      "exit": 2,
+      "stderr": "usage: make-standalone-media.py [-h] --ipl IPL --kernel KERNEL --output OUTPUT\n                                [--size-mib SIZE_MIB]\nmake-standalone-media.py: error: output or manifest exists; choose a new path (no in-place install)\n",
+      "media_unchanged": true
+    }
+  ]
+}

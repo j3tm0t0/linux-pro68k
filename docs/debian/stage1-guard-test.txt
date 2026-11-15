@@ -1,0 +1,1 @@
+PASS: overlap rejected before mutation; live Debian guest remains responsive

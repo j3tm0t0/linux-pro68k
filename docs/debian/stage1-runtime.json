@@ -1,0 +1,31 @@
+{
+  "CPU": "MC68060",
+  "MHz": 75,
+  "CONFIG_MMU": true,
+  "base_RAM_MiB": 12,
+  "local_RAM_MiB": 128,
+  "rootfs": "Debian Ports unstable stage1 package payload; not a configured minbase install",
+  "glibc": "2.43-7",
+  "init": "Debian dash script -> Debian interactive dash",
+  "entry_route": "debugger RAM load + standard BI_RAMDISK external gzip initrd at 0x14000000",
+  "tests": [
+    "all Debian init/loader/fork/wait markers",
+    "DEBIAN_RX_ARITH=42",
+    "DEBIAN_FILE=data",
+    "DEBIAN_MAWK=42"
+  ],
+  "sha256": {
+    "linux-mmu-debian.bin": "2095ba68ac88c9673679aca5055656ba601ac06139ea037308016864a04021d7",
+    "debian-stage1.cpio.gz": "e1b9dd2ca39bac02976bf6e2aac9722eba3bfea6bd3b9711e5ac90d7ea80cc8f",
+    "linux-stub.bin": "8fbd5956110f05c6e3283796a53087cb6c90edf5d3e75a00d75d9737b5e4c25e"
+  },
+  "known_limitations": [
+    "PID1 console shell has no job control",
+    "package maintainer scripts not run",
+    "no persistent disk rootfs",
+    "no LOADLIN media handover for MMU kernel"
+  ],
+  "rootfs_preparation_PR": "https://github.com/j3tm0t0/linux-pro68k-private/pull/47",
+  "rootfs_preparation_head": "fc259db6b7eac5503f648ccf8b45a40a1f1be878",
+  "core_fixture_sha256_before_and_after": "00ff289ae8eb8055a22da77ddafb014ee4d5b1756d80919973cb2468dff7f6b1"
+}

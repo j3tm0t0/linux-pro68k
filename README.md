@@ -149,7 +149,16 @@ XEiJ 用 BootAgent の `format /absolute/path/scsi-template.hds 8` コマンド�
 
 ## MMUありの通常Linux（68060）
 
-既存の68000/noMMU版と別に、XEiJ 060turbo・MC68060 75MHz・本体12MiB＋local128MiBで、通常の`CONFIG_MMU=y`カーネルを実行した。通常ELFのPID1、fork、子のSIGSEGV隔離まで検証済み。現時点ではデバッガーRAMロードの試験で、MMU版のHuman68k媒体起動やDebianの成功を意味しない。[実装・検証・再現手順](docs/mmu-bringup.md)を参照。
+既存の68000/noMMU版と別に、XEiJ 060turbo・MC68060 75MHz・本体12MiB＋local128MiBで、通常の`CONFIG_MMU=y`カーネルを実行した。通常ELFのPID1、fork、子のSIGSEGV隔離まで検証済み。このELF隔離試験はデバッガーRAMロードの試験であり、MMU版のHuman68k媒体起動や後続のDebian rootfs実行試験とは別に記録している。[実装・検証・再現手順](docs/mmu-bringup.md)を参照。
+
+
+## Debian Ports m68k stage1
+
+MMU版の68060/75MHz・140MiB構成で、Debian Portsのglibc 2.43-7、dash、mawkが実行できた。動的ローダー、子プロセスとwait、実シリアル入力、RAM上のファイル読み書きを確認。[実行記録](docs/debian/stage1-runtime.md)を参照。署名確認したパッケージpayloadの段階で、maintainer scriptsを実行したminbaseインストールや永続ディスクrootfsの成功とは区別する。
+
+## MMU版のSCSI直接起動
+
+68060/75MHz・本体12MiB＋local128MiBでは、ROMから独立IPLと060用stage2を経て、通常のMMU LinuxとDebian stage1 dashをSCSI0だけで起動できる。FD/HFS/Human68kやデバッガーRAM注入を使わず、MMU有効状態と対話コマンドまで確認。[配置・再現手順と実測ログ](docs/mmu-media/README.md)を参照。MMU版の画面・キーボードや永続rootfsはまだ対象外。
 
 ## Human68kを使わない直接起動
 

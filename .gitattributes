@@ -1,5 +1,7 @@
 # Serial logs preserve raw CRLF and the trailing space in the shell prompt.
 logs/*.log -text whitespace=-blank-at-eol,cr-at-eol
+logs/debian/2026-11-16-stage1.log -text whitespace=-blank-at-eol,cr-at-eol
+logs/debian/2026-11-16-stage1-guard-alive.log -text whitespace=-blank-at-eol,cr-at-eol
 
 # Preserve the exact kernel-generated compiler command, including its trailing spaces.
 docs/scsi-evidence/kernel-scsi-flags.txt -text whitespace=-blank-at-eol
@@ -8,3 +10,6 @@ docs/scsi-evidence/kernel-scsi-flags.txt -text whitespace=-blank-at-eol
 docs/debian/dash-elf.txt -text whitespace=-blank-at-eol
 docs/debian/loader-elf.txt -text whitespace=-blank-at-eol
 logs/debian/stage1-signature.log -text whitespace=-blank-at-eol,cr-at-eol
+
+# Actual MMU-media UART streams and emulator lifecycle evidence.
+logs/mmu-media/*.log -text whitespace=-blank-at-eol,cr-at-eol

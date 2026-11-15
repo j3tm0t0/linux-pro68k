@@ -1,0 +1,4 @@
+PASS DEBIAN_RX_ARITH=42
+PASS DEBIAN_FILE=data
+PASS DEBIAN_MAWK=42
+PASS Debian stage1 MMU boot and interactive UART

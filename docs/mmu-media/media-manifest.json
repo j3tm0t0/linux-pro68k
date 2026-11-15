@@ -1,0 +1,32 @@
+{
+  "format": "pro68k standalone SCSI IPL v1",
+  "sector_bytes": 512,
+  "disk_bytes": 16777216,
+  "kernel_lba": 64,
+  "kernel_bytes": 6516992,
+  "kernel_sectors": 12729,
+  "kernel_sum32_be": "49c53605",
+  "load_address": "0x100000",
+  "entry_address": "0x100000",
+  "sha256": "74e70a6b972ec1229656d1f3e1f418e85977ce5fb4d4fb3e34fcd174c85ee7c1",
+  "kernel_sha256": "a30458b1deae6aa7f87aefd44080f259fa0915b31dc036948b5f800c9b2c9d65",
+  "ipl_sha256_unpatched": "5da5d9630f049b8102240c96e214cf6123c0925bf36ff0e3601cc0f679683b3a",
+  "Human68k": false,
+  "filesystem": null,
+  "stage2_relocation": "0x00b00000",
+  "stage2_stack": "0x00bf0000",
+  "linux_load": "0x1000",
+  "linux_end": "0x1ce000",
+  "initrd_load": "0x14000000",
+  "base_ram_MiB": 12,
+  "local_ram_MiB": 128,
+  "CPU": "MC68060",
+  "MHz": 75,
+  "inputs": {
+    "linux-mmu-debian.bin": "2095ba68ac88c9673679aca5055656ba601ac06139ea037308016864a04021d7",
+    "System-mmu-debian.map": "e06e576e3577d1b21c93b8de2694d039cfa4e1c3c2882425d268314300591116",
+    "debian-stage1.cpio.gz": "e1b9dd2ca39bac02976bf6e2aac9722eba3bfea6bd3b9711e5ac90d7ea80cc8f",
+    "mmu-media-stage2.bin": "a30458b1deae6aa7f87aefd44080f259fa0915b31dc036948b5f800c9b2c9d65"
+  },
+  "payload_kind": "68060 MMU stage2 + Linux + gzip initrd (legacy kernel_* keys describe combined IPL payload)"
+}

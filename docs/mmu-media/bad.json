@@ -1,0 +1,16 @@
+{
+  "case": "bad",
+  "entry": "ROM -> SCSI0 standalone IPL -> relocated 68060 stage2 -> normal MMU Linux -> Debian stage1",
+  "CPU": "MC68060",
+  "MHz": 75,
+  "base_MiB": 12,
+  "local_MiB": 128,
+  "serial": "SCC-A 78125 8N1",
+  "samples": 1,
+  "media_sha256": "8fd091329d9a010da64a701bd42c367ec1a609aaf0a49aca461387bf76017a6a",
+  "RAM_injection": false,
+  "Human68k": false,
+  "FD": false,
+  "HFS": false,
+  "result": "checksum rejection before stage2"
+}
