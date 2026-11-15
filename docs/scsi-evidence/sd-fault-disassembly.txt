@@ -1,0 +1,16 @@
+
+/project/build/sd-fault-code.bin:     file format binary
+
+
+Disassembly of section .data:
+
+00204dfc <.data>:
+  204dfc:	3d42 ffcb      	movew %d2,%fp@(-53)
+  204e00:	7801           	moveq #1,%d4
+  204e02:	7608           	moveq #8,%d3
+  204e04:	2f02           	movel %d2,%sp@-
+  204e06:	42a7           	clrl %sp@-
+  204e08:	2f2e 0018      	movel %fp@(24),%sp@-
+  204e0c:	4e95           	jsr %a5@
+  204e0e:	2f06           	movel %d6,%sp@-
+  204e10:	2f2e 0024      	movel %fp@(36),%sp@-

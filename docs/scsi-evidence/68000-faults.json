@@ -1,0 +1,80 @@
+[
+  {
+    "name": "scsi-fault",
+    "saved_sp": "0x465d06",
+    "fault_address": "0x465d59",
+    "instruction_word": "42ae",
+    "pc": "0x206b08",
+    "raw_68000_frame": "001000465d5942ae200400206b08",
+    "d0_d7_a0_a6": [
+      "0x465d68",
+      "0x14",
+      "0x24",
+      "0x24",
+      "0x465de4",
+      "0x1",
+      "0x522708",
+      "0x522710",
+      "0x465da2",
+      "0x465d7c",
+      "0x522700",
+      "0x22b420",
+      "0x553000",
+      "0x3",
+      "0x465dac"
+    ],
+    "code_at_pc": "42aeffad422effb11d7c0012ffac1d42ffb02f0242a72f0a"
+  },
+  {
+    "name": "sd-fault",
+    "saved_sp": "0x52fc2a",
+    "fault_address": "0x52fc83",
+    "instruction_word": "3d42",
+    "pc": "0x204dfc",
+    "raw_68000_frame": "00000052fc833d42200000204dfc",
+    "d0_d7_a0_a6": [
+      "0x52fc7c",
+      "0x1f8",
+      "0x200",
+      "0x8",
+      "0x553000",
+      "0x52fc7c",
+      "0x52fc9c",
+      "0x2043b2",
+      "0x52fc7c",
+      "0x52fc88",
+      "0x52fd2e",
+      "0x52fd1e",
+      "0x553000",
+      "0x22b444",
+      "0x52fcb8"
+    ],
+    "code_at_pc": "3d42ffcb780176082f0242a72f2e00184e952f062f2e0024"
+  },
+  {
+    "name": "sysfs-fault",
+    "saved_sp": "0x84fd82",
+    "fault_address": "0x439003",
+    "instruction_word": "2cbc",
+    "pc": "0x1a5276",
+    "raw_68000_frame": "0000004390032cbc2009001a5276",
+    "d0_d7_a0_a6": [
+      "0x6",
+      "0x1",
+      "0x1a51bc",
+      "0x439000",
+      "0x40cc34",
+      "0x736462",
+      "0x2f",
+      "0x16f04c",
+      "0x42f888",
+      "0x84e000",
+      "0x6566e4",
+      "0x84feb6",
+      "0x5fa63c",
+      "0x42f3f0",
+      "0x439003"
+    ],
+    "code_at_pc": "2cbc2e2e2f00568e2a6d00086092b5cd671a202a000c2f00"
+  }
+]

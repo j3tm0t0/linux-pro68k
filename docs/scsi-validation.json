@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-16",
+  "implementation_commit": "c0c6650",
+  "kernel": "7.3.4",
+  "emulator": "XEiJ",
+  "cpu": "MC68000",
+  "MHz": 24,
+  "RAM_MiB": 12,
+  "video": "640x480 VGA, mode 19",
+  "serial": "SCC-A 78125 8N1, TCP 54372",
+  "boot": "SCSI ID0 -> Human68k 3.02 -> LOADLIN.X -> Linux + initramfs; no FD/HFS, no RAM injection",
+  "targets": {
+    "ID0": {
+      "sectors": 16448,
+      "read_only": true
+    },
+    "ID1": {
+      "sectors": 16384,
+      "read_only": true
+    }
+  },
+  "checks": {
+    "kernel_build": true,
+    "kernel_without_scsi_build": true,
+    "fresh_patch_source_match": true,
+    "seven_sector_full_byte_comparisons": true,
+    "block_write_rejected": true,
+    "images_unchanged_after_shutdown": true,
+    "official_prgTini_exit_code": 0,
+    "serial_capture_exit_code": 0
+  },
+  "limitations": [
+    "No hardware test",
+    "No DMA/IRQ/reselection/nonzero LUN",
+    "No write support or filesystem persistence",
+    "No independent raw SG_IO write rejection test",
+    "Reset recovery not fault-injected",
+    "Out-of-line string performance unmeasured"
+  ],
+  "evidence": {
+    "read_test": "scsi-read-test.json",
+    "serial": "../logs/2026-11-16-scsi-readonly-boot.log",
+    "emulator": "../logs/2026-11-16-scsi-readonly-emulator.log",
+    "screen": "images/scsi-linux-readonly.png",
+    "compiler": "scsi-evidence/"
+  }
+}

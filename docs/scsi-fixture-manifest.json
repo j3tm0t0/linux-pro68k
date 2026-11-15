@@ -1,0 +1,39 @@
+{
+  "file": "scsi-read-fixture.hds",
+  "bytes": 8388608,
+  "sha256": "96999b16c94475f042baaeccbb1bbfa7e498170483f03b736064fa1b2b8bfa68",
+  "sector_size": 512,
+  "sectors": 16384,
+  "checks": [
+    {
+      "lba": 0,
+      "sha256": "478981d989904b4db3542e035fccd0ef9fd8c87f79127a4e2a1a42fe0fc2c4e1",
+      "first_32_hex": "58363853435349310200000040000100d2dfecf90613202d3b4855626f7c8996"
+    },
+    {
+      "lba": 1,
+      "sha256": "ceeee4a9fa05a5b7e376b220abe423bf48f4a9f2a6fc025732ff15d218cb0967",
+      "first_32_hex": "00000001fffffffe7a8794a1aebbc8d5e3f0fd0a1724313e4c596673808d9aa7"
+    },
+    {
+      "lba": 17,
+      "sha256": "bfcc5ead5673d1741d2b23b21d2e29618f3649bab225b0c5334c64d9e6446bdc",
+      "first_32_hex": "00000011ffffffee8a97a4b1becbd8e5f3000d1a2734414e5c697683909daab7"
+    },
+    {
+      "lba": 1023,
+      "sha256": "c13d6c130c68db9e2acfa3a698ca9f8d64b83ba915d0f2f88a29b5628e0a765d",
+      "first_32_hex": "000003fffffffc00afbcc9d6e3f0fd0a1825323f4c596673818e9ba8b5c2cfdc"
+    },
+    {
+      "lba": 8191,
+      "sha256": "662bcd9ec262a960f6655854f08e5075159c438bfe90aa1589832539e3cf7440",
+      "first_32_hex": "00001fffffffe000dbe8f5020f1c293644515e6b7885929fadbac7d4e1eefb08"
+    },
+    {
+      "lba": 16383,
+      "sha256": "924eeca5ce1727697fbadeb17a3d513b6783250956bd460847a6028a67ffca6d",
+      "first_32_hex": "00003fffffffc0007b8895a2afbcc9d6e4f1fe0b1825323f4d5a6774818e9ba8"
+    }
+  ]
+}

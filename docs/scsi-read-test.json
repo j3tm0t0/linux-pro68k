@@ -1,0 +1,61 @@
+{
+  "route": "SCSI ID0 / Human68k / LOADLIN.X boot; Linux MB89352 PIO for data; no RAM injection",
+  "cpu": "MC68000",
+  "MHz": 24,
+  "RAM_MiB": 12,
+  "serial_baud": 78125,
+  "read_only": true,
+  "sectors": [
+    {
+      "device": "sda",
+      "lba": 0,
+      "sha256": "20613c325f3a325dea3d52cffdd452e724a01bcc09acfca1c49ad845541d9e68",
+      "match": true
+    },
+    {
+      "device": "sdb",
+      "lba": 0,
+      "sha256": "478981d989904b4db3542e035fccd0ef9fd8c87f79127a4e2a1a42fe0fc2c4e1",
+      "match": true
+    },
+    {
+      "device": "sdb",
+      "lba": 1,
+      "sha256": "ceeee4a9fa05a5b7e376b220abe423bf48f4a9f2a6fc025732ff15d218cb0967",
+      "match": true
+    },
+    {
+      "device": "sdb",
+      "lba": 17,
+      "sha256": "bfcc5ead5673d1741d2b23b21d2e29618f3649bab225b0c5334c64d9e6446bdc",
+      "match": true
+    },
+    {
+      "device": "sdb",
+      "lba": 1023,
+      "sha256": "c13d6c130c68db9e2acfa3a698ca9f8d64b83ba915d0f2f88a29b5628e0a765d",
+      "match": true
+    },
+    {
+      "device": "sdb",
+      "lba": 8191,
+      "sha256": "662bcd9ec262a960f6655854f08e5075159c438bfe90aa1589832539e3cf7440",
+      "match": true
+    },
+    {
+      "device": "sdb",
+      "lba": 16383,
+      "sha256": "924eeca5ce1727697fbadeb17a3d513b6783250956bd460847a6028a67ffca6d",
+      "match": true
+    }
+  ],
+  "block_write_rejected": true,
+  "images_before": {
+    "sda": "73fa2d764c86028865c9b437078c0749c0c64f490e8c3a7faa55c1e0c8e67583",
+    "sdb": "96999b16c94475f042baaeccbb1bbfa7e498170483f03b736064fa1b2b8bfa68"
+  },
+  "images_after": {
+    "sda": "73fa2d764c86028865c9b437078c0749c0c64f490e8c3a7faa55c1e0c8e67583",
+    "sdb": "96999b16c94475f042baaeccbb1bbfa7e498170483f03b736064fa1b2b8bfa68"
+  }
+}

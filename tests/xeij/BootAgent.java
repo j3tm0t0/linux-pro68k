@@ -70,6 +70,10 @@ public class BootAgent {
    System.out.println("TIME emulated_ps="+get(cpu,"mpuClockTime")+" MHz="+get(cpu,"mpuClockMHz")+" MPU="+get(cpu,"currentMPU"));
   }else if(a[0].equals("status")){
    System.out.printf("PC=%08x SR=%04x R=%s%n",get(cpu,"regPC"), (int)get(cpu,"regSRS")|(int)get(cpu,"regSRI")|(int)get(cpu,"regCCR"),Arrays.toString((int[])get(cpu,"regRn")));
+  }else if(a[0].equals("quit")){
+   System.out.println("QUIT using XEiJ.prgTini cleanup");
+   cpu.getField("prgTiniLog").setBoolean(null,true);
+   cpu.getMethod("prgTini").invoke(null);
   }else if(a[0].equals("stop")){cpu.getMethod("mpuStop",String.class).invoke(null,(Object)null);
   }else if(a[0].equals("text")){Class.forName("xeij.TextCopy").getMethod("txcCopy").invoke(null);
   }else throw new IllegalArgumentException(Arrays.toString(a));

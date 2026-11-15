@@ -1,0 +1,14 @@
+
+/project/build/scsi-fault-code.bin:     file format binary
+
+
+Disassembly of section .data:
+
+00206b08 <.data>:
+  206b08:	42ae ffad      	clrl %fp@(-83)
+  206b0c:	422e ffb1      	clrb %fp@(-79)
+  206b10:	1d7c 0012 ffac 	moveb #18,%fp@(-84)
+  206b16:	1d42 ffb0      	moveb %d2,%fp@(-80)
+  206b1a:	2f02           	movel %d2,%sp@-
+  206b1c:	42a7           	clrl %sp@-
+  206b1e:	2f0a           	movel %a2,%sp@-

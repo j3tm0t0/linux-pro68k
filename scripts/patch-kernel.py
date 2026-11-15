@@ -4,9 +4,9 @@ import pathlib, sys, shutil
 root=pathlib.Path(sys.argv[1]); project=pathlib.Path(__file__).resolve().parents[1]
 def replace(file, old, new):
  p=root/file; s=p.read_text(); assert old in s, (file,old); p.write_text(s.replace(old,new,1))
-replace('arch/m68k/Kconfig.machine','if M68KCLASSIC\n','if M68KCLASSIC\n\nconfig X68000\n\tbool "Sharp X68000 noMMU bring-up"\n\tdepends on !MMU\n\tselect FB\n\tselect FB_CFB_FILLRECT\n\tselect FB_CFB_COPYAREA\n\tselect FB_CFB_IMAGEBLIT\n\tselect FB_IOMEM_FOPS\n\nconfig X68000_BAUD\n\tint "SCC-A boot baud rate"\n\tdepends on X68000\n\tdefault 78125\n\trange 1200 78125\n\n')
-replace('arch/m68k/68000/Makefile','obj-y\t\t\t+= entry.o ints.o timers.o m68328.o','obj-y += entry.o\nifeq ($(CONFIG_X68000),y)\nobj-y += x68k.o x68k-entry.o x68k-video.o x68k-keyboard.o x68k-blit.o\nelse\nobj-y += ints.o timers.o m68328.o\nendif')
-for f in ['x68k.c','x68k-entry.S','x68k-video.c','x68k-keyboard.c','x68k-blit.S']: shutil.copy(project/'kernel'/f,root/'arch/m68k/68000'/f)
+replace('arch/m68k/Kconfig.machine','if M68KCLASSIC\n','if M68KCLASSIC\n\nconfig X68000\n\tbool "Sharp X68000 noMMU bring-up"\n\tdepends on !MMU\n\tselect FB\n\tselect FB_CFB_FILLRECT\n\tselect FB_CFB_COPYAREA\n\tselect FB_CFB_IMAGEBLIT\n\tselect FB_IOMEM_FOPS\n\nconfig X68000_SCSI\n\tbool "Internal MB89352 read-only PIO SCSI"\n\tdepends on X68000 && SCSI\n\nconfig X68000_BAUD\n\tint "SCC-A boot baud rate"\n\tdepends on X68000\n\tdefault 78125\n\trange 1200 78125\n\n')
+replace('arch/m68k/68000/Makefile','obj-y\t\t\t+= entry.o ints.o timers.o m68328.o','obj-y += entry.o\nifeq ($(CONFIG_X68000),y)\nobj-y += x68k.o x68k-entry.o x68k-video.o x68k-keyboard.o x68k-blit.o\nobj-$(CONFIG_X68000_SCSI) += x68k-scsi.o\nelse\nobj-y += ints.o timers.o m68328.o\nendif')
+for f in ['x68k.c','x68k-entry.S','x68k-video.c','x68k-keyboard.c','x68k-blit.S','x68k-scsi.c']: shutil.copy(project/'kernel'/f,root/'arch/m68k/68000'/f)
 # Normalize the 68000 six-byte hardware frame to Linux's eight-byte frame.
 # These macros run only on X68000, not on DragonBall (68000 ISA, 68010-style frame).
 p=root/'arch/m68k/include/asm/entry.h'; s=p.read_text()
@@ -35,3 +35,17 @@ replace('arch/m68k/68000/head.S', '_start:\n', '_start:\n#ifdef CONFIG_X68000\n 
 replace('mm/percpu.c', 'char empty_str[] = "--------";', 'char empty_str[] __aligned(2) = "--------";')
 # Avoid GCC's odd-offset clear.w of adjacent bools in this stack initializer.
 replace('drivers/base/dd.c', '\tbool check_async;', '\tbool x68k_align_pad;\n\tbool check_async;')
+
+# GCC 14 m68k can lower builtin memcpy in unaligned helpers to odd WORD/LONG
+# accesses even with -m68000 -mstrict-align. Force byte accesses only for this BSP.
+replace('include/vdso/unaligned.h', '#include <linux/compiler_types.h>\n', '#include <linux/compiler_types.h>\n#ifdef CONFIG_X68000\nstatic __always_inline void __x68k_unaligned_copy(void *dst, const void *src,\n                                                unsigned int n)\n{\n volatile unsigned char *d = dst;\n const volatile unsigned char *s = src;\n while (n--) *d++ = *s++;\n}\n#define __unaligned_copy __x68k_unaligned_copy\n#else\n#define __unaligned_copy __builtin_memcpy\n#endif\n')
+p=root/'include/vdso/unaligned.h'; s=p.read_text()
+s=s.replace('__builtin_memcpy(&__get_unaligned_val', '__unaligned_copy(&__get_unaligned_val')
+s=s.replace('__builtin_memcpy((void *)(ptr)', '__unaligned_copy((void *)(ptr)')
+p.write_text(s)
+
+# Use the arch routines that explicitly align pointers. The builtin versions
+# also emitted odd LONG accesses for kernfs's memcpy(s, "../", 4).
+for name,args in [('memcpy','d, s, n'),('memset','d, c, n'),('memcmp','d, s, n')]:
+ old=f'#define {name}({args}) __builtin_{name}({args})'
+ replace('arch/m68k/include/asm/string.h',old,'#ifndef CONFIG_X68000\n'+old+'\n#endif')

@@ -1,0 +1,9 @@
+arch/m68k/Kconfig.machine: True
+arch/m68k/68000/Makefile: True
+arch/m68k/include/asm/entry.h: True
+arch/m68k/Makefile: True
+arch/m68k/68000/head.S: True
+mm/percpu.c: True
+drivers/base/dd.c: True
+include/vdso/unaligned.h: True
+arch/m68k/include/asm/string.h: True

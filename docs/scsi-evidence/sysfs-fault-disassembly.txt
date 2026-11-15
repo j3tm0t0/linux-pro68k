@@ -1,0 +1,15 @@
+
+/project/build/sysfs-fault-code.bin:     file format binary
+
+
+Disassembly of section .data:
+
+001a5276 <.data>:
+  1a5276:	2cbc 2e2e 2f00 	movel #774778624,%fp@
+  1a527c:	568e           	addql #3,%fp
+  1a527e:	2a6d 0008      	moveal %a5@(8),%a5
+  1a5282:	6092           	bras 0x1a5216
+  1a5284:	b5cd           	cmpal %a5,%a2
+  1a5286:	671a           	beqs 0x1a52a2
+  1a5288:	202a 000c      	movel %a2@(12),%d0
+  1a528c:	2f00           	movel %d0,%sp@-

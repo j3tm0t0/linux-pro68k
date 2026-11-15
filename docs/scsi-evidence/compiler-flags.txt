@@ -1,0 +1,1 @@
+m68k-linux-gnu-gcc -m68000 -mstrict-align -Os -fno-store-merging -ffreestanding [-DBYTE_COPY|-DARCH_ROUTINE] -S tests/toolchain/unaligned-copy.c
