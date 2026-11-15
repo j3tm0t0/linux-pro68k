@@ -1,0 +1,7 @@
+/build/
+/artifacts/*
+!/artifacts/README.md
+/reference/
+.DS_Store
+*.pyc
+__pycache__/

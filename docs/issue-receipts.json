@@ -1,0 +1,266 @@
+{
+  "milestones": {
+    "M1": 1,
+    "M2": 2,
+    "M3": 3,
+    "M4": 4,
+    "M5": 5,
+    "M6": 6
+  },
+  "issues": {
+    "M1": {
+      "number": 2,
+      "id": 6401202423,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/2"
+    },
+    "M1.1": {
+      "number": 3,
+      "id": 6401202675,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/3"
+    },
+    "M1.2": {
+      "number": 4,
+      "id": 6401202904,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/4"
+    },
+    "M1.3": {
+      "number": 5,
+      "id": 6401203139,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/5"
+    },
+    "M2": {
+      "number": 6,
+      "id": 6401203457,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/6"
+    },
+    "M2.1": {
+      "number": 7,
+      "id": 6401203691,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/7"
+    },
+    "M2.2": {
+      "number": 8,
+      "id": 6401203999,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/8"
+    },
+    "M2.3": {
+      "number": 9,
+      "id": 6401204202,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/9"
+    },
+    "M2.4": {
+      "number": 10,
+      "id": 6401204455,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/10"
+    },
+    "M3": {
+      "number": 11,
+      "id": 6401204743,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/11"
+    },
+    "M3.1": {
+      "number": 12,
+      "id": 6401204998,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/12"
+    },
+    "M3.2": {
+      "number": 13,
+      "id": 6401205218,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/13"
+    },
+    "M3.3": {
+      "number": 14,
+      "id": 6401205407,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/14"
+    },
+    "M3.4": {
+      "number": 15,
+      "id": 6401205601,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/15"
+    },
+    "M4": {
+      "number": 16,
+      "id": 6401205870,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/16"
+    },
+    "M4.1": {
+      "number": 17,
+      "id": 6401206125,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/17"
+    },
+    "M4.2": {
+      "number": 18,
+      "id": 6401206518,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/18"
+    },
+    "M4.3": {
+      "number": 19,
+      "id": 6401206727,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/19"
+    },
+    "M4.4": {
+      "number": 20,
+      "id": 6401207008,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/20"
+    },
+    "M5": {
+      "number": 21,
+      "id": 6401207378,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/21"
+    },
+    "M5.1": {
+      "number": 22,
+      "id": 6401207600,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/22"
+    },
+    "M5.2": {
+      "number": 23,
+      "id": 6401207810,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/23"
+    },
+    "M5.3": {
+      "number": 24,
+      "id": 6401208048,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/24"
+    },
+    "M5.4": {
+      "number": 25,
+      "id": 6401208279,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/25"
+    },
+    "M6": {
+      "number": 26,
+      "id": 6401208557,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/26"
+    },
+    "M6.1": {
+      "number": 27,
+      "id": 6401208808,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/27"
+    },
+    "M6.2": {
+      "number": 28,
+      "id": 6401209143,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/28"
+    },
+    "M6.3": {
+      "number": 29,
+      "id": 6401209373,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/29"
+    }
+  },
+  "relations": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      11,
+      14
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      1,
+      16
+    ],
+    [
+      16,
+      17
+    ],
+    [
+      16,
+      18
+    ],
+    [
+      16,
+      19
+    ],
+    [
+      16,
+      20
+    ],
+    [
+      1,
+      21
+    ],
+    [
+      21,
+      22
+    ],
+    [
+      21,
+      23
+    ],
+    [
+      21,
+      24
+    ],
+    [
+      21,
+      25
+    ],
+    [
+      1,
+      26
+    ],
+    [
+      26,
+      27
+    ],
+    [
+      26,
+      28
+    ],
+    [
+      26,
+      29
+    ]
+  ]
+}
