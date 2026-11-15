@@ -1,0 +1,7 @@
+shell/hush.c: In function 'expand_one_var':
+shell/hush.c:7188:15: warning: 'exp_word' is used uninitialized [-Wuninitialized]
+ 7188 |         char *exp_word = exp_word; /* for compiler */
+      |               ^~~~~~~~
+shell/hush.c:7188:15: note: 'exp_word' was declared here
+ 7188 |         char *exp_word = exp_word; /* for compiler */
+      |               ^~~~~~~~

@@ -1,0 +1,10 @@
+{
+  "pro68k-scsi0.hds": {
+    "bytes": 8421376,
+    "sha256": "970a6df839a52d3393f6872f30b45a830a558bbcc6948b82590cb539c51ae4d7"
+  },
+  "linux.bin": {
+    "bytes": 2384628,
+    "sha256": "4e277528418789724d35b56a1b91bffd061cdec7e71939f9b2498f567f831e89"
+  }
+}

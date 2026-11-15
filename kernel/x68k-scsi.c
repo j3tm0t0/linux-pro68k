@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-/* X68000 internal Fujitsu MB89352. Initial, read-only, asynchronous PIO host.
+/* X68000 internal Fujitsu MB89352. Asynchronous PIO host; read-only unless ID 1 is explicitly enabled.
  * One command at a time, no disconnect/reselection, DMA or synchronous SCSI.
  */
 #include <linux/init.h>
@@ -9,6 +9,7 @@
 #include <linux/module.h>
 #include <linux/scatterlist.h>
 #include <linux/slab.h>
+#include <linux/unaligned.h>
 #include <scsi/scsi.h>
 #include <scsi/scsi_cmnd.h>
 #include <scsi/scsi_common.h>
@@ -36,6 +37,7 @@
 #define I_ERROR 0x03
 #define S_EMPTY 0x01
 #define S_FULL 0x02
+#define PH_DATA_OUT 0
 #define PH_DATA_IN 1
 #define PH_COMMAND 2
 #define PH_STATUS 3
@@ -45,6 +47,15 @@ struct x68k_spc {
  struct mutex mutex;
  u8 *buffer;
 };
+/* ID 0 is never writable. Opt-in applies only to a disposable ID 1 disk. */
+static bool write_id1;
+static int __init enable_write_id(char *value)
+{
+ write_id1=!strcmp(value,"1");
+ if (!write_id1) pr_warn("x68k-spc: write target must be 1; keeping all targets read-only\n");
+ return 1;
+}
+__setup("x68k_scsi_write_id=",enable_write_id);
 static void controller_reset(void)
 {
  SPC(SCTL)=0xc0; SPC(SCMD)=0; SPC(TMOD)=0; SPC(PCTL)=0;
@@ -119,24 +130,46 @@ static int select_target(unsigned int id, unsigned long deadline)
  SPC(INTS)=0xff;
  return 0;
 }
-static bool read_command(const struct scsi_cmnd *cmd)
+/* 0: permitted, 1: write protected, 2: malformed/unsupported direction.
+ * Validate before touching the bus, including commands arriving through SG_IO.
+ */
+static int command_policy(struct scsi_cmnd *cmd)
 {
- if (cmd->cmd_len!=COMMAND_SIZE(cmd->cmnd[0])) return false;
- if (cmd->sc_data_direction==DMA_TO_DEVICE ||
-     cmd->sc_data_direction==DMA_BIDIRECTIONAL) return false;
- switch (cmd->cmnd[0]) {
- case TEST_UNIT_READY: case REQUEST_SENSE: case INQUIRY:
- case MODE_SENSE: case MODE_SENSE_10: case READ_CAPACITY:
- case READ_6: case READ_10: case READ_12: case READ_16:
- case REPORT_LUNS: case ALLOW_MEDIUM_REMOVAL:
-  return true;
+ const u8 *cdb=cmd->cmnd;
+ unsigned int blocks;
+ bool writable=write_id1 && cmd->device->id==1;
+ if (cmd->cmd_len!=COMMAND_SIZE(cdb[0]) || cdb[cmd->cmd_len-1]) return 2;
+ switch (cdb[0]) {
+ case WRITE_6: case WRITE_10:
+  if (!writable) return 1;
+  if (cdb[0]==WRITE_6) {
+   if (cdb[1]&0xe0) return 2; /* LUN is supplied by the host, not CDB bits. */
+   blocks=cdb[4]?cdb[4]:256;
+  } else {
+   if (cdb[1] || cdb[6]) return 2; /* No FUA/DPO/protection/group support. */
+   blocks=get_unaligned_be16(&cdb[7]);
+  }
+  return cmd->sc_data_direction==DMA_TO_DEVICE && blocks &&
+   blocks<=MAX_TRANSFER/512 && scsi_bufflen(cmd)==blocks*512?0:2;
+ case SYNCHRONIZE_CACHE:
+  if (!writable) return 1;
+  return !cdb[1] && !cdb[6] && cmd->sc_data_direction==DMA_NONE &&
+   !scsi_bufflen(cmd)?0:2;
+ case TEST_UNIT_READY: case ALLOW_MEDIUM_REMOVAL:
+  return cmd->sc_data_direction==DMA_NONE && !scsi_bufflen(cmd)?0:2;
+ case REQUEST_SENSE: case INQUIRY: case MODE_SENSE: case MODE_SENSE_10:
+ case READ_CAPACITY: case READ_6: case READ_10: case READ_12: case READ_16:
+ case REPORT_LUNS:
+  return cmd->sc_data_direction==DMA_FROM_DEVICE?0:2;
  case SERVICE_ACTION_IN_16:
-  return (cmd->cmnd[1]&0x1f)==SAI_READ_CAPACITY_16;
- default: return false;
+  return (cdb[1]&0x1f)==SAI_READ_CAPACITY_16 &&
+   cmd->sc_data_direction==DMA_FROM_DEVICE?0:2;
+ default: return 1; /* Includes FORMAT, MODE SELECT, WRITE SAME and UNMAP. */
  }
 }
 static int execute_command(unsigned int target, const u8 *cdb, unsigned int cdb_len,
- u8 *buffer, unsigned int length, unsigned int *received, u8 *status)
+ u8 *buffer, unsigned int length, enum dma_data_direction direction,
+ unsigned int *received, u8 *status)
 {
  unsigned long deadline=jiffies+5*HZ;
  int ret, phase, count;
@@ -153,10 +186,16 @@ static int execute_command(unsigned int target, const u8 *cdb, unsigned int cdb_
    ret=transfer(phase,(u8 *)cdb,cdb_len,deadline);
    if (ret==cdb_len) ret=0; else if (ret>=0) ret=-EIO;
    break;
+  case PH_DATA_OUT:
   case PH_DATA_IN:
-   if (*received || !length) return -EIO;
+   if (*received || !length ||
+       (phase==PH_DATA_IN && direction!=DMA_FROM_DEVICE) ||
+       (phase==PH_DATA_OUT && direction!=DMA_TO_DEVICE)) return -EIO;
    ret=transfer(phase,buffer,length,deadline);
-   if (ret>=0) { *received=ret; ret=0; }
+   if (ret>=0) {
+    *received=ret;
+    ret=phase==PH_DATA_OUT && ret!=length?-EIO:0;
+   }
    break;
   case PH_STATUS:
    ret=transfer(phase,status,1,deadline);
@@ -177,37 +216,47 @@ static enum scsi_qc_status queue_command(struct Scsi_Host *host,
 {
  struct x68k_spc *spc=shost_priv(host);
  unsigned int length=scsi_bufflen(cmd), received=0;
- int ret;
+ int ret, policy;
  u8 status=0;
  scsi_set_resid(cmd,length);
- if (!read_command(cmd)) {
-  scsi_build_sense(cmd,0,DATA_PROTECT,0x27,0);
+ if ((policy=command_policy(cmd))) {
+  scsi_build_sense(cmd,0,policy==1?DATA_PROTECT:ILLEGAL_REQUEST,policy==1?0x27:0x24,0);
   scsi_done(cmd); return 0;
  }
  if (length>MAX_TRANSFER || cmd->device->lun || cmd->device->id>=7) {
   cmd->result=DID_ERROR<<16; scsi_done(cmd); return 0;
  }
  mutex_lock(&spc->mutex);
+ if (cmd->sc_data_direction==DMA_TO_DEVICE &&
+     sg_copy_to_buffer(scsi_sglist(cmd),scsi_sg_count(cmd),spc->buffer,length)!=length) {
+  cmd->result=DID_ERROR<<16;
+  mutex_unlock(&spc->mutex); scsi_done(cmd); return 0;
+ }
  ret=execute_command(cmd->device->id,cmd->cmnd,cmd->cmd_len,
-  spc->buffer,length,&received,&status);
- if (!ret && received) {
-  /* Report this host's enforced read-only policy through MODE SENSE too. */
-  if (cmd->cmnd[0]==MODE_SENSE && received>=3) spc->buffer[2]|=0x80;
-  if (cmd->cmnd[0]==MODE_SENSE_10 && received>=4) spc->buffer[3]|=0x80;
+  spc->buffer,length,cmd->sc_data_direction,&received,&status);
+ if (!ret && received && cmd->sc_data_direction==DMA_FROM_DEVICE) {
+  /* Reflect the same host policy in sd and raw SG_IO MODE SENSE replies. */
+  if (cmd->cmnd[0]==MODE_SENSE && received>=3) {
+   if (!write_id1 || cmd->device->id!=1) spc->buffer[2]|=0x80;
+  }
+  if (cmd->cmnd[0]==MODE_SENSE_10 && received>=4) {
+   if (!write_id1 || cmd->device->id!=1) spc->buffer[3]|=0x80;
+  }
   if (sg_copy_from_buffer(scsi_sglist(cmd),scsi_sg_count(cmd),
       spc->buffer,received)!=received) ret=-EIO;
   else scsi_set_resid(cmd,length-received);
- }
+ } else if (!ret) scsi_set_resid(cmd,length-received);
  if (!ret && status==SAM_STAT_CHECK_CONDITION && cmd->cmnd[0]!=REQUEST_SENSE) {
   u8 sense_cdb[6], sense_status;
   unsigned int sense_length;
   memset(sense_cdb,0,sizeof(sense_cdb));
   sense_cdb[0]=REQUEST_SENSE; sense_cdb[4]=SCSI_SENSE_BUFFERSIZE;
   ret=execute_command(cmd->device->id,sense_cdb,sizeof(sense_cdb),
-   spc->buffer,SCSI_SENSE_BUFFERSIZE,&sense_length,&sense_status);
+   spc->buffer,SCSI_SENSE_BUFFERSIZE,DMA_FROM_DEVICE,&sense_length,&sense_status);
   if (!ret && sense_status==SAM_STAT_GOOD) {
    memset(cmd->sense_buffer,0,SCSI_SENSE_BUFFERSIZE);
    memcpy(cmd->sense_buffer,spc->buffer,sense_length);
+   cmd->sense_len=sense_length;
   } else if (!ret) ret=-EIO;
  }
  if (ret && ret!=-ENODEV) {
@@ -228,7 +277,7 @@ static int reset_host(struct scsi_cmnd *cmd)
  return SUCCESS;
 }
 static const struct scsi_host_template host_template={
- .module=THIS_MODULE, .name="X68000 MB89352 read-only PIO",
+ .module=THIS_MODULE, .name="X68000 MB89352 PIO",
  .proc_name="x68k-spc", .queuecommand=queue_command,
  .queuecommand_may_block=1, .eh_host_reset_handler=reset_host,
  .can_queue=1, .cmd_per_lun=1, .this_id=7,
@@ -248,7 +297,8 @@ static int __init x68k_scsi_init(void)
  controller_reset();
  ret=scsi_add_host(host,NULL);
  if (ret) { kfree(spc->buffer); scsi_host_put(host); return ret; }
- pr_info("x68k-spc: internal MB89352 at 0xe96020, initiator 7, read-only PIO\n");
+ pr_info("x68k-spc: internal MB89352 at 0xe96020, initiator 7, PIO, writable target %s\n",
+  write_id1?"1 (explicit opt-in)":"none");
  scsi_scan_host(host);
  return 0;
 }

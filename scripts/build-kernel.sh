@@ -7,6 +7,16 @@ mkdir -p /work/kernel-out
 mode=${PRO68K_VIDEO_MODE:-19}
 case "$mode" in 16|18|19) ;; *) echo "PRO68K_VIDEO_MODE must be 16, 18 or 19" >&2; exit 2;; esac
 sed "s/x68k_video=19/x68k_video=$mode/" /project/configs/x68k.config > /work/kernel-seed.config
+case "${PRO68K_STORAGE_PROFILE:-baseline}" in
+ baseline) ;;
+ ext2) cat /project/configs/storage/ext2.kernel.config >> /work/kernel-seed.config ;;
+ *) echo "PRO68K_STORAGE_PROFILE must be baseline or ext2" >&2; exit 2 ;;
+esac
+case "${PRO68K_SCSI_WRITE_ID1:-0}" in
+ 0) ;;
+ 1) sed -i 's/rdinit=\/init"/rdinit=\/init x68k_scsi_write_id=1"/' /work/kernel-seed.config ;;
+ *) echo "PRO68K_SCSI_WRITE_ID1 must be 0 or 1" >&2; exit 2 ;;
+esac
 make O=/work/kernel-out ARCH=m68k CROSS_COMPILE=m68k-linux-gnu- allnoconfig KCONFIG_ALLCONFIG=/work/kernel-seed.config
 make O=/work/kernel-out ARCH=m68k CROSS_COMPILE=m68k-linux-gnu- -j8 vmlinux
 m68k-linux-gnu-objcopy -O binary /work/kernel-out/vmlinux /project/artifacts/linux.bin

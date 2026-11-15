@@ -1,0 +1,27 @@
+{
+  "implementation": "6ae83ff",
+  "saved_sp": "0x7cdc1e",
+  "fault_address": "0x56e101",
+  "pc": "0x105bfa",
+  "frame": "00100056e101302a200400105bfa",
+  "registers": [
+    "0x0",
+    "0x0",
+    "0x1000",
+    "0xa",
+    "0x56e11a",
+    "0x56b400",
+    "0x3",
+    "0xffffc018",
+    "0x2466bc",
+    "0x56b400",
+    "0x56e09c",
+    "0x56b400",
+    "0x2080b6",
+    "0x56e09c",
+    "0x7cdc60"
+  ],
+  "instruction_bytes": "302a006560ce4a816700ff124a2a005f66da4a2a",
+  "cause": "GCC folded ((unsigned)cdb[7]<<8)|cdb[8] into a MOVE.W from odd CDB offset 7",
+  "fix": "get_unaligned_be16 uses existing CONFIG_X68000 volatile byte copy"
+}

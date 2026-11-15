@@ -1,0 +1,99 @@
+{
+  "before": {
+    "ID0": "970a6df839a52d3393f6872f30b45a830a558bbcc6948b82590cb539c51ae4d7",
+    "ID1": "96999b16c94475f042baaeccbb1bbfa7e498170483f03b736064fa1b2b8bfa68"
+  },
+  "cpu": "MC68000",
+  "MHz": 24,
+  "RAM_MiB": 12,
+  "port": 54378,
+  "phases": [
+    {
+      "phase": "write",
+      "marker": "SCSI_WRITE_PASS",
+      "success": true,
+      "emulator_exit": 0,
+      "capture_exit": 0,
+      "hashes": {
+        "ID0": "970a6df839a52d3393f6872f30b45a830a558bbcc6948b82590cb539c51ae4d7",
+        "ID1": "47a0d7a3c691309d78e089c761f0414c367ef69d6631d7baa946ab7041210976"
+      }
+    },
+    {
+      "phase": "check",
+      "marker": "SCSI_PERSIST_PASS",
+      "success": true,
+      "emulator_exit": 0,
+      "capture_exit": 0,
+      "hashes": {
+        "ID0": "970a6df839a52d3393f6872f30b45a830a558bbcc6948b82590cb539c51ae4d7",
+        "ID1": "47a0d7a3c691309d78e089c761f0414c367ef69d6631d7baa946ab7041210976"
+      }
+    }
+  ],
+  "changed_sectors": [
+    17,
+    41,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    16383
+  ],
+  "host_pattern_matches": [
+    {
+      "lba": 17,
+      "blocks": 1,
+      "sha256": "44de6dc3c55ca04f4aa9e2a73ad4056b2173db3f21b47e18a5f0e7b5bb04e42f"
+    },
+    {
+      "lba": 1021,
+      "blocks": 8,
+      "sha256": "d908ce1420fdef41b65a96701cd5e34630174aaa3ff785c152774d5882a78cb6"
+    },
+    {
+      "lba": 16383,
+      "blocks": 1,
+      "sha256": "236de2ca37d32a1eec8cc25723efc3f2a70388bb7ead8f810292438c446a083d"
+    },
+    {
+      "lba": 41,
+      "blocks": 1,
+      "sha256": "97d670e931aef4e8ad2ea08bb40177d1f41c431ed26923f9ebb9f52a6d9f21c9"
+    },
+    {
+      "lba": 57,
+      "blocks": 8,
+      "sha256": "9a03b6ebadf132adb0b6dfdb8711f88b4e0dd2fffa7a4170bb973ea6a382982d"
+    }
+  ],
+  "ID0_unchanged": true,
+  "after_restart_ID1_unchanged": true,
+  "date": "2026-11-16",
+  "kernel": "7.3.4",
+  "route": "ID0 / Human68k / LOADLIN.X; FD/HFS disabled; no RAM injection",
+  "serial": "SCC-A 78125 8N1",
+  "video": "640x480 VGA mode19",
+  "implementation_commit": "3973e2d",
+  "raw_fixed_sense_rejections_per_phase": 9,
+  "legacy_target_sense_conversion": false,
+  "busybox_applets": {
+    "mount": true,
+    "umount": true,
+    "sync": false
+  },
+  "reset_fault_injection": false,
+  "hardware_test": false
+}

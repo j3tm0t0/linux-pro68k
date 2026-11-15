@@ -1,0 +1,90 @@
+{
+  "scope": "temporary copies; external tools mocked in race cases; output protection only, not mkfs/fsck or emulator integration",
+  "cases": [
+    {
+      "output": "pro68k-ext2-id1.hds",
+      "preexisting": "file",
+      "refused": true,
+      "unchanged": true
+    },
+    {
+      "output": "pro68k-ext2-id1.hds",
+      "preexisting": "symlink",
+      "refused": true,
+      "unchanged": true
+    },
+    {
+      "output": "pro68k-ext2-id1.hds",
+      "preexisting": "dangling",
+      "refused": true,
+      "unchanged": true
+    },
+    {
+      "output": "pro68k-ext2-original.hds",
+      "preexisting": "file",
+      "refused": true,
+      "unchanged": true
+    },
+    {
+      "output": "pro68k-ext2-original.hds",
+      "preexisting": "symlink",
+      "refused": true,
+      "unchanged": true
+    },
+    {
+      "output": "pro68k-ext2-original.hds",
+      "preexisting": "dangling",
+      "refused": true,
+      "unchanged": true
+    },
+    {
+      "output": "ext2-fixture.json",
+      "preexisting": "file",
+      "refused": true,
+      "unchanged": true
+    },
+    {
+      "output": "ext2-fixture.json",
+      "preexisting": "symlink",
+      "refused": true,
+      "unchanged": true
+    },
+    {
+      "output": "ext2-fixture.json",
+      "preexisting": "dangling",
+      "refused": true,
+      "unchanged": true
+    },
+    {
+      "output": "pro68k-ext2-id1.hds",
+      "appeared_after_precheck": true,
+      "exclusive_create_refused": true,
+      "unchanged": true
+    },
+    {
+      "output": "pro68k-ext2-original.hds",
+      "appeared_after_precheck": true,
+      "exclusive_create_refused": true,
+      "unchanged": true
+    },
+    {
+      "output": "ext2-fixture.json",
+      "appeared_after_precheck": true,
+      "exclusive_create_refused": true,
+      "unchanged": true
+    }
+  ],
+  "actual_validated_media_before": {
+    "pro68k-ext2-id1.hds": "4b7413e16d0dff03f1c3c4c6fc696b5ae43db157cd28623670ce6fcc60210cb3",
+    "pro68k-ext2-original.hds": "2eee9b9e2bf5a4abe3306c077963832571c8c7ca14751471b54c5c85c3a41d09",
+    "ext2-fixture.json": "d9e6ce064989a9f4a45ac94523f0323b61cb3f8a3305d65c8d9685d156493afc",
+    "pro68k-scsi0.hds": "38ecf7243c9445416e5e410e426cc9461aa0fb07c632429b5982daaa75efcdba"
+  },
+  "actual_validated_media_after": {
+    "pro68k-ext2-id1.hds": "4b7413e16d0dff03f1c3c4c6fc696b5ae43db157cd28623670ce6fcc60210cb3",
+    "pro68k-ext2-original.hds": "2eee9b9e2bf5a4abe3306c077963832571c8c7ca14751471b54c5c85c3a41d09",
+    "ext2-fixture.json": "d9e6ce064989a9f4a45ac94523f0323b61cb3f8a3305d65c8d9685d156493afc",
+    "pro68k-scsi0.hds": "38ecf7243c9445416e5e410e426cc9461aa0fb07c632429b5982daaa75efcdba"
+  },
+  "actual_validated_media_unchanged": true
+}

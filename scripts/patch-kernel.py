@@ -4,7 +4,7 @@ import pathlib, sys, shutil
 root=pathlib.Path(sys.argv[1]); project=pathlib.Path(__file__).resolve().parents[1]
 def replace(file, old, new):
  p=root/file; s=p.read_text(); assert old in s, (file,old); p.write_text(s.replace(old,new,1))
-replace('arch/m68k/Kconfig.machine','if M68KCLASSIC\n','if M68KCLASSIC\n\nconfig X68000\n\tbool "Sharp X68000 noMMU bring-up"\n\tdepends on !MMU\n\tselect FB\n\tselect FB_CFB_FILLRECT\n\tselect FB_CFB_COPYAREA\n\tselect FB_CFB_IMAGEBLIT\n\tselect FB_IOMEM_FOPS\n\nconfig X68000_SCSI\n\tbool "Internal MB89352 read-only PIO SCSI"\n\tdepends on X68000 && SCSI\n\nconfig X68000_BAUD\n\tint "SCC-A boot baud rate"\n\tdepends on X68000\n\tdefault 78125\n\trange 1200 78125\n\n')
+replace('arch/m68k/Kconfig.machine','if M68KCLASSIC\n','if M68KCLASSIC\n\nconfig X68000\n\tbool "Sharp X68000 noMMU bring-up"\n\tdepends on !MMU\n\tselect FB\n\tselect FB_CFB_FILLRECT\n\tselect FB_CFB_COPYAREA\n\tselect FB_CFB_IMAGEBLIT\n\tselect FB_IOMEM_FOPS\n\nconfig X68000_SCSI\n\tbool "Internal MB89352 PIO SCSI (read-only by default)"\n\tdepends on X68000 && SCSI\n\nconfig X68000_BAUD\n\tint "SCC-A boot baud rate"\n\tdepends on X68000\n\tdefault 78125\n\trange 1200 78125\n\n')
 replace('arch/m68k/68000/Makefile','obj-y\t\t\t+= entry.o ints.o timers.o m68328.o','obj-y += entry.o\nifeq ($(CONFIG_X68000),y)\nobj-y += x68k.o x68k-entry.o x68k-video.o x68k-keyboard.o x68k-blit.o\nobj-$(CONFIG_X68000_SCSI) += x68k-scsi.o\nelse\nobj-y += ints.o timers.o m68328.o\nendif')
 for f in ['x68k.c','x68k-entry.S','x68k-video.c','x68k-keyboard.c','x68k-blit.S','x68k-scsi.c']: shutil.copy(project/'kernel'/f,root/'arch/m68k/68000'/f)
 # Normalize the 68000 six-byte hardware frame to Linux's eight-byte frame.

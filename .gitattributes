@@ -13,3 +13,8 @@ logs/debian/stage1-signature.log -text whitespace=-blank-at-eol,cr-at-eol
 
 # Actual MMU-media UART streams and emulator lifecycle evidence.
 logs/mmu-media/*.log -text whitespace=-blank-at-eol,cr-at-eol
+
+# Preserve exact SCSI-write objdump/compiler evidence.
+docs/scsi-write-evidence/queue-command-fixed.s -text whitespace=-blank-at-eol
+docs/scsi-write-evidence/toolchain-version.txt -text whitespace=-blank-at-eof
+docs/scsi-write-evidence/kernel-command.txt -text whitespace=-blank-at-eol

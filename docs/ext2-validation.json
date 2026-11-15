@@ -1,0 +1,99 @@
+{
+  "cpu": "MC68000",
+  "MHz": 24,
+  "RAM_MiB": 12,
+  "serial": "SCC-A 78125 8N1",
+  "port": 54379,
+  "before": {
+    "ID0": "38ecf7243c9445416e5e410e426cc9461aa0fb07c632429b5982daaa75efcdba",
+    "ID1": "2eee9b9e2bf5a4abe3306c077963832571c8c7ca14751471b54c5c85c3a41d09"
+  },
+  "phases": [
+    {
+      "phase": "write",
+      "commands": [],
+      "host_seed_hashes": "sha256sum /mnt/data/seed.bin /mnt/data/seed.txt\r\nrandom: crng init done\r\n8c46da9a629ea32dfba04a0a9eb91d525d681b064aa1d4cb89f334a734c1b8d2  /mnt/data/seed.bin\r\na30359fad9cfcb05c8edbee2e1bc4670a77049f5b738b8f526c008e8be118d04  /mnt/data/seed.txt\r\n/ # ",
+      "persisted_file_hashes": "sha256sum /mnt/data/linux-copy.bin /mnt/data/mission.txt\r\n8c46da9a629ea32dfba04a0a9eb91d525d681b064aa1d4cb89f334a734c1b8d2  /mnt/data/linux-copy.bin\r\n8254c05d300118a6fe7875658d1e90bfb7ab0ade146ffab7e1e994664b3b899a  /mnt/data/mission.txt\r\n/ # ",
+      "success": true,
+      "emulator_exit": 0,
+      "capture_exit": 0,
+      "host_checks": {
+        "fsck_exit": 0,
+        "super_exit": 0,
+        "seed.bin": {
+          "bytes": 65536,
+          "sha256": "8c46da9a629ea32dfba04a0a9eb91d525d681b064aa1d4cb89f334a734c1b8d2",
+          "exact_match": true
+        },
+        "seed.txt": {
+          "bytes": 45,
+          "sha256": "a30359fad9cfcb05c8edbee2e1bc4670a77049f5b738b8f526c008e8be118d04",
+          "exact_match": true
+        },
+        "linux-copy.bin": {
+          "bytes": 65536,
+          "sha256": "8c46da9a629ea32dfba04a0a9eb91d525d681b064aa1d4cb89f334a734c1b8d2",
+          "exact_match": true
+        },
+        "mission.txt": {
+          "bytes": 49,
+          "sha256": "8254c05d300118a6fe7875658d1e90bfb7ab0ade146ffab7e1e994664b3b899a",
+          "exact_match": true
+        }
+      },
+      "hashes": {
+        "ID0": "38ecf7243c9445416e5e410e426cc9461aa0fb07c632429b5982daaa75efcdba",
+        "ID1": "4b7413e16d0dff03f1c3c4c6fc696b5ae43db157cd28623670ce6fcc60210cb3"
+      }
+    },
+    {
+      "phase": "restart",
+      "commands": [],
+      "host_seed_hashes": "sha256sum /mnt/data/seed.bin /mnt/data/seed.txt\r\nrandom: crng init done\r\n8c46da9a629ea32dfba04a0a9eb91d525d681b064aa1d4cb89f334a734c1b8d2  /mnt/data/seed.bin\r\na30359fad9cfcb05c8edbee2e1bc4670a77049f5b738b8f526c008e8be118d04  /mnt/data/seed.txt\r\n/ # ",
+      "persisted_file_hashes": "sha256sum /mnt/data/linux-copy.bin /mnt/data/mission.txt\r\n8c46da9a629ea32dfba04a0a9eb91d525d681b064aa1d4cb89f334a734c1b8d2  /mnt/data/linux-copy.bin\r\n8254c05d300118a6fe7875658d1e90bfb7ab0ade146ffab7e1e994664b3b899a  /mnt/data/mission.txt\r\n/ # ",
+      "success": true,
+      "emulator_exit": 0,
+      "capture_exit": 0,
+      "host_checks": {
+        "fsck_exit": 0,
+        "super_exit": 0,
+        "seed.bin": {
+          "bytes": 65536,
+          "sha256": "8c46da9a629ea32dfba04a0a9eb91d525d681b064aa1d4cb89f334a734c1b8d2",
+          "exact_match": true
+        },
+        "seed.txt": {
+          "bytes": 45,
+          "sha256": "a30359fad9cfcb05c8edbee2e1bc4670a77049f5b738b8f526c008e8be118d04",
+          "exact_match": true
+        },
+        "linux-copy.bin": {
+          "bytes": 65536,
+          "sha256": "8c46da9a629ea32dfba04a0a9eb91d525d681b064aa1d4cb89f334a734c1b8d2",
+          "exact_match": true
+        },
+        "mission.txt": {
+          "bytes": 49,
+          "sha256": "8254c05d300118a6fe7875658d1e90bfb7ab0ade146ffab7e1e994664b3b899a",
+          "exact_match": true
+        }
+      },
+      "hashes": {
+        "ID0": "38ecf7243c9445416e5e410e426cc9461aa0fb07c632429b5982daaa75efcdba",
+        "ID1": "4b7413e16d0dff03f1c3c4c6fc696b5ae43db157cd28623670ce6fcc60210cb3"
+      }
+    }
+  ],
+  "ID0_unchanged": true,
+  "read_only_restart_ID1_unchanged": true,
+  "date": "2026-11-16",
+  "kernel": "7.3.4",
+  "implementation_commit": "b62eaa6",
+  "route": "SCSI ID0 / Human68k / current LOADLIN.X; FD0/FD1/HFS disconnected; no RAM injection",
+  "video": "640x480 VGA mode19",
+  "filesystem": "whole-disk ext2 ID1, 1KiB blocks, 256-byte inodes, no journal",
+  "header_preserved": true,
+  "ext4_tested": false,
+  "hardware_tested": false,
+  "crash_recovery_tested": false
+}

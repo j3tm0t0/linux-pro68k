@@ -1,0 +1,60 @@
+{
+  "image": "pro68k-ext2-id1.hds",
+  "bytes": 8388608,
+  "sha256": "2eee9b9e2bf5a4abe3306c077963832571c8c7ca14751471b54c5c85c3a41d09",
+  "sector_size": 512,
+  "sectors": 16384,
+  "header_hex": "58363853435349310200000040000100",
+  "superblock_offset": 1024,
+  "superblock_unchanged_by_header": true,
+  "mkfs_command": [
+    "mke2fs",
+    "-F",
+    "-t",
+    "ext2",
+    "-b",
+    "1024",
+    "-I",
+    "256",
+    "-m",
+    "0",
+    "-O",
+    "none,filetype,sparse_super,large_file",
+    "-E",
+    "lazy_itable_init=0",
+    "-U",
+    "68000000-0000-4000-8000-000000000029",
+    "-L",
+    "pro68k-data",
+    "-d",
+    "/project/build/ext2-seed",
+    "/project/artifacts/pro68k-ext2-id1.hds"
+  ],
+  "files": {
+    "seed.bin": {
+      "bytes": 65536,
+      "sha256": "8c46da9a629ea32dfba04a0a9eb91d525d681b064aa1d4cb89f334a734c1b8d2"
+    },
+    "seed.txt": {
+      "bytes": 45,
+      "sha256": "a30359fad9cfcb05c8edbee2e1bc4670a77049f5b738b8f526c008e8be118d04"
+    },
+    "linux-copy.bin": {
+      "bytes": 65536,
+      "sha256": "8c46da9a629ea32dfba04a0a9eb91d525d681b064aa1d4cb89f334a734c1b8d2"
+    },
+    "mission.txt": {
+      "bytes": 49,
+      "sha256": "8254c05d300118a6fe7875658d1e90bfb7ab0ade146ffab7e1e994664b3b899a"
+    }
+  },
+  "features": [
+    "filetype",
+    "sparse_super",
+    "large_file"
+  ],
+  "block_size": 1024,
+  "inode_size": 256,
+  "journal": false,
+  "e2fsprogs": "e2fsprogs\t1.47.2-3+b12"
+}

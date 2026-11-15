@@ -1,0 +1,33 @@
+{
+  "rootfs-base.cpio": {
+    "bytes": 381952,
+    "sha256": "a117a67c0ace9024a4e44e141caabf05160d00ae16f38c5e17a44ed3ba353949"
+  },
+  "rootfs.cpio": {
+    "bytes": 456192,
+    "sha256": "9cf2de58aaeeb2ab10de26f3eb89e2db3eaf0a301287666b8306b7a78293ba0f"
+  },
+  "scsi-write-test": {
+    "bytes": 73980,
+    "sha256": "30d00ec9c18667a2bf3f345c46458c49af6394d52eb00541b480d544ec84a99b"
+  },
+  "linux.bin": {
+    "bytes": 2384628,
+    "sha256": "4e277528418789724d35b56a1b91bffd061cdec7e71939f9b2498f567f831e89"
+  },
+  "LOADLIN.X": {
+    "bytes": 1628,
+    "sha256": "d0aa1a11b05e392d94c927966ff368279813a96385795d3487e5e584844748ac"
+  },
+  "helper_flags": "-m68000 -msep-data -fno-store-merging -fno-builtin -Os -Wall -Wextra -static -Wl,-elf2flt=-r",
+  "kernel_build": "PRO68K_SCSI_WRITE_ID1=1 scripts/build-kernel.sh",
+  "base_userland": "copied from prior validated scsi-driver rootfs; toolchain copied read-only from pro68k-clean-build-issue4; not a new clean userland build",
+  "driver_source_sha256": "68de93734912638081ea117c3f778b27b676f46249d64d659bf6c029a25a502c",
+  "LOADLIN_source": "copied validated PR41 binary, prior to PR52 loader error handling; SHA256 identifies tested binary",
+  "kernel/x68k-scsi.c_sha256": "68de93734912638081ea117c3f778b27b676f46249d64d659bf6c029a25a502c",
+  "tests/scsi/write-test.c_sha256": "78f778b8e8470cb6b317187aa300ed9e32308bef384def3f71e3b317cf9d5c13",
+  "tests/xeij/scsi-write-test.py_sha256": "fea2ef0e2dd2933ff47ec5e703903b5c5ed18646ffb094da9be0f5532ee597c1",
+  "XEiJ.jar_sha256": "90639578d90e8de2639f01657d5cb48adcff58e142193662cbae6a313af27221",
+  "SPC.java_sha256": "2471f52f59bb6c909361ec2f3d1f00af17c399fc082d1ce8b4e8aa59daef70ab",
+  "boot": "SCSI ID0 -> Human68k -> copied validated LOADLIN.X; FD0/FD1/HFS disconnected; no RAM injection"
+}
