@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-16",
+  "emulator": "XEiJ 0.26.10.08",
+  "CPU": "MC68000",
+  "MHz": 24,
+  "normal_RAM_MiB": 12,
+  "negative_RAM_MiB": 4,
+  "serial": "SCC-A 78125 8N1",
+  "code_commit": "ebd2bbb",
+  "cases": [
+    {
+      "case": "negative-fd",
+      "result": "PASS",
+      "pid": 78094,
+      "shutdown": "official prgTini",
+      "exit_code": 0,
+      "wall_seconds": 10.430560791000001,
+      "serial_bytes": 2089,
+      "serial_sha256": "52abca2690ab558db5361e72e7898054bb979ba7186665714f2962a97f51cb1d",
+      "args": [
+        "-boot=fd0",
+        "-fd0=<project-root>/.codex/worktrees/boot-errors/artifacts/error-boot.xdf",
+        "-fd1=<project-root>/.codex/worktrees/boot-errors/artifacts/pro68k-data.xdf",
+        "-sc0="
+      ]
+    },
+    {
+      "case": "negative-big",
+      "result": "PASS",
+      "pid": 78150,
+      "shutdown": "official prgTini",
+      "exit_code": 0,
+      "wall_seconds": 16.968766792,
+      "serial_bytes": 304,
+      "serial_sha256": "99ee596e020096ad2d6d2c72499f7a09f7e481a23b3c7eaa305dd3495076b988",
+      "args": [
+        "-boot=sc0",
+        "-sc0=<project-root>/.codex/worktrees/boot-errors/artifacts/error-big.hds",
+        "-fd0=",
+        "-fd1=",
+        "-hf0="
+      ]
+    },
+    {
+      "case": "negative-memory",
+      "result": "PASS",
+      "pid": 78217,
+      "shutdown": "official prgTini",
+      "exit_code": 0,
+      "wall_seconds": 8.937917584000001,
+      "serial_bytes": 2097,
+      "serial_sha256": "666cc55d7e26c3a49a216030c159a7946499a30a57064801511682e48c4e14ee",
+      "args": [
+        "-boot=fd0",
+        "-fd0=<project-root>/.codex/worktrees/boot-errors/artifacts/error-boot.xdf",
+        "-fd1=<project-root>/.codex/worktrees/boot-errors/artifacts/pro68k-data.xdf",
+        "-sc0=",
+        "-memory=4"
+      ]
+    },
+    {
+      "case": "positive-scsi",
+      "result": "PASS",
+      "pid": 78279,
+      "shutdown": "official prgTini",
+      "exit_code": 0,
+      "wall_seconds": 43.239636874999995,
+      "serial_bytes": 2611,
+      "serial_sha256": "365fe83364e33b21e8ad74122df201bce65619bc0f26f01f6ce9017e46d03539",
+      "args": [
+        "-boot=sc0",
+        "-sc0=<project-root>/.codex/worktrees/boot-errors/artifacts/pro68k-scsi0.hds",
+        "-fd0=",
+        "-fd1=",
+        "-hf0="
+      ]
+    },
+    {
+      "case": "positive-fd2",
+      "result": "PASS",
+      "pid": 78543,
+      "shutdown": "official prgTini",
+      "exit_code": 0,
+      "wall_seconds": 47.919109458,
+      "serial_bytes": 2528,
+      "serial_sha256": "b9380f28356150d4adcb979f6dc0ddf090abd5e7ca18360bd0f0e361efccdf6a",
+      "args": [
+        "-boot=fd0",
+        "-fd0=<project-root>/.codex/worktrees/boot-errors/artifacts/pro68k-boot.xdf",
+        "-fd1=<project-root>/.codex/worktrees/boot-errors/artifacts/pro68k-data.xdf",
+        "-sc0=",
+        "-hf0="
+      ]
+    }
+  ],
+  "unverified": [
+    "physical hardware",
+    "actual unreadable-sector E_READ/critical-device-error behavior",
+    "overlong command filename case"
+  ],
+  "initial_fixture_failure": "C:BIG.BIN was an unavailable HFS drive: E_OPEN DOS fffffff1 instead of E_SIZE; recorded actual output, official quit exit0. Capacity test moved to a dedicated SCSI copy; no loader change.",
+  "artifacts": {
+    "artifacts/LOADLIN.X": {
+      "bytes": 2438,
+      "sha256": "68586ba7050d68cc83a54bd61e6bc4b504d9950b9667cda78b1fb3e837060318"
+    },
+    "artifacts/linux.bin": {
+      "bytes": 2047212,
+      "sha256": "4de0e06a01a6f1c2fbf8bda6b7741eeb1330b606ff4ed84f6156c781237e762b"
+    },
+    "artifacts/pro68k-scsi0.hds": {
+      "bytes": 8421376,
+      "sha256": "cc308f528866a50faec68acf6239a23a11f3ccd7aae62a1f375b2a8e14f759a8"
+    },
+    "artifacts/pro68k-boot.xdf": {
+      "bytes": 1261568,
+      "sha256": "9861cc71ed605ed967a2af4f2e324a3533ff713a537055210015c7122eb4a668"
+    },
+    "artifacts/pro68k-data.xdf": {
+      "bytes": 1261568,
+      "sha256": "8b44fa68bb0e31b8ca75906ce85618211192a3c87fc0204e72aed1243797a4e8"
+    },
+    "artifacts/error-boot.xdf": {
+      "bytes": 1261568,
+      "sha256": "febd91f11c4b3330d8c466e8a7c181924c3d6e4a55b879f66aac6e149da3cd21"
+    },
+    "artifacts/error-big.hds": {
+      "bytes": 8421376,
+      "sha256": "c2803a60d1ee6af1f7b794d5c34853958a5e63d0a4888b605cceb97acf807a1d"
+    }
+  },
+  "local_reproduction_archive": {
+    "path": "artifacts/loader-error-reproduction.tar.gz",
+    "bytes": 2573,
+    "sha256": "f632dde7373bc3309f67313a9efb232885b7d3ef4eb0990555e61772b40591d5"
+  }
+}

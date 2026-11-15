@@ -24,35 +24,59 @@ static void serial_init(void)
  __asm__ volatile("move.w %0,%%sr"::"d"(sr):"memory");
  if(old>0)_dos_super(old);
 }
+static void report(const char *s) { say(s);serial_message(s); }
+static void number(long value)
+{
+ char s[11]="0x00000000";unsigned long v=(unsigned long)value;
+ for(int i=9;i>=2;--i){s[i]="0123456789abcdef"[v&15];v>>=4;}
+ report(s);
+}
+static int failure(const char *code,const char *message,const char *path,long dos)
+{
+ report("LOADLIN ERROR ");report(code);report(": ");report(message);
+ if(path){report(" ");report(path);}
+ if(dos<0){report(" (DOS=");number(dos);report(")");}
+ report("\r\nLinux has not been entered; returning to Human68k.\r\n"
+        "Check files, media and free RAM, then run LOADLIN again.\r\n"
+        "If DOS does not respond, reset and boot the Human68k disk.\r\n");
+ return 1;
+}
 static int append(const char *path,unsigned char *p,long cap)
 {
  int fd=_dos_open(path,0);long n,total=0;
- if(fd<0) {say("Cannot open ");say(path);say("\r\n");return -1;}
- while((n=_dos_read(fd,(char *)p+total,cap-total))>0){total+=n;if(total==cap){_dos_close(fd);return -1;}}
- _dos_close(fd); return n<0 ? -1 : total;
+ if(fd<0){failure("E_OPEN","cannot open",path,fd);return -1;}
+ while((n=_dos_read(fd,(char *)p+total,cap-total))>0){
+  total+=n;
+  if(total==cap){_dos_close(fd);failure("E_SIZE","combined image must be smaller than 7 MiB",path,0);return -1;}
+ }
+ _dos_close(fd);
+ if(n<0){failure("E_READ","read failed",path,n);return -1;}
+ if(!total){failure("E_EMPTY","empty image part",path,0);return -1;}
+ return total;
 }
 int loader_main(const unsigned char *cmd)
 {
  char names[2][128];int count=0;unsigned int j;
  long total=0,n;unsigned char *buffer;
  unsigned int pos=1;
- say("LOADLIN.X - X68000 Linux/noMMU loader\r\n");
- while(pos<=cmd[0] && count<2){
+ serial_init();serial_message("LOADLIN START 78125 8N1\r\n");
+ report("LOADLIN.X - X68000 Linux/noMMU loader\r\n");
+ while(pos<=cmd[0]){
   while(pos<=cmd[0] && cmd[pos]==' ')++pos;
   if(pos>cmd[0])break;
+  if(count==2)return failure("E_ARGS","expected one or two filenames",0,0);
   j=0;while(pos<=cmd[0] && cmd[pos]!=' ' && j<127)names[count][j++]=cmd[pos++];
+  if(pos<=cmd[0] && cmd[pos]!=' ')return failure("E_ARGS","filename exceeds 127 bytes",0,0);
   names[count++][j]=0;
  }
- if(!count){say("Usage: LOADLIN LINUX.BIN\r\n       LOADLIN A:LINUX.001 B:LINUX.002\r\n");return 1;}
- serial_init(); serial_message("LOADLIN START 78125 8N1\r\n");
+ if(!count){report("Usage: LOADLIN LINUX.BIN\r\n       LOADLIN A:LINUX.001 B:LINUX.002\r\n");return failure("E_ARGS","no image filename",0,0);}
  buffer=_dos_malloc(0x700000);
- if((intptr_t)buffer<0){say("Need 7 MiB of free DOS memory (12 MiB machine).\r\n");return 1;}
- for(int i=0;i<count;++i){say("Reading ");say(names[i]);say("\r\n");
-  serial_message("LOADLIN READ ");serial_message(names[i]);serial_message("\r\n");
+ if((intptr_t)buffer<0)return failure("E_MEMORY","need 7 MiB contiguous free DOS RAM (12 MiB target)",0,(long)buffer);
+ for(int i=0;i<count;++i){report("LOADLIN READ ");report(names[i]);report("\r\n");
   n=append(names[i],buffer+total,0x700000-total);
-  if(n<=0){say("Image read failed / too large\r\n");_dos_mfree(buffer);return 1;}total+=n;
+  if(n<0){_dos_mfree(buffer);return 1;}total+=n;
  }
- if(total<64 || buffer[0]!=0x46 || buffer[1]!=0xfc){say("Invalid raw kernel image\r\n");_dos_mfree(buffer);return 1;}
+ if(total<64 || buffer[0]!=0x46 || buffer[1]!=0xfc){_dos_mfree(buffer);return failure("E_IMAGE","expected raw 68000 kernel (>=64 bytes, entry 46fc); ELF/gzip are not supported",0,0);}
  say("Entering Linux. Serial: 78125 8N1, no flow control.\r\n");
  serial_message("LOADLIN ENTER LINUX\r\n");
  _dos_super(0);
