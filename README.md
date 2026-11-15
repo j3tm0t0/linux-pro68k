@@ -140,6 +140,11 @@ XEiJ 用 BootAgent の `format /absolute/path/scsi-template.hds 8` コマンド�
 内蔵フォーマッターから 8 MiB のテンプレートを作成できる。
 ログとハッシュは残すが、Human68k を含むディスクイメージは Git に同梱しない。
 
+
+## MMUありの通常Linux（68060）
+
+既存の68000/noMMU版と別に、XEiJ 060turbo・MC68060 75MHz・本体12MiB＋local128MiBで、通常の`CONFIG_MMU=y`カーネルを実行した。通常ELFのPID1、fork、子のSIGSEGV隔離まで検証済み。現時点ではデバッガーRAMロードの試験で、MMU版のHuman68k媒体起動やDebianの成功を意味しない。[実装・検証・再現手順](docs/mmu-bringup.md)を参照。
+
 ## このリポジトリについて
 
 開発中の作業リポジトリから、ソース、スクリプト、文書を節目ごとにまとめて公開している。

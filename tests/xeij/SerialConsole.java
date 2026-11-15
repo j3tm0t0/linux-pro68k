@@ -13,7 +13,7 @@ public class SerialConsole {
   JTextArea area=new JTextArea(34,110);area.setEditable(false);area.setFont(new Font(Font.MONOSPACED,Font.PLAIN,14));
   area.setBackground(new Color(20,24,29));area.setForeground(new Color(220,231,224));
   JTextField input=new JTextField();input.setFont(area.getFont());
-  JFrame frame=new JFrame("X68000 MC68000 / 12 MiB / SCC-A 78125 8N1 — serial terminal");
+  JFrame frame=new JFrame(System.getProperty("serial.title","X68000 MC68000 / 12 MiB / SCC-A 78125 8N1 — serial terminal"));
   JScrollPane scroll=new JScrollPane(area);frame.add(scroll,BorderLayout.CENTER);frame.add(input,BorderLayout.SOUTH);
   frame.pack();frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);frame.setVisible(true);
   input.addActionListener(e->{try{send(tx,input.getText()+"\r");input.setText("");}catch(Exception ex){ex.printStackTrace();}});

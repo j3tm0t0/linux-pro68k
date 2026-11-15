@@ -1,0 +1,38 @@
+{
+  "kernel": "7.3.4",
+  "CONFIG_MMU": true,
+  "CPU": "MC68060",
+  "MHz": 75,
+  "base_RAM_MiB": 12,
+  "local_RAM_MiB": 128,
+  "RAM_chunks": [
+    {
+      "base": "0x00000000",
+      "bytes": 12582912
+    },
+    {
+      "base": "0x10000000",
+      "bytes": 134217728
+    }
+  ],
+  "mmuTCR": "0x8000",
+  "mmuEnabled": true,
+  "entry_route": "debugger physical RAM load; standard Linux/m68k bootinfo; not LOADLIN/media boot",
+  "userspace": "libc-free static ELF PID1",
+  "tests": [
+    "ELF PID1",
+    "fork",
+    "child SIGSEGV on unmapped 0x40000000",
+    "parent wait4 confirms SIGSEGV and survives"
+  ],
+  "sha256": {
+    "linux-mmu.bin": "00ff289ae8eb8055a22da77ddafb014ee4d5b1756d80919973cb2468dff7f6b1",
+    "mmu-elf-init": "4b027789b12ad9539e384150ff1c55b33321dab9fb5cfa0ed6cd8a3d3f1a84e4",
+    "linux-stub.bin": "8fbd5956110f05c6e3283796a53087cb6c90edf5d3e75a00d75d9737b5e4c25e",
+    "mmu.config": "03246ebff4040f82044c939e820431a64f13c2af22776a9a80d12abf71da1db7"
+  },
+  "local_machine_id": 15,
+  "local_machine_id_upstream_assigned": false,
+  "FPU_bootinfo": 8,
+  "FPU_emulator": 6
+}
