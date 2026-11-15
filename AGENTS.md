@@ -1,11 +1,80 @@
-# Collaboration workflow
+# linux-pro68k の作業方針
 
-- Keep the project root checkout on `main`. Do not implement new changes or push directly to main.
-- Create one issue branch and one worktree per agent, under `<project-root>/.codex/worktrees/<task-name>`. Do not place worktrees beside the project or in a global directory.
-- Branch names should identify the issue or task. One agent owns each worktree and branch.
-- Scope changes to the assigned issue and state dependencies in the PR. Never edit another agent's worktree.
-- Each worktree must have separate build outputs, emulator config, disk copies, serial ports and container/volume names. Do not drive another agent's emulator or build concurrently against its volume.
-- Put generated outputs in ignored `build/` and `artifacts/` directories. Preserve validated serial logs and screenshots as evidence with their conditions.
-- Open a draft PR while integration is in progress. Mark ready only after relevant validation passes. Do not merge without the user's instruction.
-- Treat kernel serial output, an init attempt and a working shell as distinct validation levels. Never claim emulation proves real-hardware operation.
-- The canonical mission log is the GitHub Wiki. Keep facts, hypotheses, failed experiments and measured timings distinguishable.
+このリポジトリは X68000 向け Linux noMMU の実装・検証用。以下はユーザーと合意した運用。後続のユーザー指示を優先する。
+
+## ブランチと複数エージェント
+
+- プロジェクト直下の checkout は `main` に保つ。実装や文書変更を main へ直接 commit／push しない。
+- Issue／作業単位でブランチと worktree を作る。場所は必ず `<project-root>/.codex/worktrees/<task-name>/`。プロジェクトの隣やグローバルなディレクトリに作らない。
+- ブランチ名に作業内容か Issue 番号を含める。各 worktree／ブランチの担当を一人にし、別エージェントの worktree を変更しない。
+- コンテナ、Docker volume、ビルド出力、エミュレータ設定、書き込み可能なディスクコピー、シリアルTCPポートを worktree ごとに分離する。
+- 別の担当が使っているコンテナ／volume／エミュレータを操作しない。起動中のエミュレータが使用する媒体を上書きしない。
+- worktree の削除・整理前には、必要な ignored のイメージやログを保存する。Gitにない成果物を失わない。
+
+## GitHub Project と Issue
+
+- 管理先は [Project #7](https://github.com/users/j3tm0t0/projects/7)。すべての Issue を登録し、クローズ済みも残す。完了時にカードを削除・アーカイブしない。
+- Priority は **Hi／Mid／Low**。着手可能な Hi → Mid → Low の順に進める。同順位では後続作業の前提になるものを優先する。
+- **Backlog**: 依存待ち、または未具体化。Hiでも依存が未解消ならここに置く。
+- **Ready**: 作業と完了条件が具体的で、必要な依存が解消している。
+- **In progress**: 実際に着手した作業。原則としてエージェント一人につき実作業の子Issueは一件。親Issueは進捗の集約に使う。
+- **In review**: 実装と必要な検証を終え、PRをレビュー可能にした状態。
+- **Done**: 完了条件と必要な検証を満たした状態。実装変更はレビュー・マージまで済ませてからIssueをクローズし、Doneのカードを残す。
+- 実際の依存関係、着手理由、PR、検証根拠をIssue本文に記録する。親Issueのチェックリストと古い未マージ表記も整合させる。
+- Projectを現在の状態の正本とする。このファイルの作業例や過去ログだけで次のタスクを決めない。
+
+## PR、レビュー、マージ
+
+- 統合作業中はDraft PRを作り、必要な検証が通ってからレビュー可能にする。依存PRがある場合は明記し、必要ならそのブランチをベースにする。
+- **レビュー担当はAstra**。Astraへ、対象コミットと差分、保存した検証根拠を渡してレビューを依頼する。指摘は修正し、修正後の対象を再確認してもらう。
+- ユーザーは「AstraレビューがOKならマージしてよい」と許可済み。この方針が変更されていなければ、AstraのOKと必要なチェックを確認した後は、PRごとの再確認を求めずマージしてよい。
+- ブロッカーが残る、必要な検証が失敗している、またはAstraのレビューが得られていない状態でマージしない。別のレビューをAstraのOKとして扱わない。
+- レビュー後に差分が増えた場合は、その変更に必要な再確認を行う。マージ対象のheadがレビュー対象と一致することを確認する。
+- 依存PRを先にマージし、残るPRのベースをmainへ付け替えて差分を確認する。統合後はルートのmainをfast-forwardで同期する。
+- IssueやWikiから参照する作業ブランチ・成果物を、マージ直後に無条件で削除しない。
+
+## 対象機と操作仕様
+
+- 基準は Compact XVI 相当の **MC68000、MMUなし、FPUなし、RAM 12 MiB、24 MHz**。標準の動作確認はJavaの **XEiJ** で行う。
+- シリアルはSCC-A、**78125 bps、8N1、フロー制御なし**を使用する。設定値と連続受信性能の検証は区別する。
+- 画面の初期値は **640×480 VGA（水平約31.469 kHz）**。ユーザーは24 MHz時の実機の表示ずれを理由にこのモードを希望している。1024×848インターレースも選択肢とする。
+- **Opt.1＋テンキー `+`／`-`** で8×8・8×16・16×32フォントを変更する。解像度・同期タイミングは保ち、端末の行数と桁数を変える。端では循環させない。
+- **Opt.1＋F1／F2／F3** でtty1／tty2／tty3へ切り替える。各VTのシェルとフォントを独立して保持し、ショートカットの文字をシェルへ漏らさない。
+- シリアルを診断経路として残す。画面だけが壊れた場合にも調査できる構成にする。
+- `<project-root>/../x68k` はシリアルやXEiJの参照元として使える。参照先の設定・ソース・既存媒体を、このプロジェクトの作業で変更しない。
+
+## 起動媒体とストレージ
+
+- Human68k上の **LOADLIN.X** がLinuxとinitramfsをRAMへ読み込み、Linuxへ制御を渡す。
+- 起動は **1.2 MB FD二枚**、または小さな **Human68k用SCSI ID 0** を想定する。
+- Linuxの永続ストレージは **SCSI ID 1以降の別ディスク**で進める。ユーザーの既存HDDのパーティションを変更しない。
+- 最初はエミュレータ用の新しいテストディスクを使い、ディスク全体のext2を先に成立させてからext4を評価する。これは計画であり、実装済みとみなさない。
+- 生成物は担当worktreeのignoredな `artifacts/` 以下。主な名前は `pro68k-scsi0.hds`、`pro68k-boot.xdf`、`pro68k-data.xdf`、`LOADLIN.X`、`linux.bin`。
+- 起動確認済みのイメージを案内するときは、存在するworktree、版、ハッシュ、起動経路を確認する。ルートのmainにも同じファイルがあるとは仮定しない。
+- 生成・fsck成功・実際の起動成功を区別する。シリアル専用版のFD起動成功を、画面対応版のFD起動成功に読み替えない。
+
+## ビルドと68000固有の注意
+
+- `scripts/setup-build.sh` → `scripts/build-userland.sh` → `scripts/build-kernel.sh`、ローダーは `make -C bootloader` が基本。Docker内のコマンドは担当worktreeの `scripts/docker-exec.sh` を使う。
+- `build/env.sh`、`XEIJ_HOME`、`PRO68K_SERIAL_PORT` などで担当環境を指定する。別worktreeの既定値を流用して同じ資源へ接続しない。
+- ソース版・設定・チェックサムを保存する。クリーンビルドの確認には本当に新しい空volumeを使い、既存ビルドの複製を空からの再現と呼ばない。
+- bFLTの `-msep-data` はlibc、BusyBox、CRT、libgccまで一致させる。68000での奇数番地word／longアクセスや、コンパイラのstore mergingによる整列例外に注意する。
+- 描画の最適化では転送元・先・行幅の整列を確認する。68020以降専用の命令やMMUを前提にしない。VRAMのstrideは表示幅から推測しない。
+- 最新の構成・制約は `configs/`、`docs/local-console.md`、`docs/validation.md` と対応する検証JSONを参照する。
+
+## 検証と証跡
+
+- カーネルのログが出る、initを試す、シェルが動く、コマンドが成功する、という各段階を区別する。
+- デバッガーのRAMロードによる起動と、Human68k／LOADLIN.X／媒体からの起動を別に確認する。SCSI単独起動の試験ではFDやHFSへのフォールバックを排除する。
+- XEiJでCPU、クロック、RAM、画面モード、媒体、シリアル条件を記録する。エミュレータの成功を実機の成功としない。
+- 実際のシリアル生ログと、実際のエミュレータ画面のスクリーンショットを保存する。ログの欠落を創作で補ったり、端末画像を再構成して成功の証拠にしない。抜粋は抜粋と明記する。
+- 速度は開始・終了条件、試行回数、ホスト実時間かエミュレータ内時間かを記録する。画面モード・フォント・ユーザーランドなどが異なる比較を、アセンブラ単体の速度向上としない。
+- 変更に必要なビルド・構文チェック・統合試験を行う。文書だけの変更に、カーネル全体の再ビルドを要求しない。
+
+## Wikiと記事
+
+- 記事・ミッションログの正本は [GitHub Wiki](https://github.com/j3tm0t0/linux-pro68k-private/wiki/Mission-Log)。ユーザーから随時更新の許可がある。根拠のある進捗は確認待ちにせず反映してよい。
+- 一人称のミッションログとして、観測、仮説、実験、結果を区別し、乾いたユーモアを添える。既存小説の文章は転用しない。
+- 成功だけでなく、失敗の原因、修正、未検証事項、起動シリアルログ、スクリーンショットを残す。
+- Wikiタイトルには **REDZONEを入れない**。本文で実際の対象機を説明することとは区別する。
+- privateリポジトリの画像は公開raw URLで読めると仮定しない。Wikiに保存した画像には `images/...` の相対リンクを使う。
