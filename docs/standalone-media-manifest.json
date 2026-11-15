@@ -1,0 +1,16 @@
+{
+  "format": "pro68k standalone SCSI IPL v1",
+  "sector_bytes": 512,
+  "disk_bytes": 8388608,
+  "kernel_lba": 64,
+  "kernel_bytes": 2047212,
+  "kernel_sectors": 3999,
+  "kernel_sum32_be": "5395080c",
+  "load_address": "0x100000",
+  "entry_address": "0x100000",
+  "sha256": "d029767990758d79b564a5e81b227ab1435b384e8377108a1811e8324a6c97a1",
+  "kernel_sha256": "4de0e06a01a6f1c2fbf8bda6b7741eeb1330b606ff4ed84f6156c781237e762b",
+  "ipl_sha256_unpatched": "5da5d9630f049b8102240c96e214cf6123c0925bf36ff0e3601cc0f679683b3a",
+  "Human68k": false,
+  "filesystem": null
+}

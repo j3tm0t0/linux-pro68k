@@ -1,0 +1,23 @@
+{
+  "case": "final IPL; nonzero IOCS returns rejected",
+  "power_to_serial_prompt_wall_seconds": 32.764512417,
+  "samples": 1,
+  "timing": "100 ms agent command polling; serial TCP receive; approximate host wall time",
+  "CPU": "MC68000",
+  "MHz": 24,
+  "RAM_MiB": 12,
+  "GUI": "iconified; headless TCP capture",
+  "result": "SCSI ROM -> IPL -> Linux -> BusyBox uname + marker PASS",
+  "kernel_sha256": "4de0e06a01a6f1c2fbf8bda6b7741eeb1330b606ff4ed84f6156c781237e762b",
+  "shutdown": {
+    "method": "guarded official prgTini; wait for process exit",
+    "exit_code": 0
+  },
+  "review_fix": {
+    "IOCS_result": "S_READCAP and S_READ require D0 == 0, including positive SCSI status rejection",
+    "image_bytes_changed_from_initial_test": [
+      1138,
+      1268
+    ]
+  }
+}

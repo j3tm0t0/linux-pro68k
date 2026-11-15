@@ -1,0 +1,16 @@
+{
+  "case": "payload byte corrupted at kernel offset 128; metadata checksum unchanged",
+  "result": "loader rejected with checksum mismatch; no Linux banner",
+  "wall_seconds_to_rejection": 6.839442583,
+  "GUI": "XEiJ iconified; TCP capture without SerialConsole",
+  "serial_log": "logs/2026-11-16-standalone-bad-checksum.log",
+  "halt_observed": {
+    "PC": "0x2170",
+    "SR": "0x2700"
+  },
+  "shutdown": {
+    "method": "XEiJ.prgTini on EDT, through JDK Attach guarded by owned run directory",
+    "emulator_exit_code": 0,
+    "cleanup_log": "logs/2026-11-16-xeij-graceful-shutdown.log"
+  }
+}

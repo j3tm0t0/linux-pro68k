@@ -145,6 +145,13 @@ XEiJ 用 BootAgent の `format /absolute/path/scsi-template.hds 8` コマンド�
 
 既存の68000/noMMU版と別に、XEiJ 060turbo・MC68060 75MHz・本体12MiB＋local128MiBで、通常の`CONFIG_MMU=y`カーネルを実行した。通常ELFのPID1、fork、子のSIGSEGV隔離まで検証済み。現時点ではデバッガーRAMロードの試験で、MMU版のHuman68k媒体起動やDebianの成功を意味しない。[実装・検証・再現手順](docs/mmu-bringup.md)を参照。
 
+## Human68kを使わない直接起動
+
+新しい専用SCSI媒体へ自作IPLと生カーネルを配置し、ROM IPLからLinux/noMMUと
+BusyBoxへ直接入る経路も用意している。Human68kやFATは使用せず、ROM IOCSで読み出す。
+XEiJのMC68000・24MHz・12MiBでSCSI単独起動と画面・キー・3VTを確認。
+形式・制限・生成手順は [独立IPL](docs/standalone-boot.md) を参照。
+
 ## このリポジトリについて
 
 開発中の作業リポジトリから、ソース、スクリプト、文書を節目ごとにまとめて公開している。

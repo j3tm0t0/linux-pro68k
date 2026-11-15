@@ -1,0 +1,8 @@
+{
+  "existing_image_refused_without_change": true,
+  "invalid_raw_kernel_refused_without_output": true,
+  "too_small_disk_refused_without_output": true,
+  "existing_manifest_refused_without_change": true,
+  "disk_payload_matches_kernel_and_checksum": true,
+  "ipl_bytes": 846
+}

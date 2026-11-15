@@ -1,0 +1,11 @@
+{
+  "case": "final IPL payload corruption after nonzero IOCS fix",
+  "result": "checksum rejected, no Linux banner",
+  "corrupted_byte_offset": 32896,
+  "GUI": "iconified; headless TCP capture",
+  "shutdown": {
+    "method": "guarded official prgTini request; parent Popen.wait reaps child",
+    "exit_code": 0,
+    "no_signals": true
+  }
+}
