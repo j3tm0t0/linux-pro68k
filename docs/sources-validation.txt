@@ -1,0 +1,8 @@
+Buildroot e6f2bd40ef8acfd22d8e3840eb21341857a5bede: 6 source hash definitions match the lock
+Boot kernel source version verified
+Core downloaded archives verified
+Boot kernel archive verified
+source verification failed: Buildroot HEAD mismatch: expected 0000000000000000000000000000000000000000, got e6f2bd40ef8acfd22d8e3840eb21341857a5bede; use a separate volume, do not reset an active tree
+source verification failed: BusyBox: pinned archive/hash not found in package/busybox/busybox.hash
+source verification failed: archive hash mismatch: /project/build/fixtures/downloads/busybox/busybox-1.38.0.tar.bz2
+source verification failed: kernel version mismatch: expected 7.3.4, got 6.12.117

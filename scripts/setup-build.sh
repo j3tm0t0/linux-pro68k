@@ -24,4 +24,9 @@ if [ ! -d buildroot ]; then
  git clone https://github.com/buildroot/buildroot.git buildroot
  git -C buildroot checkout e6f2bd40ef8acfd22d8e3840eb21341857a5bede
 fi
+verify_args=(--linux-tree /work/linux-7.3.4)
+if [ -f /work/linux-7.3.4.tar.xz ]; then
+ verify_args+=(--linux-archive /work/linux-7.3.4.tar.xz)
+fi
+python3 /project/scripts/verify-source-pins.py /work/buildroot "${verify_args[@]}"
 '

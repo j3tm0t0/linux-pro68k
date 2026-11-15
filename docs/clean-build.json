@@ -1,0 +1,88 @@
+{
+  "issue": 4,
+  "source_commit": "acb4b0c30d8336ea277d1f828e057cd6e69b0036",
+  "started_utc": "2026-11-15T10:22:17.911649+00:00",
+  "container": "pro68k-clean-build-issue4",
+  "volume": "pro68k-clean-build-issue4",
+  "volume_existed_at_start": false,
+  "stages": [
+    {
+      "name": "setup",
+      "exit_code": 0,
+      "wall_seconds": 74.315711
+    },
+    {
+      "name": "userland",
+      "exit_code": 0,
+      "wall_seconds": 573.05337975
+    },
+    {
+      "name": "kernel",
+      "exit_code": 0,
+      "wall_seconds": 12.900793833999955
+    },
+    {
+      "name": "loader",
+      "exit_code": 0,
+      "wall_seconds": 0.23127899999997226
+    }
+  ],
+  "total_build_wall_seconds": 660.5011635839999,
+  "toolchain_proof": [
+    "m68k-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0",
+    "m68k-linux-gcc.br_real (Buildroot 2026.11-rc1-2-ge6f2bd40ef-dirty) 15.3.0",
+    "GNU ld (GNU Binutils) 2.46.1",
+    "e6f2bd40ef8acfd22d8e3840eb21341857a5bede",
+    "/work/buildroot-out/target/bin/busybox: BFLT executable - version 4 ram gotpic",
+    "sepdata-libgcc-stamp-present",
+    "m68k-xelf-gcc (elf2x68k) 13.5.0"
+  ],
+  "artifacts": {
+    "linux.bin": {
+      "bytes": 2047212,
+      "sha256": "4de0e06a01a6f1c2fbf8bda6b7741eeb1330b606ff4ed84f6156c781237e762b"
+    },
+    "rootfs.cpio": {
+      "bytes": 381952,
+      "sha256": "a117a67c0ace9024a4e44e141caabf05160d00ae16f38c5e17a44ed3ba353949"
+    },
+    "LOADLIN.X": {
+      "bytes": 1628,
+      "sha256": "d0aa1a11b05e392d94c927966ff368279813a96385795d3487e5e584844748ac"
+    },
+    "vmlinux": {
+      "bytes": 2603368,
+      "sha256": "e52983793f7c0cfcd53b063f9c96a004cdc7d2c3913a8559bbe937b4f982d1c4"
+    },
+    "System.map": {
+      "bytes": 330392,
+      "sha256": "54e6475c18251b1479eb84c8236435d3a88f4c218addb3046ea62fe5f809b30d"
+    }
+  },
+  "scope": "Functional reproduction from a new empty volume; not a bit-for-bit reproducibility claim. Source code acb4b0c; later branch changes before this record were documentation only.",
+  "raw_build_log_archive": {
+    "path": "artifacts/clean-build-logs.tar.gz",
+    "bytes": 367942,
+    "sha256": "38535a1205dd40d8fdcca151a15deadefbc8582fd22eafa27ff40ccf7f033c51"
+  },
+  "runtime_validation": {
+    "date": "2026-11-16",
+    "emulator": "XEiJ 0.26.10.08",
+    "CPU": "MC68000",
+    "MHz": 24,
+    "RAM_MiB": 12,
+    "serial_baud": 78125,
+    "serial_TCP_port": 54371,
+    "mode": "640x480",
+    "route": "Power on -> SCSI ID0 -> Human68k -> freshly built LOADLIN.X -> freshly built kernel/initramfs -> BusyBox; no FDD/HFS/RAM injection",
+    "checks": [
+      "uname output",
+      "local keyboard marker",
+      "8x8/8x16/16x32 stty dimensions",
+      "shortcut consumption",
+      "three independent VT variables",
+      "font retention across VT switches"
+    ],
+    "result": "PASS: local keyboard, fonts and terminal sizes, shortcut consumption, three independent VTs"
+  }
+}

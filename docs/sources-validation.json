@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-16",
+  "issue": 3,
+  "lock_sha256": "8ea17689e7039596cdce2f27b7192f6a4536aea418242cc5015c1e078a54d7c7",
+  "method": "temporary dedicated container; existing source volume and project mounted read-only",
+  "buildroot_commit": "e6f2bd40ef8acfd22d8e3840eb21341857a5bede",
+  "positive": [
+    "Buildroot HEAD matches",
+    "kernel Makefile version 7.3.4 matches",
+    "6 core archive hash definitions match",
+    "6 cached source archive hashes match",
+    "boot kernel archive SHA-256 matches"
+  ],
+  "negative_rejected": [
+    "wrong Buildroot commit",
+    "wrong hash definition",
+    "corrupt cached archive",
+    "wrong kernel version"
+  ],
+  "syntax_checks": [
+    "outer and Docker inner Bash script",
+    "Python compile",
+    "JSON parse",
+    "git diff --check"
+  ],
+  "not_run": [
+    "full setup-build.sh / Docker rebuild",
+    "kernel or userspace compilation",
+    "emulator boot"
+  ],
+  "base_commit": "caca8ae78e1ee4837f176548fbdbc76a69056887",
+  "verifier_sha256": "4d3d70c69af64b4339da6bd8ff143e2391dd2c18a4311575f10c182ca5fafcb8",
+  "setup_script_sha256": "49daeef7b404389f27d6e0b3daf1a96bc0dc32d808822e1edaf3868ed0469f7c"
+}

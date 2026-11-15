@@ -92,6 +92,12 @@ Linux 移行後に Human68k へ戻る機能はない。再起動はリセット�
 [測定値](docs/debugger-boot-time.json) と [端末画面](docs/images/serial-shell.png) を参照。
 `/proc/cpuinfo` の Clocking は遅延ループ由来の推定値で、XEiJ の設定は 24.0 MHz。
 
+## ソース版とライセンス
+
+[採用ソース・取得先・ライセンス・更新方針](docs/sources.md)と
+[固定版／チェックサム台帳](docs/sources.lock.json)を参照。Buildrootは固定コミットの
+開発スナップショットで、カーネル用・ユーザーランド用・Human68k用のコンパイラを区別する。
+
 ## 一次資料
 
 - [Linux m68k](https://github.com/torvalds/linux/tree/master/arch/m68k)

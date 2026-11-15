@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "recorded_date": "2026-11-16",
+  "linux": {
+    "version": "7.3.4",
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.4.tar.xz",
+    "sha256": "b11b6df8295e8e991ff040b71aaa4994a8b55caa23b6b092907f195b5840fd1f",
+    "license": "GPL-2.0-only WITH Linux-syscall-note; individual files may differ",
+    "license_files": ["COPYING", "LICENSES/preferred/GPL-2.0", "LICENSES/exceptions/Linux-syscall-note"]
+  },
+  "buildroot": {
+    "repository": "https://github.com/buildroot/buildroot.git",
+    "commit": "e6f2bd40ef8acfd22d8e3840eb21341857a5bede",
+    "version_description": "2026.11-rc1-2-ge6f2bd40ef",
+    "license": "GPL-2.0-or-later; individual files and package patches may differ",
+    "license_files": ["COPYING"]
+  },
+  "components": [
+    {
+      "name": "BusyBox", "version": "1.38.0",
+      "url": "https://www.busybox.net/downloads/busybox-1.38.0.tar.bz2",
+      "archive": "busybox-1.38.0.tar.bz2", "download_subdir": "busybox",
+      "hash_file": "package/busybox/busybox.hash", "algorithm": "sha256",
+      "digest": "34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2",
+      "license": "GPL-2.0-only; bundled bzip2 code bzip2-1.0.6",
+      "license_files": ["LICENSE", "archival/libarchive/bz/LICENSE"]
+    },
+    {
+      "name": "uClibc-ng", "version": "1.0.59",
+      "url": "https://downloads.uclibc-ng.org/releases/1.0.59/uClibc-ng-1.0.59.tar.xz",
+      "archive": "uClibc-ng-1.0.59.tar.xz", "download_subdir": "uclibc",
+      "hash_file": "package/uclibc/uclibc.hash", "algorithm": "sha256",
+      "digest": "86c6f15971bfb14156850f2e36906dac5a69df7b3e688216d1aea09d2db54174",
+      "license": "LGPL-2.1-or-later", "license_files": ["COPYING.LIB"]
+    },
+    {
+      "name": "GCC (userland toolchain)", "version": "15.3.0",
+      "url": "https://ftp.gnu.org/gnu/gcc/gcc-15.3.0/gcc-15.3.0.tar.xz",
+      "archive": "gcc-15.3.0.tar.xz", "download_subdir": "gcc",
+      "hash_file": "package/gcc/gcc.hash", "algorithm": "sha512",
+      "digest": "0de9e296153b52c021b1c7e63c9c62151d7a0ac03f23ce6e9f772c1b0eb783f6acdd81cc4567bfe4128a6f64968c2cfc8eff40b36229cba7425349f7d637c654",
+      "license": "Source tree: GPL-2.0, GPL-3.0, LGPL-2.1, LGPL-3.0; target runtime: GPL-3.0 with GCC Runtime Library Exception",
+      "license_files": ["COPYING", "COPYING3", "COPYING.LIB", "COPYING3.LIB", "COPYING.RUNTIME"]
+    },
+    {
+      "name": "binutils (userland toolchain)", "version": "2.46.1",
+      "url": "https://ftp.gnu.org/gnu/binutils/binutils-2.46.1.tar.xz",
+      "archive": "binutils-2.46.1.tar.xz", "download_subdir": "binutils",
+      "hash_file": "package/binutils/binutils.hash", "algorithm": "sha512",
+      "digest": "a5c65e56e400ed3fb8906a995dbb93eb5bea54b16344244653d7f44ef29ceb60270da263b19d25302c37759784e14fcb4b9421b29e0e2c7f450bd99f6bb4595c",
+      "license": "GPL-3.0-or-later, GPL-2.0-or-later, LGPL-2.1-or-later",
+      "license_files": ["COPYING", "COPYING3", "COPYING.LIB"]
+    },
+    {
+      "name": "elf2flt", "version": "2024.05",
+      "url": "https://github.com/uclinux-dev/elf2flt/archive/v2024.05/elf2flt-2024.05.tar.gz",
+      "archive": "elf2flt-2024.05.tar.gz", "download_subdir": "elf2flt",
+      "hash_file": "package/elf2flt/elf2flt.hash", "algorithm": "sha256",
+      "digest": "9fd899d0c66552ecb175ff6764e5af810aa1bb78db38a64768a1b97c3c62199d",
+      "license": "GPL-2.0-or-later", "license_files": ["LICENSE.TXT"]
+    },
+    {
+      "name": "Linux headers (libc build)", "version": "6.12.117",
+      "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.117.tar.xz",
+      "archive": "linux-6.12.117.tar.xz", "download_subdir": "linux",
+      "hash_file": "linux/before-6.17/linux-headers.hash", "algorithm": "sha256",
+      "digest": "74e99aa5e60e242e0a165fed8cb2ea0d054bf7a401f01861d403d75733456613",
+      "license": "GPL-2.0-only WITH Linux-syscall-note; individual files may differ",
+      "license_files": ["COPYING", "LICENSES/preferred/GPL-2.0", "LICENSES/exceptions/Linux-syscall-note"]
+    }
+  ]
+}
