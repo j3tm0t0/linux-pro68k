@@ -21,8 +21,14 @@ GitHub の Sub-issues にマイルストーン → 実装・検証タスクの 2
 
 ## 検証状況
 
-2026-11-15: XEiJ の MC68000・12 MB 構成で Linux 7.3.4 の RAM 認識、MFP タイマー、SCC TTY 初期化、および `/bin/sh` 起動の試行まで確認。BusyBox のプロンプトは未到達で、ユーザーランドへの引き継ぎを調査中。
+2026-11-15: XEiJ の MC68000・12 MB・24 MHz で Linux 7.3.4 と BusyBox のシリアル操作を確認。uname、procfs、CPU・RAM 情報、RAM ファイルの読み書きの統合テストが成功。FD 1.2 MB 2 枚と SCSI ID 0 の Human68k から LOADLIN.X 経由で起動。78125 bps 設定、エミュレータ試験の入力間隔は 150 ms。実機は未確認。
 
 ## 記事と証跡
 
-[ミッションログ形式の記事下書き]((非公開のページ))（Pages の閲覧権限が必要）。成功ブートのシリアル全ログ、スクリーンショット、24 MHz の起動計測条件と結果を保存する。
+[ミッションログ形式の記事下書き](https://github.com/j3tm0t0/linux-pro68k-private/wiki/Mission-Log)。成功ブートのシリアル全ログ、スクリーンショット、24 MHz の起動計測条件と結果を保存する。
+
+## 画面と標準キーボード
+
+- [ ] [M7 画面コンソールと標準キーボード](https://github.com/j3tm0t0/linux-pro68k-private/issues/31)
+
+実装と検証の PR: #30。画面・キーボードの調査 PR: #36。マージはまだ行っていない。

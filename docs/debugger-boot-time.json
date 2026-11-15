@@ -1,0 +1,9 @@
+{
+  "route": "debugger RAM load; media loading excluded",
+  "wall_seconds": 25.253378667,
+  "emulated_seconds": 25.290965488124,
+  "MHz": 24.0,
+  "MPU": 1,
+  "sampling": "100 ms agent command polling; approximate",
+  "baud": 78125
+}

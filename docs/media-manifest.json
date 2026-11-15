@@ -1,0 +1,18 @@
+{
+  "pro68k-boot.xdf": {
+    "bytes": 1261568,
+    "sha256": "54b0b4b8c4eeb63715e0bce89346ec62d8385105b88d60e139e84a8aa27df18f"
+  },
+  "pro68k-data.xdf": {
+    "bytes": 1261568,
+    "sha256": "90b617e1679b2b574a4ccb8f38116e380aef3ef2bceeb390a04b09f56d8a837c"
+  },
+  "pro68k-scsi0.hds": {
+    "bytes": 8421376,
+    "sha256": "7f7f0b7430b3829c0627395834d68fa38318ae044fe09ee6376a74a62b5d2fe2"
+  },
+  "linux.bin": {
+    "bytes": 2082436,
+    "sha256": "9cccbd92bcb211f43055562d8a9d00fe3b87d457660595d1f0d35e002a3553ea"
+  }
+}

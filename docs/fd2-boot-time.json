@@ -1,0 +1,14 @@
+{
+  "route": "fd2",
+  "power_to_prompt_wall_seconds": 39.889312749999995,
+  "power_to_prompt_emulated_seconds": 39.931536521385,
+  "MHz": 24.0,
+  "MPU": 1,
+  "baud": 78125,
+  "samples": 1,
+  "sampling": "100 ms agent command polling; 50 ms log polling; approximate",
+  "host_event_seconds": {
+    "handover_message": 11.849171708
+  },
+  "handover_message_to_prompt_wall_seconds": 28.040141041999995
+}

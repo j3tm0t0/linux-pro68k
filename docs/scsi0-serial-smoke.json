@@ -1,0 +1,32 @@
+[
+  {
+    "command": "uname -a",
+    "passed": true,
+    "wall_seconds_including_input_pacing": 2.8256289580000002
+  },
+  {
+    "command": "mount -t proc proc /proc",
+    "passed": true,
+    "wall_seconds_including_input_pacing": 5.243919375000001
+  },
+  {
+    "command": "cat /proc/cpuinfo",
+    "passed": true,
+    "wall_seconds_including_input_pacing": 4.1907815
+  },
+  {
+    "command": "head -8 /proc/meminfo",
+    "passed": true,
+    "wall_seconds_including_input_pacing": 4.7392319999999994
+  },
+  {
+    "command": "echo PRO68K_FILE_OK > /tmp/pro68k.txt",
+    "passed": true,
+    "wall_seconds_including_input_pacing": 5.892397125000002
+  },
+  {
+    "command": "cat /tmp/pro68k.txt",
+    "passed": true,
+    "wall_seconds_including_input_pacing": 4.567616542
+  }
+]

@@ -14,5 +14,5 @@ exec "$JAVA_HOME/bin/java" -javaagent:"$PWD/build/bootagent.jar=$PWD/build/xeij/
  -ini="$PWD/build/xeij/XEiJ.ini" -saveonexit=off -config=default -model=Compact -memory=12 -mpu=0 -clock=24 \
  -boot=fd0 -fd0="$PWD/build/xeij/human.xdf" -hf0="$PWD/artifacts" \
  -pastepipe=on -pipeencoding=utf8 -flrinformed=on -usecanvas=off \
- -tcpiphost=127.0.0.1 -tcpipport=54369 -tcpiputf8=off \
+ -tcpiphost=127.0.0.1 -tcpipport=${PRO68K_SERIAL_PORT:-54369} -tcpiputf8=off \
  -rs232cconnection='TCP%2FIP+%E2%87%94+AUX' "$@"

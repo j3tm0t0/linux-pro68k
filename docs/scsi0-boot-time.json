@@ -1,0 +1,16 @@
+{
+  "route": "scsi0-final",
+  "power_to_prompt_wall_seconds": 35.061081083,
+  "power_to_prompt_emulated_seconds": 35.01496431637,
+  "MHz": 24.0,
+  "MPU": 1,
+  "baud": 78125,
+  "samples": 1,
+  "sampling": "100 ms agent command polling; 50 ms log polling; approximate",
+  "host_event_seconds": {
+    "loader_start": 4.519869750000001,
+    "handover_message": 7.022639917
+  },
+  "loader_message_to_prompt_wall_seconds": 30.541211332999996,
+  "handover_message_to_prompt_wall_seconds": 28.038441166
+}

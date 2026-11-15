@@ -1,1 +1,2 @@
-logs/*.log -text whitespace=cr-at-eol
+# Serial logs preserve raw CRLF and the trailing space in the shell prompt.
+logs/*.log -text whitespace=-blank-at-eol,cr-at-eol

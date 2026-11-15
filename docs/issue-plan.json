@@ -129,7 +129,7 @@
       ],
       [
         "README と記事下書きを更新する",
-        "ビルドと起動の手順、LOADLIN.X の仕組み、68000 の例外と整列問題、FD／SCSI 構成、計測結果と制限を整理する。記事: (非公開のページ)",
+        "ビルドと起動の手順、LOADLIN.X の仕組み、68000 の例外と整列問題、FD／SCSI 構成、計測結果と制限を整理する。記事: https://github.com/j3tm0t0/linux-pro68k-private/wiki/Mission-Log",
         "別環境で手順を追える README と、起動ログ・スクショを含む記事下書きがある。"
       ]
     ]

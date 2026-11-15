@@ -12,6 +12,8 @@
 #include <asm/machdep.h>
 #include <asm/setup.h>
 #include <asm/traps.h>
+#include "ints.h"
+void __init trap_init(void);
 #define REG(a) (*(volatile unsigned char *)(a))
 #define MFP(n) REG(0xe88001 + 2*(n))
 #define SCC REG(0xe98005)
@@ -29,27 +31,29 @@ static struct tty_driver *x68k_console_device(struct console *co, int *idx) { *i
 static struct console con = { .name="ttyX", .write=console_write, .device=x68k_console_device,
  .flags=CON_PRINTBUFFER, .index=-1 };
 static void halt(void) { local_irq_disable(); puts_serial("\nX68000 halted. Reset to restart.\n"); for (;;) asm volatile("stop #0x2700"); }
-extern void system_call(void), x68k_timer_entry(void), x68k_fault_entry(void);
+extern void system_call(void), x68k_timer_entry(void), x68k_scc_entry(void), x68k_fault_entry(void);
 void __init trap_init(void)
 {
  unsigned int i;
  for (i=2; i<256; i++) _ramvec[i] = (e_vector)x68k_fault_entry;
  _ramvec[32] = system_call;
  _ramvec[0x45] = x68k_timer_entry;
+ _ramvec[0x70] = x68k_scc_entry;
 }
-static void mask_irq(struct irq_data *d) { MFP(10) &= ~0x20; }
-static void unmask_irq(struct irq_data *d) { MFP(10) |= 0x20; }
+static void mask_irq(struct irq_data *d) { if (d->irq==6) wr(1,0); else MFP(10) &= ~0x20; }
+static void unmask_irq(struct irq_data *d) { if (d->irq==6) wr(1,0x10); else MFP(10) |= 0x20; }
 static struct irq_chip chip={ .name="X68K-MFP", .irq_mask=mask_irq, .irq_unmask=unmask_irq };
 void __init init_IRQ(void)
 {
  irq_set_chip_and_handler(5, &chip, handle_simple_irq);
+ irq_set_chip_and_handler(6, &chip, handle_simple_irq);
 }
 static u32 ticks;
 static u64 read_clock(struct clocksource *cs) { return ticks; }
 static struct clocksource clock={ .name="mfp-c", .rating=100, .read=read_clock,
  .mask=CLOCKSOURCE_MASK(32), .flags=CLOCK_SOURCE_IS_CONTINUOUS };
 static irqreturn_t tick(int irq, void *unused) { ++ticks; legacy_timer_tick(1); return IRQ_HANDLED; }
-void process_int(int vec, struct pt_regs *regs) { do_IRQ(5, regs); }
+void process_int(int vec, struct pt_regs *regs) { do_IRQ(vec==0x70 ? 6 : 5, regs); }
 static void __init timer_init(void)
 {
  if (request_irq(5, tick, IRQF_TIMER, "mfp-c", NULL)) panic("MFP timer IRQ");
@@ -65,13 +69,13 @@ void __init config_BSP(char *command, int len)
  MFP(12)=0; MFP(13)=0; MFP(14)=0;
  REG(0xe9c001)=0; /* IOC interrupt mask */
  for (i=0; i<4; ++i) REG(0xe84007+0x40*i)=0x10; /* abort DMA */
- REG(0xe8e001)=0; /* only lowest 8 KiB are supervisor-only */
+ REG(0xe86001)=0; /* supervisor-area register: lowest 8 KiB only */
  wr(9,0xc0); wr(4,0x44); wr(1,0); wr(3,0xc0); wr(5,0x60);
- wr(10,0); wr(11,0x50); wr(12,14); wr(13,0); wr(14,3);
+ wr(10,0); wr(11,0x50); wr(12,((5000000U+16U*CONFIG_X68000_BAUD)/(32U*CONFIG_X68000_BAUD))-2); wr(13,0); wr(14,3);
  wr(3,0xc1); wr(5,0xea); wr(9,0);
  mach_sched_init=timer_init; mach_reset=halt; mach_halt=halt;
  register_console(&con);
- pr_info("X68000: MC68000, no MMU, 12 MiB RAM, SCC-A 9600 8N1\n");
+ pr_info("X68000: MC68000, no MMU, 12 MiB RAM, SCC-A %d 8N1\n", CONFIG_X68000_BAUD);
 }
 static int tty_open(struct tty_struct *tty, struct file *f) { return tty_port_open(&port,tty,f); }
 static void tty_close(struct tty_struct *tty, struct file *f) { tty_port_close(&port,tty,f); }
@@ -82,13 +86,13 @@ static unsigned int chars_in_buffer(struct tty_struct *tty) { return 0; }
 static void x68k_tty_hangup(struct tty_struct *tty) { tty_port_hangup(&port); }
 static const struct tty_operations ops={ .open=tty_open,.close=tty_close,.write=tty_write,
  .write_room=write_room,.chars_in_buffer=chars_in_buffer,.hangup=x68k_tty_hangup };
-static struct timer_list poll_timer;
-static void poll_rx(struct timer_list *t)
+static irqreturn_t serial_rx(int irq, void *unused)
 {
  int n=64;
  while ((SCC&1) && n--) { unsigned char c=DATA; delay_scc(); tty_insert_flip_char(&port,c,TTY_NORMAL); }
  tty_flip_buffer_push(&port);
- mod_timer(&poll_timer,jiffies+1);
+ SCC=0x38; delay_scc(); /* reset highest interrupt under service */
+ return IRQ_HANDLED;
 }
 static int __init serial_init(void)
 {
@@ -100,10 +104,13 @@ static int __init serial_init(void)
  driver->driver_name="x68k-scc"; driver->name="ttyX";
  driver->major=204; driver->minor_start=240; driver->type=TTY_DRIVER_TYPE_SERIAL;
  driver->subtype=SERIAL_TYPE_NORMAL; driver->init_termios=tty_std_termios;
- driver->init_termios.c_cflag=B9600|CS8|CREAD|CLOCAL;
+ driver->init_termios.c_cflag=BOTHER|CS8|CREAD|CLOCAL;
+ driver->init_termios.c_ispeed=CONFIG_X68000_BAUD;
+ driver->init_termios.c_ospeed=CONFIG_X68000_BAUD;
  tty_set_operations(driver,&ops); tty_port_link_device(&port,driver,0);
  ret=tty_register_driver(driver); if(ret) return ret;
- timer_setup(&poll_timer,poll_rx,0); mod_timer(&poll_timer,jiffies+1);
- pr_info("X68000 SCC-A ttyX0 ready (polled RX)\n"); return 0;
+ ret=request_irq(6,serial_rx,0,"scc-a",NULL); if(ret) return ret;
+ wr(2,0x70); wr(9,8); wr(1,0x10);
+ pr_info("X68000 SCC-A ttyX0 ready (interrupt RX)\n"); return 0;
 }
 device_initcall(serial_init);

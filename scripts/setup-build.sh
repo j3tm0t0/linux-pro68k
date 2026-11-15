@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+mkdir -p build
+[ ! -f build/env.sh ] || . ./build/env.sh
+instance=$(printf '%s' "$PWD" | shasum -a 256 | cut -c1-8)
+PRO68K_CONTAINER=${PRO68K_CONTAINER:-pro68k-$(basename "$PWD")-$instance}
+PRO68K_VOLUME=${PRO68K_VOLUME:-$PRO68K_CONTAINER}
+printf 'PRO68K_CONTAINER=%s\nPRO68K_VOLUME=%s\n' "$PRO68K_CONTAINER" "$PRO68K_VOLUME" > build/env.sh
 docker build -t pro68k-build-env .
-if ! docker container inspect pro68k-build >/dev/null 2>&1; then
- docker run -d --name pro68k-build -v pro68k-build:/work -v "$PWD:/project" pro68k-build-env sleep infinity
+if ! docker container inspect "$PRO68K_CONTAINER" >/dev/null 2>&1; then
+ docker run -d --name "$PRO68K_CONTAINER" -v "$PRO68K_VOLUME:/work" -v "$PWD:/project" pro68k-build-env sleep infinity
 else
- docker start pro68k-build >/dev/null
+ docker start "$PRO68K_CONTAINER" >/dev/null
 fi
-docker exec pro68k-build bash -eu -c '
+docker exec "$PRO68K_CONTAINER" bash -eu -c '
 cd /work
 if [ ! -d linux-7.3.4 ]; then
  curl -fL --retry 3 https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.4.tar.xz -o linux-7.3.4.tar.xz

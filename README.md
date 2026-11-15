@@ -3,14 +3,15 @@
 X68000 Compact XVI REDZONE 相当の **MC68000 / MMU なし / 12 MB** で、
 Linux 7.3.4 と BusyBox のシリアル起動を目指す実験的な移植。
 
-現在は **XEiJ でカーネル初期化と `/bin/sh` 起動の試行まで到達**。
-BusyBox のプロンプト、LOADLIN.X 経由の起動、FD / HDD 起動は検証中。
+現在は **XEiJ で BusyBox のシリアルシェルが動作**。
+`uname`、procfs、CPU・RAM 情報、RAM 上のファイル読み書きを確認済み。
+FD 2 枚と LOADLIN.X からも起動。512 バイトセクターの SCSI ID 0 のみからも起動。媒体込みの初回計測は下記。
 実機動作は未確認。
 
 ## 構成
 
 - Linux 7.3.4 に最小の X68000 BSP を追加。
-- SCC-A: 9600 bps、8N1、フロー制御なし。コンソールは `ttyX0`。
+- SCC-A: 78125 bps、8N1、フロー制御なし。コンソールは `ttyX0`。
 - MFP タイマー C: 100 Hz。
 - RAM: `0x000000–0xbfffff`、カーネルは `0x100000` に配置。
 - BusyBox と uClibc-ng は 68000 / noMMU / bFLT 用にビルド。
@@ -30,8 +31,15 @@ macOS から Docker の Linux 環境を使用する。Linux ソースは大文�
 make -C bootloader
 ```
 
-生成物は `artifacts/`。ビルド用コンテナは `pro68k-build`、ボリュームは
-`pro68k-build`。既存の同名環境を再利用するので、他の用途には使わないこと。
+生成物は `artifacts/`。コンテナとボリューム名は worktree のパスから分離して生成する。
+ローカル設定は `build/env.sh` に保存する。
+
+## 複数エージェントでの開発
+
+ルートの checkout は main に保ち、各エージェントはプロジェクト内の
+`.codex/worktrees/<task-name>/` に別 worktree と Issue ブランチを作る。
+成果物は PR で統合し、main へ直接 push しない。詳細は [AGENTS.md](AGENTS.md)。
+ビルドボリューム、エミュレータ設定、ディスクコピー、シリアルポートも分離する。
 
 ## エミュレータ
 
@@ -45,6 +53,13 @@ python3 tests/xeij/serial-test.py 45
 ```
 
 この試験は生カーネルのメモリロードを使う。LOADLIN.X と媒体の検証とは別。
+`tests/xeij/SerialConsole.java` は TCP の実データを表示・記録する端末。
+XEiJ の受信 FIFO の制約を避ける試験では、150 ms の文字間隔で入力し、
+次のプロンプトを待つ。これは回線の速度上限ではない。
+
+SCC は 5 MHz / (32 × (時定数 + 2))。時定数 0 で 78125 bps となる。
+作者の別の (非公開の) X68000 用リポジトリにある、実機 XVI のシリアル設定を参照した。
+`CONFIG_X68000_BAUD` でブート時の速度を選ぶ。`stty` による速度変更は未実装。
 起動失敗時の `!` は独自の致命例外マーカー。成功の印ではない。
 
 ## 想定する起動媒体
@@ -60,11 +75,14 @@ Linux 移行後に Human68k へ戻る機能はない。再起動はリセット�
 ## 記録
 
 - [全体 Issue とマイルストーン](https://github.com/j3tm0t0/linux-pro68k-private/issues/1)
+- [ミッションログ形式の記事下書き](https://github.com/j3tm0t0/linux-pro68k-private/wiki/Mission-Log)
 - [起動シリアルログ](logs/README.md)
 - `docs/issue-plan.json`: 各段階の作業と完了条件。
 
-起動時間は、24 MHz の設定とエミュレータ内時間を確認してから測定する。
-現在の失敗ログからシェル起動時間を推定しない。
+24 MHz の初回計測は、RAM に直接置いたカーネルからプロンプトまで約 25.3 秒。
+単一試行、時刻サンプリングは約 100 ms。媒体読み込みは含まない。
+[測定値](docs/debugger-boot-time.json) と [端末画面](docs/images/serial-shell.png) を参照。
+`/proc/cpuinfo` の Clocking は遅延ループ由来の推定値で、XEiJ の設定は 24.0 MHz。
 
 ## 一次資料
 
@@ -77,6 +95,36 @@ Linux 移行後に Human68k へ戻る機能はない。再起動はリセット�
 カーネル改変・ローダー・検証ツールのライセンスは GPL-2.0。
 Human68k、ROM、XEiJ 本体は同梱しない。Linux、BusyBox、libc などの
 第三者ソフトウェアは各プロジェクトのライセンスに従う。
+
+## 初回の媒体起動計測
+
+XEiJ 0.26.10.08、MC68000、12 MiB、24.0 MHz、78125 bps。各 1 試行、時刻の取得は約 100 ms 間隔。実機での起動時間ではない。
+
+| 経路 | 電源投入からプロンプトまでの実時間 | エミュレータ内時間 | 記録 |
+| --- | ---: | ---: | --- |
+| FD 1.2 MB × 2 枚 → Human68k → LOADLIN.X | 39.89 秒 | 39.93 秒 | [JSON](docs/fd2-boot-time.json) |
+| SCSI ID 0 → Human68k → LOADLIN.X | 35.06 秒 | 35.01 秒 | [JSON](docs/scsi0-boot-time.json) |
+
+SCSI 試験では FD と HFS を外し、フォールバックしないことを確認した。
+SCC 初期化時に XEiJ の送信キューが切り替わるため、保存ログは最初の
+ローダー文字列とカーネルバナーの先頭が一部欠けている。観測した生ログは補完していない。
+
+## 媒体イメージの生成
+
+`make-media.py` は利用者の Human68k システム FD と rb-cli を使い、
+FD 2 枚と小さな SCSI HDD を `artifacts/` に生成する。
+SCSI は XEiJ のフォーマッターで作った **512 バイトセクター**の
+起動テンプレートを `--hdd-template` に渡す。1024 バイトセクターの
+イメージは今回の XEiJ では受け付けられない。
+
+```sh
+python3 scripts/make-media.py --human /path/to/HUMAN302.XDF \
+  --rb-cli /path/to/rb-cli --hdd-template /path/to/scsi-template.hds
+```
+
+XEiJ 用 BootAgent の `format /absolute/path/scsi-template.hds 8` コマンドで、
+内蔵フォーマッターから 8 MiB のテンプレートを作成できる。
+ログとハッシュは残すが、Human68k を含むディスクイメージは Git に同梱しない。
 
 ## このリポジトリについて
 
