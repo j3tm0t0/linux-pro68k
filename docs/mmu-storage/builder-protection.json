@@ -1,0 +1,101 @@
+{
+  "tests": [
+    {
+      "case": "existing-file",
+      "target": "storage-id0.hds",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "existing-file",
+      "target": "storage-id1.hds",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "existing-file",
+      "target": "storage-disks-initial.json",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "existing-link",
+      "target": "storage-id0.hds",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "existing-link",
+      "target": "storage-id1.hds",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "existing-link",
+      "target": "storage-disks-initial.json",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "dangling-link",
+      "target": "storage-id0.hds",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "dangling-link",
+      "target": "storage-id1.hds",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "dangling-link",
+      "target": "storage-disks-initial.json",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "racing-file",
+      "target": "storage-id0.hds",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "racing-file",
+      "target": "storage-id1.hds",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "racing-file",
+      "target": "storage-disks-initial.json",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "racing-link",
+      "target": "storage-id0.hds",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "racing-link",
+      "target": "storage-id1.hds",
+      "exit": 1,
+      "protected": true
+    },
+    {
+      "case": "racing-link",
+      "target": "storage-disks-initial.json",
+      "exit": 1,
+      "protected": true
+    }
+  ],
+  "method": "isolated real builder; formatting helper is a no-op; deterministic competing creation immediately before real exclusive open",
+  "verified_artifact_sha256_before_after": {
+    "storage-id0.hds": "7453695a2069f106ccf60c48a9c1056c567ab313cd12f83835043cac58d901a7",
+    "storage-id1.hds": "723f064ae5a9aad64bb29a177289a41fb5cd768dc7f0118ea39ade418d0ce377",
+    "storage-disks-initial.json": "01cef2eb6e8e780cb4a9c941e5b79f95197c85f2f96e3211ed2d86eb9a87ac9b"
+  },
+  "VM_retest": false
+}

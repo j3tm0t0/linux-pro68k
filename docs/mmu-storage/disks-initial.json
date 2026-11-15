@@ -1,0 +1,12 @@
+[
+  {
+    "name": "storage-id0.hds",
+    "bytes": 1048576,
+    "sha256": "7453695a2069f106ccf60c48a9c1056c567ab313cd12f83835043cac58d901a7"
+  },
+  {
+    "name": "storage-id1.hds",
+    "bytes": 33554432,
+    "sha256": "aac1904fbffca31ad93dfab3cc45d1a7fde1428396fbf99b8e95f691f5b5a1dd"
+  }
+]

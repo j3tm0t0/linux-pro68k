@@ -27,6 +27,19 @@ public class BootAgent {
    byte[] stub=Files.readAllBytes(Path.of(a[4]));
    if(end<0x1000 || kernel.length>end-0x1000 || (long)end+4096>stubAddress || stub.length>0x10000)
     throw new IllegalArgumentException("kernel/bootinfo overlaps reserved bootstrap/stack area; use an external initrd");
+   String extra="";
+   if(a.length>7){
+    if(a.length!=8)throw new IllegalArgumentException("one optional MMU command-line argument expected");
+    if(a[7].equals("ramfs"))extra=" rootfstype=ramfs";
+    else if(a[7].startsWith("@")){
+     String value=Files.readString(Path.of(a[7].substring(1)),java.nio.charset.StandardCharsets.US_ASCII).strip();
+     if(value.length()>256 || value.indexOf(0)>=0 || value.indexOf('\n')>=0 || value.indexOf('\r')>=0)
+      throw new IllegalArgumentException("MMU command-line options must be a single ASCII line <=256 characters");
+     extra=" "+value;
+    }else throw new IllegalArgumentException("optional MMU argument must be ramfs or @options-file");
+   }
+   final String commandLine="console=ttyX0,78125 loglevel=8 rdinit=/init"+extra;
+   if(commandLine.length()>255)throw new IllegalArgumentException("MMU command line exceeds 255 ASCII characters plus NUL");
    byte[] initrd=a.length>6?Files.readAllBytes(Path.of(a[6])):null;
    byte[] local=null;
    final int initrdPhysical=0x14000000, localBase=0x10000000;
@@ -47,7 +60,7 @@ public class BootAgent {
     System.arraycopy(initrd,0,local,initrdPhysical-localBase,initrd.length);
     records.putShort((short)6);records.putShort((short)12);records.putInt(initrdPhysical);records.putInt(initrd.length);
    }
-   byte[] line="console=ttyX0,78125 loglevel=8 rdinit=/init\0".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+   byte[] line=(commandLine+"\0").getBytes(java.nio.charset.StandardCharsets.US_ASCII);
    int size=(line.length+7)&~3;records.putShort((short)7);records.putShort((short)size);records.put(line);records.position(records.position()+size-4-line.length);
    records.putShort((short)0);records.putShort((short)4);
    System.arraycopy(stub,0,m,stubAddress,stub.length);

@@ -18,3 +18,8 @@ logs/mmu-media/*.log -text whitespace=-blank-at-eol,cr-at-eol
 docs/scsi-write-evidence/queue-command-fixed.s -text whitespace=-blank-at-eol
 docs/scsi-write-evidence/toolchain-version.txt -text whitespace=-blank-at-eof
 docs/scsi-write-evidence/kernel-command.txt -text whitespace=-blank-at-eol
+
+# Exact MMU storage UART/error/lifecycle evidence.
+logs/mmu-storage/*.log -text whitespace=-blank-at-eol,cr-at-eol
+# debugfs includes a final blank line in its raw inode report.
+logs/mmu-storage/proof-stat.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol

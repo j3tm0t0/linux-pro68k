@@ -156,6 +156,10 @@ XEiJ 用 BootAgent の `format /absolute/path/scsi-template.hds 8` コマンド�
 
 MMU版の68060/75MHz・140MiB構成で、Debian Portsのglibc 2.43-7、dash、mawkが実行できた。動的ローダー、子プロセスとwait、実シリアル入力、RAM上のファイル読み書きを確認。[実行記録](docs/debian/stage1-runtime.md)を参照。署名確認したパッケージpayloadの段階で、maintainer scriptsを実行したminbaseインストールや永続ディスクrootfsの成功とは区別する。
 
+## MMU版のDebianとSCSI ext2
+
+68060/75MHz・140MiBの通常MMU Linuxから、Debian GNUツールで新規SCSI ID1全体のext2をmount/read/write/sync/umountし、独立したXEiJプロセスで再起動後もファイルのSHA256一致を確認した。ID0常時保護とSG_IOエラー後の正常読み出しも検証。[構成・再現手順・生ログ](docs/mmu-storage/README.md)を参照。この試験はRAMロードで、設定済みminbaseやディスクroot起動とは分けている。
+
 ## MMU版のSCSI直接起動
 
 68060/75MHz・本体12MiB＋local128MiBでは、ROMから独立IPLと060用stage2を経て、通常のMMU LinuxとDebian stage1 dashをSCSI0だけで起動できる。FD/HFS/Human68kやデバッガーRAM注入を使わず、MMU有効状態と対話コマンドまで確認。[配置・再現手順と実測ログ](docs/mmu-media/README.md)を参照。MMU版の画面・キーボードや永続rootfsはまだ対象外。

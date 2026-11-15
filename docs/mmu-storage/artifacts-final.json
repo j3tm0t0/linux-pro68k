@@ -1,0 +1,38 @@
+{
+  "storage-id0.hds": {
+    "bytes": 1048576,
+    "sha256": "7453695a2069f106ccf60c48a9c1056c567ab313cd12f83835043cac58d901a7"
+  },
+  "storage-id1.hds": {
+    "bytes": 33554432,
+    "sha256": "723f064ae5a9aad64bb29a177289a41fb5cd768dc7f0118ea39ade418d0ce377"
+  },
+  "linux-mmu-storage.bin": {
+    "bytes": 2272476,
+    "sha256": "50bf4dbb329e6f30b97ecd6357a93cc24bb20cf611a7e81abe50bebac44c3249"
+  },
+  "System-mmu-storage.map": {
+    "bytes": 414506,
+    "sha256": "0bf5367c656d4b41713d1aabff5b6b0cfc8b39975f415faa41035ffd4793c466"
+  },
+  "mmu-storage.config": {
+    "bytes": 24216,
+    "sha256": "a5a0ffcad52a247b432fa7c23b89e93ee6b2e69aea6c304be89c20e95b3a337c"
+  },
+  "storage-root.cpio.gz": {
+    "bytes": 19643634,
+    "sha256": "a8b4243237dfdb656e580b6178d27e40bcc101a5e3ccd03aba9d39c3a028c8af"
+  },
+  "storage-sg": {
+    "bytes": 11180,
+    "sha256": "b5e656ce333090b2b5a0886268c4048a1e9503ec045435aff42387527fbe2629"
+  },
+  "linux-stub.bin": {
+    "bytes": 470,
+    "sha256": "8fbd5956110f05c6e3283796a53087cb6c90edf5d3e75a00d75d9737b5e4c25e"
+  },
+  "storage-root-manifest.json": {
+    "bytes": 38395,
+    "sha256": "69206c06e84bb2a836dfa89ed5403cc071c790ee41c91e4f672d7f910d0eb51a"
+  }
+}

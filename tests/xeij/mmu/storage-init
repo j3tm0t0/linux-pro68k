@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /mnt/test /tmp
+printf 'MMU_STORAGE_DEBIAN_READY pid=%s\n' "$$"
+/lib/ld.so.1 --version
+exec /bin/sh -i

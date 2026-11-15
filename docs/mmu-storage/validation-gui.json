@@ -1,0 +1,33 @@
+{
+  "CPU": "MC68060",
+  "MHz": 75,
+  "base_MiB": 12,
+  "local_MiB": 128,
+  "port": 54380,
+  "entry": "debugger RAM load; not ROM media boot",
+  "userland": "authenticated Debian GNUtools package payload, not configured minbase",
+  "ID0_before_after_sha256": "7453695a2069f106ccf60c48a9c1056c567ab313cd12f83835043cac58d901a7",
+  "ID1_after_sha256": "723f064ae5a9aad64bb29a177289a41fb5cd768dc7f0118ea39ade418d0ce377",
+  "results": [
+    {
+      "phase": "check",
+      "PID": 66952,
+      "proof_sha256": "edd13856a91f2d60bc29c536bda567ea064385526528af1782a132faf050566a",
+      "zero_sha256": "4fe7b59af6de3b665b67788cc2f99892ab827efae3a467342b3bb4e3bc8e5bfe",
+      "MMU_enabled": true,
+      "umount": 0,
+      "timer_before": 99.14,
+      "timer_after": 157.46,
+      "SG_errors_then_recovery": true
+    }
+  ],
+  "input_sha256": {
+    "linux-mmu-storage.bin": "50bf4dbb329e6f30b97ecd6357a93cc24bb20cf611a7e81abe50bebac44c3249",
+    "System-mmu-storage.map": "0bf5367c656d4b41713d1aabff5b6b0cfc8b39975f415faa41035ffd4793c466",
+    "mmu-storage.config": "a5a0ffcad52a247b432fa7c23b89e93ee6b2e69aea6c304be89c20e95b3a337c",
+    "linux-stub.bin": "8fbd5956110f05c6e3283796a53087cb6c90edf5d3e75a00d75d9737b5e4c25e",
+    "storage-root.cpio.gz": "a8b4243237dfdb656e580b6178d27e40bcc101a5e3ccd03aba9d39c3a028c8af",
+    "storage-sg": "b5e656ce333090b2b5a0886268c4048a1e9503ec045435aff42387527fbe2629",
+    "storage-options.txt": "d27cb6bf4a1c2ca191c57c7767d320043d41f49b29679247b80d91fda1e1430b"
+  }
+}
