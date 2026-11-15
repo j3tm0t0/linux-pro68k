@@ -1,12 +1,18 @@
 # linux-pro68k
 
 X68000 Compact XVI REDZONE 相当の **MC68000 / MMU なし / 12 MB** で、
-Linux 7.3.4 と BusyBox のシリアル起動を目指す実験的な移植。
+Linux 7.3.4 と BusyBox を動かす実験的な移植。
 
 現在は **XEiJ で BusyBox のシリアルシェルが動作**。
 `uname`、procfs、CPU・RAM 情報、RAM 上のファイル読み書きを確認済み。
 FD 2 枚と LOADLIN.X からも起動。512 バイトセクターの SCSI ID 0 のみからも起動。媒体込みの初回計測は下記。
 実機動作は未確認。
+
+このブランチではテキストVRAMのfbconと標準キーボードを追加。
+640×480を初期値とし、Opt.1＋テンキーの`+`／`-`で8×8・8×16・16×32の
+フォントを切り替える。Opt.1＋F1〜F3でtty1〜tty3へ切り替え。
+各VTとシリアルには独立したシェルを起動する。1024×848インターレースも選択可能。
+操作・設定・検証範囲は [ローカルコンソール](docs/local-console.md) を参照。
 
 ## 構成
 
@@ -49,7 +55,7 @@ XEiJ 0.26.10.08 を使用。既存の XEiJ ディレクトリを指定する。
 ```sh
 XEIJ_HOME=/path/to/xeij ./scripts/run-xeij.sh
 # 別のターミナルから、デバッガーによる最初のカーネル起動試験
-python3 tests/xeij/serial-test.py 45
+python3 tests/xeij/keyboard-test.py
 ```
 
 この試験は生カーネルのメモリロードを使う。LOADLIN.X と媒体の検証とは別。
@@ -78,6 +84,8 @@ Linux 移行後に Human68k へ戻る機能はない。再起動はリセット�
 - [ミッションログ形式の記事下書き](https://github.com/j3tm0t0/linux-pro68k-private/wiki/Mission-Log)
 - [起動シリアルログ](logs/README.md)
 - `docs/issue-plan.json`: 各段階の作業と完了条件。
+
+以下の起動時間はPR #30のシリアル専用構成の過去の計測。画面対応版の起動時間とは別。
 
 24 MHz の初回計測は、RAM に直接置いたカーネルからプロンプトまで約 25.3 秒。
 単一試行、時刻サンプリングは約 100 ms。媒体読み込みは含まない。

@@ -1,0 +1,5 @@
+# Independent shells; BusyBox init opens each terminal as its controlling tty.
+tty1::respawn:-/bin/sh
+tty2::respawn:-/bin/sh
+tty3::respawn:-/bin/sh
+ttyX0::respawn:-/bin/sh

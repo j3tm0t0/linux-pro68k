@@ -31,7 +31,7 @@ static struct tty_driver *x68k_console_device(struct console *co, int *idx) { *i
 static struct console con = { .name="ttyX", .write=console_write, .device=x68k_console_device,
  .flags=CON_PRINTBUFFER, .index=-1 };
 static void halt(void) { local_irq_disable(); puts_serial("\nX68000 halted. Reset to restart.\n"); for (;;) asm volatile("stop #0x2700"); }
-extern void system_call(void), x68k_timer_entry(void), x68k_scc_entry(void), x68k_fault_entry(void);
+extern void system_call(void), x68k_timer_entry(void), x68k_scc_entry(void), x68k_kbd_entry(void), x68k_fault_entry(void);
 void __init trap_init(void)
 {
  unsigned int i;
@@ -39,21 +39,23 @@ void __init trap_init(void)
  _ramvec[32] = system_call;
  _ramvec[0x45] = x68k_timer_entry;
  _ramvec[0x70] = x68k_scc_entry;
+ _ramvec[0x4c] = x68k_kbd_entry;
 }
-static void mask_irq(struct irq_data *d) { if (d->irq==6) wr(1,0); else MFP(10) &= ~0x20; }
-static void unmask_irq(struct irq_data *d) { if (d->irq==6) wr(1,0x10); else MFP(10) |= 0x20; }
+static void mask_irq(struct irq_data *d) { if (d->irq==6) wr(1,0); else if (d->irq==7) MFP(9) &= ~0x10; else MFP(10) &= ~0x20; }
+static void unmask_irq(struct irq_data *d) { if (d->irq==6) wr(1,0x10); else if (d->irq==7) MFP(9) |= 0x10; else MFP(10) |= 0x20; }
 static struct irq_chip chip={ .name="X68K-MFP", .irq_mask=mask_irq, .irq_unmask=unmask_irq };
 void __init init_IRQ(void)
 {
  irq_set_chip_and_handler(5, &chip, handle_simple_irq);
  irq_set_chip_and_handler(6, &chip, handle_simple_irq);
+ irq_set_chip_and_handler(7, &chip, handle_simple_irq);
 }
 static u32 ticks;
 static u64 read_clock(struct clocksource *cs) { return ticks; }
 static struct clocksource clock={ .name="mfp-c", .rating=100, .read=read_clock,
  .mask=CLOCKSOURCE_MASK(32), .flags=CLOCK_SOURCE_IS_CONTINUOUS };
 static irqreturn_t tick(int irq, void *unused) { ++ticks; legacy_timer_tick(1); return IRQ_HANDLED; }
-void process_int(int vec, struct pt_regs *regs) { do_IRQ(vec==0x70 ? 6 : 5, regs); }
+void process_int(int vec, struct pt_regs *regs) { do_IRQ(vec==0x70 ? 6 : vec==0x4c ? 7 : 5, regs); }
 static void __init timer_init(void)
 {
  if (request_irq(5, tick, IRQF_TIMER, "mfp-c", NULL)) panic("MFP timer IRQ");

@@ -21,6 +21,13 @@ public class BootAgent {
    ((int[])get(cpu,"regRn"))[15]=0xf0000;set("regPC",addr);
    System.out.println("BOOT bytes="+b.length+" address="+a[2]+" emulated_ps="+get(cpu,"mpuClockTime")+" MHz="+get(cpu,"mpuClockMHz")+" MPU="+get(cpu,"currentMPU"));
    cpu.getMethod("mpuStart").invoke(null);
+  }else if(a[0].equals("keytap")){
+   int scan=Integer.decode(a[1]);Class<?> keyboard=Class.forName("xeij.Keyboard");
+   keyboard.getMethod("kbdCommandPress",int.class).invoke(null,scan);
+   Thread.sleep(40);
+   keyboard.getMethod("kbdCommandRelease",int.class).invoke(null,scan);
+  }else if(a[0].equals("keydown") || a[0].equals("keyup")){
+   Class.forName("xeij.Keyboard").getMethod(a[0].equals("keydown")?"kbdCommandPress":"kbdCommandRelease",int.class).invoke(null,Integer.decode(a[1]));
   }else if(a[0].equals("format")){
    Class<?> spc=Class.forName("xeij.SPC");
    spc.getField("spcFormatPartitionMegaBytes").setInt(null,Integer.parseInt(a[2]));

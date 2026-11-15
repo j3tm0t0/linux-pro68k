@@ -1,0 +1,1 @@
+PASS: local keyboard, fonts and terminal sizes, shortcut consumption, three independent VTs

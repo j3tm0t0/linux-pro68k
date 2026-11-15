@@ -5,7 +5,8 @@
     "M3": 3,
     "M4": 4,
     "M5": 5,
-    "M6": 6
+    "M6": 6,
+    "M7": 7
   },
   "issues": {
     "M1": {
@@ -147,6 +148,31 @@
       "number": 29,
       "id": 6401209373,
       "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/29"
+    },
+    "M7": {
+      "number": 31,
+      "id": 6401395120,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/31"
+    },
+    "M7.1": {
+      "number": 32,
+      "id": 6401395455,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/32"
+    },
+    "M7.2": {
+      "number": 33,
+      "id": 6401395687,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/33"
+    },
+    "M7.3": {
+      "number": 34,
+      "id": 6401395915,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/34"
+    },
+    "M7.4": {
+      "number": 35,
+      "id": 6401396132,
+      "url": "https://github.com/j3tm0t0/linux-pro68k-private/issues/35"
     }
   },
   "relations": [
@@ -261,6 +287,26 @@
     [
       26,
       29
+    ],
+    [
+      1,
+      31
+    ],
+    [
+      31,
+      32
+    ],
+    [
+      31,
+      33
+    ],
+    [
+      31,
+      34
+    ],
+    [
+      31,
+      35
     ]
   ]
 }

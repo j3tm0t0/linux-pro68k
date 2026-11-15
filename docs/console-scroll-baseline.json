@@ -1,0 +1,8 @@
+{
+  "wall_seconds": 54.958678417,
+  "lines": 200,
+  "font": "8x16",
+  "mode": 18,
+  "clock_MHz": 24,
+  "route": "local VT output; guest serial marker interval; 20 ms host sampling"
+}

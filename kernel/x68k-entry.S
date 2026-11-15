@@ -19,6 +19,14 @@ x68k_scc_entry:
  jsr process_int
  addql #8,%sp
  jmp ret_from_exception
+.globl x68k_kbd_entry
+x68k_kbd_entry:
+ SAVE_ALL_INT
+ movel %sp,%sp@-
+ pea 0x4c:w
+ jsr process_int
+ addql #8,%sp
+ jmp ret_from_exception
 /* Early bring-up fatal handler: preserve the raw 68000 frame in RAM for debugger. */
 .globl x68k_fault_entry
 x68k_fault_entry:

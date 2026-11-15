@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build local Human68k boot media from a user's existing system floppy."""
 import argparse,pathlib,subprocess,shutil,re,hashlib,json
-p=argparse.ArgumentParser();p.add_argument('--human',type=pathlib.Path,required=True);p.add_argument('--rb-cli',required=True);p.add_argument('--hdd-template',type=pathlib.Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--human',type=pathlib.Path,required=True);p.add_argument('--rb-cli',required=True);p.add_argument('--hdd-template',type=pathlib.Path);p.add_argument('--hdd-only',action='store_true');a=p.parse_args()
 root=pathlib.Path(__file__).resolve().parents[1];out=root/'artifacts';work=root/'build/media';work.mkdir(parents=True,exist_ok=True)
 def rb(*args):
  r=subprocess.run([a.rb_cli,*map(str,args)],text=True,capture_output=True)
@@ -24,14 +24,18 @@ for line in rb('ls',base,'/').splitlines():
 # No resident drivers: console and disk I/O use the ROM/OS until handover.
 (work/'CONFIG.SYS').write_bytes(b'FILES=10\r\nBUFFERS=4\r\nSHELL=COMMAND.X /P\r\n\x1a')
 put(base,work/'CONFIG.SYS','/CONFIG.SYS')
-fd0=out/'pro68k-boot.xdf';fd1=out/'pro68k-data.xdf'
-shutil.copyfile(base,fd0);shutil.copyfile(base,fd1)
-image=(out/'linux.bin').read_bytes();split=1_050_000
-if len(image)<=split:raise RuntimeError('Adjust split: expected a two-part image')
-parts=[work/'LINUX.001',work/'LINUX.002'];parts[0].write_bytes(image[:split]);parts[1].write_bytes(image[split:])
-put(fd0,out/'LOADLIN.X','/LOADLIN.X');put(fd0,parts[0],'/LINUX.001');put(fd1,parts[1],'/LINUX.002')
-(work/'AUTOEXEC.BAT').write_bytes(b'ECHO OFF\r\nLOADLIN A:LINUX.001 B:LINUX.002\r\n\x1a');put(fd0,work/'AUTOEXEC.BAT','/AUTOEXEC.BAT')
-for img in (fd0,fd1):fix_extended_names(img);rb('fsck',img)
+image=(out/'linux.bin').read_bytes()
+media=[]
+if not a.hdd_only:
+ fd0=out/'pro68k-boot.xdf';fd1=out/'pro68k-data.xdf'
+ shutil.copyfile(base,fd0);shutil.copyfile(base,fd1)
+ split=1_050_000
+ if len(image)<=split:raise RuntimeError('Adjust split: expected a two-part image')
+ parts=[work/'LINUX.001',work/'LINUX.002'];parts[0].write_bytes(image[:split]);parts[1].write_bytes(image[split:])
+ put(fd0,out/'LOADLIN.X','/LOADLIN.X');put(fd0,parts[0],'/LINUX.001');put(fd1,parts[1],'/LINUX.002')
+ (work/'AUTOEXEC.BAT').write_bytes(b'ECHO OFF\r\nLOADLIN A:LINUX.001 B:LINUX.002\r\n\x1a');put(fd0,work/'AUTOEXEC.BAT','/AUTOEXEC.BAT')
+ for img in (fd0,fd1):fix_extended_names(img);rb('fsck',img)
+ media += [fd0,fd1]
 hd=out/'pro68k-scsi0.hds'
 if a.hdd_template:
  shutil.copyfile(a.hdd_template,hd)
@@ -44,6 +48,6 @@ else:
  raise SystemExit('FD images complete. For SCSI, provide --hdd-template with a bootable 512-byte-sector XEiJ HDS.')
 put(hd,out/'LOADLIN.X','/LOADLIN.X');put(hd,out/'linux.bin','/LINUX.BIN')
 (work/'AUTOEXEC.BAT').write_bytes(b'ECHO OFF\r\nLOADLIN LINUX.BIN\r\n\x1a');put(hd,work/'AUTOEXEC.BAT','/AUTOEXEC.BAT');fix_extended_names(hd);rb('fsck',hd)
-manifest={img.name:{'bytes':img.stat().st_size,'sha256':hashlib.sha256(img.read_bytes()).hexdigest()} for img in (fd0,fd1,hd)}
+manifest={img.name:{'bytes':img.stat().st_size,'sha256':hashlib.sha256(img.read_bytes()).hexdigest()} for img in media+[hd]}
 manifest['linux.bin']={'bytes':len(image),'sha256':hashlib.sha256(image).hexdigest()}
 (out/'media-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest,indent=2))

@@ -64,6 +64,13 @@ phases=[
  ('内蔵 SCSI コントローラーのドライバーを移植する','Compact XVI の SCSI ハードウェア、割り込み、DMA または PIO を調査する。初期 bring-up は PIO を候補とし、既存 Linux ドライバーと NetBSD の実装を参照する。','ID 0 と ID 1 以降を識別でき、指定したテストターゲットでブロック読み出しが成功する。'),
  ('独立した Linux 用 SCSI ディスクを認識する','パーティション変更を避け、ID 1 以降の別ディスクイメージを使う。ディスク全体を FS にする方式と必要な構成を文書化する。','Human68k 起動ディスクを保持したまま、Linux 用ディスクを明示して扱える。'),
  ('ext2 と ext4 の利用条件を比較して実装する','12 MB の RAM、68000 の CPU 負荷、カーネルサイズ、ジャーナル有無を考慮して FS を選ぶ。ext4 は候補であり現時点では未対応。','選定理由が記録され、テストディスクへの作成・書き込み・再起動後の読み出しが成功する。')])]
+phases.append(('M7','画面コンソールと標準キーボードを使う',
+ 'シリアルを診断経路として保持したまま、標準テキスト VRAM と標準キーボードで Linux のコンソールを使う。',
+ 'XEiJ の画面に Linux と BusyBox を表示し、標準キーボードからコマンドを操作できる。',[
+ ('テキスト VRAM と表示モードを調査する','Compact XVI のテキスト VRAM、CRTC、パレット、画面モード、書き込み保護を一次実装と資料で確認する。最初は Human68k から引き継ぐ表示モードを候補とする。','RAM と I/O を破壊しない表示仕様と、最小実装のレジスター設定を文書化する。'),
+ ('フレームバッファと画面コンソールを実装する','標準テキスト VRAM を使う最小 fbdev ドライバーと fbcon を追加する。最初は固定モードと読みやすい英数字フォントを対象とする。','Linux の起動ログと tty の文字が画面に表示され、改行とスクロールが動く。'),
+ ('MFP USART の標準キーボード入力を実装する','キーボードの受信経路、スキャンコード、make/break、修飾キー、リピートを調査し Linux input に接続する。','英数字、Enter、Backspace、Shift、Ctrl を入力でき、押下と解放が対になる。'),
+ ('ローカルコンソールのシェル操作を検証する','XEiJ で画面と標準キーボードからシェルを操作する。シリアル併用、コンソール切替、起動メモリ使用量を確認しスクリーンショットを保存する。','画面とキー入力でコマンドが成功し、シリアル診断を保持したログと画像を Wiki に掲載できる。')]))
 (ROOT/'docs/issue-plan.json').write_text(json.dumps(phases,ensure_ascii=False,indent=2)+'\n')
 prev=None
 for key,title,scope,done,tasks in phases:
@@ -71,7 +78,7 @@ for key,title,scope,done,tasks in phases:
  if key not in state['milestones']:
   r=api('milestones',{'title':mt,'description':scope});state['milestones'][key]=r['number'];save()
  milestone=state['milestones'][key]
- dep=f'前段階: #{prev}。' if prev else '後続マイルストーンのビルド基盤。'
+ dep=('M2 の機種初期化と M3 のシェル起動に依存。SCSI 永続化を待たず並行して進められる。' if key=='M7' else (f'前段階: #{prev}。' if prev else '後続マイルストーンのビルド基盤。'))
  body=f'親: #1\n\n## 目的\n\n{scope}\n\n## 完了条件\n\n{done}\n\n## 依存関係\n\n{dep}\n\n配下の実装・検証タスクは GitHub の Sub-issues で管理する。'
  parent=issue(key,mt,body,milestone);link(1,parent)
  for j,(tt,desc,accept) in enumerate(tasks,1):

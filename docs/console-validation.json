@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-15",
+  "emulator": "XEiJ 0.26.10.08",
+  "CPU": "MC68000",
+  "MHz": 24,
+  "RAM_MiB": 12,
+  "serial_baud": 78125,
+  "kernel": "7.3.4",
+  "validated": [
+    {
+      "mode": 18,
+      "resolution": "1024x848 interlace",
+      "boot": "debugger RAM entry",
+      "keyboard": true,
+      "fonts": [
+        "8x8",
+        "8x16",
+        "16x32"
+      ],
+      "independent_VTs": 3
+    },
+    {
+      "mode": 19,
+      "resolution": "640x480 VGA",
+      "boot": "SCSI ID 0 / Human68k / LOADLIN.X; no FDD or HFS; no memory injection",
+      "keyboard": true,
+      "fonts": [
+        "8x8",
+        "8x16",
+        "16x32"
+      ],
+      "independent_VTs": 3
+    }
+  ],
+  "checks": [
+    "kernel build without warnings",
+    "fresh Linux source patch application",
+    "FD and SCSI filesystem checks",
+    "Python and shell syntax",
+    "git diff --check"
+  ],
+  "not_validated": [
+    "real hardware",
+    "mode 16 runtime",
+    "new console kernel FD boot",
+    "Japanese keymap and rendering"
+  ]
+}
