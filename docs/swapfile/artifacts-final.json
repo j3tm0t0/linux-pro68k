@@ -1,0 +1,45 @@
+{
+  "files": {
+    "debian-swap-id1.hds": {
+      "bytes": 536870912,
+      "sha256": "357cbe2ab3743a23918b1cd5913db5d88ed18b2c15618a7a6786ade5de97f4a4"
+    },
+    "mmu-swap-events-id0.hds": {
+      "bytes": 8388608,
+      "sha256": "1915ca4486b2a9c40e4687b050965e59f385fb7ef326db0784b26b2ffbb0aac3"
+    },
+    "linux-mmu-swap-events.bin": {
+      "bytes": 2305316,
+      "sha256": "28bb83f7180586fdacc1ab601000654c9e775576a1b741fb1244905214053d92"
+    },
+    "System-mmu-swap-events.map": {
+      "bytes": 420048,
+      "sha256": "0adc6e14e402470893822f38f776d20536a718564fac782602849148c3648a6d"
+    },
+    "mmu-swap-events.config": {
+      "bytes": 24046,
+      "sha256": "3e965fc9b54846ac9f284e87d33e6f47f0dd2d053114da6a975d8e9d444e4e00"
+    },
+    "swap-pressure": {
+      "bytes": 11864,
+      "sha256": "c2c9b7e7e3c4a5cf28951a8c20b9740d9b5b517b3a47ba206aedbeaac78adc9d"
+    },
+    "mmu-swap-id0.hds": {
+      "bytes": 8388608,
+      "sha256": "7c8e41bd8079a3174a370fff78995932fe1133e80c40f7a4f5a2621591572b53"
+    },
+    "linux-mmu-swap.bin": {
+      "bytes": 2297124,
+      "sha256": "4c090b957f9c8c08008b2422bcc38d869f80647381b597fd0a07c428241b141d"
+    },
+    "mmu-swap.config": {
+      "bytes": 24036,
+      "sha256": "ee960a8bfff0bafd6e91b973275123e3475272cea3ac11e84d5cfab28d727ee3"
+    }
+  },
+  "original_source_sha256_after_all_trials": "59a39a765c148ede7b38e21246346ea4bc492da5480e27c91c63b0576987f010",
+  "source_unchanged": true,
+  "kernel": "Linux7.3.4",
+  "BSP_and_SCSI_driver_changes": false,
+  "host_conditions": "pressure host wall time219.524s; parent reported concurrent MAME-j4 build; not cycle timing or isolated PIO benchmark"
+}

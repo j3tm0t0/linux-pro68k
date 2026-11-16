@@ -1,0 +1,14 @@
+{
+  "ID1_sha256": "92270922dca0987876090c390f5122422f3af1682703af6bf460b84d7243c432",
+  "root_RO_before_quit": true,
+  "emulator_exit": 0,
+  "capture_exit": 0,
+  "swap_uuid": "fe2a7857-f5d9-4281-afa2-7d4d5deff5c1",
+  "file_stat": [
+    67108864,
+    131586,
+    600
+  ],
+  "initialization": "64MiB dd+chmod0600+mkswap0 observed; first runner exact-block count was incorrect; no swapon or pressure attempted",
+  "fsck": "all5passes exit0"
+}

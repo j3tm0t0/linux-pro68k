@@ -1,0 +1,13 @@
+{
+  "logical_data_blocks_1k": 65536,
+  "logical_holes": 0,
+  "data_extents": 544,
+  "kernel_algorithm": "Linux7.3.4 mm/page_io.c generic_swapfile_activate physical PAGE_SIZE alignment/continuity; excludes header page",
+  "page_bytes": 4096,
+  "mapped_pages_including_header": 16004,
+  "usable_swap_KiB": 64012,
+  "kernel_extents": 455,
+  "physical_span_KiB": 225844,
+  "matches_actual_kernel_message": true,
+  "physical_span_is_not_allocated_file_size": true
+}

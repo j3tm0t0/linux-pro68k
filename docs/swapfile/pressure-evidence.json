@@ -1,0 +1,20 @@
+{
+  "verified": true,
+  "pid": 36,
+  "anonymous_bytes": 142606336,
+  "verified_words": 35651584,
+  "page_bytes": 4096,
+  "private_VmSwap_before_readback_KiB": 16932,
+  "pswpout_before_readback_pages": 4254,
+  "pswpin_during_readback_before_free_pages": 3287,
+  "swapout_bytes_before_readback": 17424384,
+  "swapin_bytes_during_readback": 13463552,
+  "only_active_backend": "/var/swap/pro68k.swap (file)",
+  "allocation_stall_seconds": [
+    10,
+    11
+  ],
+  "OOM_kill_observed": false,
+  "swapoff_then_root_RO": true,
+  "allocation_sample_maxVmSwap_KiB": 16656
+}

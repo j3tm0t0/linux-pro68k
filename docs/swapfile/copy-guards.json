@@ -1,0 +1,89 @@
+{
+  "tests": [
+    {
+      "case": "file-data",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 2
+    },
+    {
+      "case": "file-receipt",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 2
+    },
+    {
+      "case": "link-data",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 2
+    },
+    {
+      "case": "link-receipt",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 2
+    },
+    {
+      "case": "dangling-data",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 2
+    },
+    {
+      "case": "dangling-receipt",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 2
+    },
+    {
+      "case": "wrong-sha",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 2
+    },
+    {
+      "case": "outside",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 2
+    },
+    {
+      "case": "source-link",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 2
+    },
+    {
+      "case": "case-alias",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 2
+    },
+    {
+      "case": "race-file-data",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 1
+    },
+    {
+      "case": "race-link-data",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 1
+    },
+    {
+      "case": "race-file-receipt",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 1
+    },
+    {
+      "case": "race-link-receipt",
+      "rejected": true,
+      "source_and_sentinel_unchanged": true,
+      "exit": 1
+    }
+  ],
+  "method": "real helper on temporary small files; racing file/link creation injected immediately before real exclusive open"
+}

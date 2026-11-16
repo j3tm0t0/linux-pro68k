@@ -1,0 +1,13 @@
+{
+  "evidence": "debugfs filefrag -v of actual stopped working image; complete logical blocks0..65535 with no gaps",
+  "data_blocks_1k": 65536,
+  "data_extents": 544,
+  "inode_blocks512": 131586,
+  "file_bytes": 67108864,
+  "kernel_algorithm": "Linux7.3.4 mm/page_io.c generic_swapfile_activate, physical PAGE_SIZE alignment/continuity; reserves header page",
+  "page_size": 4096,
+  "mapped_pages_including_reserved_header": 16004,
+  "usable_swap_KiB": 64012,
+  "kernel_extents": 455,
+  "physical_span_KiB": 225844
+}

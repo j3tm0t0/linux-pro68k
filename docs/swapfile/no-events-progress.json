@@ -1,0 +1,22 @@
+{
+  "results": [
+    {
+      "phase": "pressure",
+      "swapfile_stat": {
+        "bytes": 67108864,
+        "blocks512": 131586,
+        "mode_octal": "0600"
+      },
+      "preparation": "clean SHA-pinned prepared file",
+      "pressure_host_seconds": 0.11039729200001602,
+      "no_UART_during_pressure": true,
+      "root_RO_before_quit": true,
+      "guest_shutdown": "clean sync/rootRO observed",
+      "failure": "AssertionError(b'/usr/local/bin/pro68k-swap-pressure; printf \"PROBE_RC=%s\\\\n\" \"$?\"\\r\\nSWAP_PRESSURE_BEGIN pid=36 page_bytes=4096 chunk_bytes=8388608 max_chunks=20 reserve_kB=24576\\r\\nSWAP_ACTIVE /var/swap/pro68k.swap                   file\\t\\t64012\\t\\t0\\t\\t-1\\r\\nmissing pswpout in /proc/vmstat\\r\\nPROBE_RC=2\\r\\n# ')",
+      "emulator_exit": 0,
+      "capture_exit": 0
+    }
+  ],
+  "ID0_sha256": "7c8e41bd8079a3174a370fff78995932fe1133e80c40f7a4f5a2621591572b53",
+  "ID1_sha256": "38c3aa4175ef73bcadc585554b058f0323c75f23c03b3d303b2ae654643d52ba"
+}

@@ -1,0 +1,14 @@
+{
+  "results": [
+    {
+      "phase": "pressure",
+      "root_RO_before_quit": true,
+      "guest_shutdown": "clean sync/rootRO observed",
+      "failure": "AssertionError(b\"stat -c 'SWAP_FILE %s %b %a' /var/swap/pro68k.swap; blkid -p -s UUID -o value /var/swap/pro68k.swap; printf 'FILE_INFO_DONE\\\\n'\\r\\nSWAP_FILE 67108864 131586 600\\r\\nfe2a7857-f5d9-4281-afa2-7d4d5deff5c1\\r\\nFILE_INFO_DONE\\r\\n# \")",
+      "emulator_exit": 0,
+      "capture_exit": 0
+    }
+  ],
+  "ID0_sha256": "7c8e41bd8079a3174a370fff78995932fe1133e80c40f7a4f5a2621591572b53",
+  "ID1_sha256": "92270922dca0987876090c390f5122422f3af1682703af6bf460b84d7243c432"
+}

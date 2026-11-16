@@ -39,3 +39,6 @@ logs/mmu-sleep/*.log -text whitespace=-blank-at-eol,cr-at-eol
 
 # Exact configured-Debian ROM UART, failed predicate and lifecycle evidence.
 logs/debian-root-final/*.log -text whitespace=-blank-at-eol,cr-at-eol
+
+# Actual swap UART, allocation warnings, debugfs and lifecycle evidence.
+logs/swapfile/*.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol

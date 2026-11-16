@@ -1,0 +1,15 @@
+{
+  "ID1_sha256": "1aab23b050f7c057d3834fa69182027b873c1d3afb406629aad7d24323047b0a",
+  "root_RO_before_quit": true,
+  "emulator_exit": 0,
+  "capture_exit": 0,
+  "swap_uuid": "fe2a7857-f5d9-4281-afa2-7d4d5deff5c1",
+  "file_stat": [
+    67108864,
+    131586,
+    600
+  ],
+  "initialization": "64MiB dd+chmod0600+mkswap0 observed; first runner exact-block count was incorrect; no swapon or pressure attempted; second clean trial activated swap but aborted before mmap due disabled VM counters; helper updated to reverse chunk scan and dump-verified, hostfsck clean",
+  "fsck": "all5passes exit0",
+  "helper_sha256": "c2c9b7e7e3c4a5cf28951a8c20b9740d9b5b517b3a47ba206aedbeaac78adc9d"
+}

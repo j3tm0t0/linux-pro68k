@@ -1,0 +1,193 @@
+{
+  "method": "AST-extracted actual runner functions; fake processes/FDs/snapshot producer; no VM or media writes",
+  "cases": [
+    {
+      "case": "success",
+      "events": [
+        "capture-command",
+        "capture-wait",
+        "save",
+        "quit-command",
+        "quit-wait",
+        "ef-close",
+        "cf-close"
+      ],
+      "expected_failure": null,
+      "both_log_FDs_closed": true
+    },
+    {
+      "case": "capture-command",
+      "events": [
+        "capture-command",
+        "save",
+        "quit-command",
+        "quit-wait",
+        "ef-close",
+        "cf-close"
+      ],
+      "expected_failure": "RuntimeError",
+      "both_log_FDs_closed": true
+    },
+    {
+      "case": "capture-wait",
+      "events": [
+        "capture-command",
+        "capture-wait",
+        "save",
+        "quit-command",
+        "quit-wait",
+        "ef-close",
+        "cf-close"
+      ],
+      "expected_failure": "RuntimeError",
+      "both_log_FDs_closed": true
+    },
+    {
+      "case": "capture-status",
+      "events": [
+        "capture-command",
+        "capture-wait",
+        "save",
+        "quit-command",
+        "quit-wait",
+        "ef-close",
+        "cf-close"
+      ],
+      "expected_failure": "AssertionError",
+      "both_log_FDs_closed": true
+    },
+    {
+      "case": "save",
+      "events": [
+        "capture-command",
+        "capture-wait",
+        "save",
+        "quit-command",
+        "quit-wait",
+        "ef-close",
+        "cf-close"
+      ],
+      "expected_failure": "RuntimeError",
+      "both_log_FDs_closed": true
+    },
+    {
+      "case": "quit-command",
+      "events": [
+        "capture-command",
+        "capture-wait",
+        "save",
+        "quit-command",
+        "ef-close",
+        "cf-close"
+      ],
+      "expected_failure": "RuntimeError",
+      "both_log_FDs_closed": true
+    },
+    {
+      "case": "quit-wait",
+      "events": [
+        "capture-command",
+        "capture-wait",
+        "save",
+        "quit-command",
+        "quit-wait",
+        "ef-close",
+        "cf-close"
+      ],
+      "expected_failure": "RuntimeError",
+      "both_log_FDs_closed": true
+    },
+    {
+      "case": "quit-status",
+      "events": [
+        "capture-command",
+        "capture-wait",
+        "save",
+        "quit-command",
+        "quit-wait",
+        "ef-close",
+        "cf-close"
+      ],
+      "expected_failure": "AssertionError",
+      "both_log_FDs_closed": true
+    },
+    {
+      "case": "ef-close",
+      "events": [
+        "capture-command",
+        "capture-wait",
+        "save",
+        "quit-command",
+        "quit-wait",
+        "ef-close",
+        "cf-close"
+      ],
+      "expected_failure": "RuntimeError",
+      "both_log_FDs_closed": true
+    },
+    {
+      "case": "cf-close",
+      "events": [
+        "capture-command",
+        "capture-wait",
+        "save",
+        "quit-command",
+        "quit-wait",
+        "ef-close",
+        "cf-close"
+      ],
+      "expected_failure": "RuntimeError",
+      "both_log_FDs_closed": true
+    },
+    {
+      "case": "absent-capture",
+      "events": [
+        "quit-command",
+        "quit-wait",
+        "ef-close",
+        "cf-close"
+      ],
+      "expected_failure": null,
+      "both_log_FDs_closed": true
+    },
+    {
+      "case": "stale-snapshot-without-new-output",
+      "expected_failure": "snapshot not produced"
+    },
+    {
+      "case": "snapshot-created",
+      "expected_failure": null
+    }
+  ],
+  "all_accepted_artifact_and_raw_SHA_unchanged": true,
+  "sha256_before_and_after": {
+    "logs/swapfile/preparation-pressure-serial.log": "721f36d42c5f6959bfb2ddd6edfcab456a6d0c149f6350dcdaed133cc96043e8",
+    "logs/swapfile/preparation-fsck.log": "f18f16594e6fa65a13557942d8643f80fa7aef43a44b08301818e6b8d41a8e6a",
+    "logs/swapfile/preparation-pressure-emulator.log": "b0566d06e031ec3d5ba037185822181d9ceac982ba535490d6ea16c31e6af646",
+    "logs/swapfile/no-events-pressure-serial.log": "dc4399d40df3bcdef2ff69f12711d80025a181322ef8341a4495dc54b6864c15",
+    "logs/swapfile/accepted-restart-gui-serial.log": "dc1c816865af4a7bb7db63ad6dae49285d8286bb2b8d774c7ca6bc42cacd3ac4",
+    "logs/swapfile/accepted-restart-capture.log": "a9285a74e2a2ace4128ef0f057b63b5528bceffba1a1cb047535711e59f23018",
+    "logs/swapfile/no-events-helper-update-fsck.log": "3e99a94b319b8ebd11cfd8a689cd3f7c2979eb031054fb94bc01b6a87a316396",
+    "logs/swapfile/no-events-pressure-capture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/swapfile/accepted-pressure-emulator.log": "661daf5643ec3c1b01b860ad01a2ed0be30a75a3e4a5db4ac5fa38b9c36e6e41",
+    "logs/swapfile/accepted-restart-emulator.log": "aeffc5915e36560bd58c5b023f9dff3c4e246305fd363bd122d7c68495da0788",
+    "logs/swapfile/accepted-restart-serial.log": "9d693cb4135e8a8036676848e62bb562f0c09adb4134274cffc4d80dc5e4e96b",
+    "logs/swapfile/accepted-fsck.log": "a49712cfd2d8856a980ce508ab8d49650b6e620dddbf0f67835e79092ebec76d",
+    "logs/swapfile/no-events-pressure-emulator.log": "537bbabfb7aad91d268c3d92cf80345176fb2195b018da2606cc8d56be45b484",
+    "logs/swapfile/accepted-pressure-serial.log": "1e10a4241b779917593edeb4f991f3b9206f5126dcc766b99904217aff2b4291",
+    "logs/swapfile/accepted-filesystem-tools-source.log": "2d3d3fd2efe621d500320c0ca766b1fc6741318499f4226f8fb60d9ab32fd7cc",
+    "logs/swapfile/accepted-final-blockmap.log": "40a243818a95e8c106fc1966f408ba7cbd7bd6b54fa61ada5145f36b0429ad11",
+    "logs/swapfile/preparation-pressure-capture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/swapfile/accepted-pressure-capture.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/swapfile/no-events-fsck-blockmap.log": "b005be7081da240cb034fe4a30349c5b7d410b1b146763d2b9bb0406d939ffb3",
+    "artifacts/debian-swap-id1.hds": "357cbe2ab3743a23918b1cd5913db5d88ed18b2c15618a7a6786ade5de97f4a4",
+    "artifacts/mmu-swap-events-id0.hds": "1915ca4486b2a9c40e4687b050965e59f385fb7ef326db0784b26b2ffbb0aac3",
+    "artifacts/linux-mmu-swap-events.bin": "28bb83f7180586fdacc1ab601000654c9e775576a1b741fb1244905214053d92",
+    "artifacts/System-mmu-swap-events.map": "0adc6e14e402470893822f38f776d20536a718564fac782602849148c3648a6d",
+    "artifacts/mmu-swap-events.config": "3e965fc9b54846ac9f284e87d33e6f47f0dd2d053114da6a975d8e9d444e4e00",
+    "artifacts/swap-pressure": "c2c9b7e7e3c4a5cf28951a8c20b9740d9b5b517b3a47ba206aedbeaac78adc9d",
+    "artifacts/mmu-swap-id0.hds": "7c8e41bd8079a3174a370fff78995932fe1133e80c40f7a4f5a2621591572b53",
+    "artifacts/linux-mmu-swap.bin": "4c090b957f9c8c08008b2422bcc38d869f80647381b597fd0a07c428241b141d",
+    "artifacts/mmu-swap.config": "ee960a8bfff0bafd6e91b973275123e3475272cea3ac11e84d5cfab28d727ee3"
+  }
+}
