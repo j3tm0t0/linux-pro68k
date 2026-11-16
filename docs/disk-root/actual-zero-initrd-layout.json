@@ -1,0 +1,16 @@
+{
+  "linked_kernel_bytes": 2272268,
+  "linked_initrd_bytes": 0,
+  "bootinfo_tags": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    5,
+    7,
+    0
+  ],
+  "BI_RAMDISK": false,
+  "relocation_code_bytes": 448
+}

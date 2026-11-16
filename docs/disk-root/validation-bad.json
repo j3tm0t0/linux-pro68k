@@ -1,0 +1,29 @@
+{
+  "CPU": "MC68060",
+  "MHz": 75,
+  "base_MiB": 12,
+  "local_MiB": 128,
+  "entry": "ROM -> standalone SCSI0 IPL -> no-initrd 68060 stage2 -> Linux -> ext2 ID1 root",
+  "RAM_injection": false,
+  "initrd": false,
+  "embedded_init": false,
+  "payload": "authenticated unconfigured Debian GNUtools seed; not configured minbase",
+  "input_sha256": {
+    "linux-mmu-root.bin": "59868d00090d74e89c438b8834837f08f03eaafed18c56e9b05aa477b47d4307",
+    "mmu-root.config": "50f0cbd39d8afdefa5e3f468b7d48bddf7afabe71530d87e4ef4ebfa7fd15f11",
+    "mmu-root-final-id0.bin": "4a827520b194ce1ab05d483a8c2228b49370417062d8369d7514e9d5ea98405a",
+    "mmu-root-final-id0.hds": "5610b0923b958a14ada2ccadfb89c1e0c5da03d84317719e2b6373d99c979c4e"
+  },
+  "results": [
+    {
+      "phase": "bad",
+      "PID": 55918,
+      "result": "checksum rejection",
+      "proof_sha256": null
+    }
+  ],
+  "ID0_sha256": "5610b0923b958a14ada2ccadfb89c1e0c5da03d84317719e2b6373d99c979c4e",
+  "boot_media_sha256": "3e00759307ca98f7e4ba9b498d4750ede5b251c788d2c55a656c6462e294bdea",
+  "ID1_unchanged_on_bad_boot": true,
+  "ID1_final_sha256": "50b294081213b0f4a0fd01c00b35f31f3ef77fdde772307a695739b6c1c1f941"
+}

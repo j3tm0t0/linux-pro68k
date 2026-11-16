@@ -1,0 +1,27 @@
+{
+  "layout": {
+    "linked_kernel_bytes": 2272268,
+    "linked_initrd_bytes": 0,
+    "bootinfo_tags": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      5,
+      7,
+      0
+    ],
+    "BI_RAMDISK": false,
+    "relocation_code_bytes": 448
+  },
+  "command_line": "console=ttyX0,78125 loglevel=8 root=/dev/sdb rootfstype=ext2 rootwait rw init=/sbin/pro68k-init x68k_scsi_write_id=1",
+  "kernel_end": "0x22c000",
+  "kernel_sha256": "59868d00090d74e89c438b8834837f08f03eaafed18c56e9b05aa477b47d4307",
+  "initrd": null,
+  "BI_RAMDISK": false,
+  "initrd_sha256": null,
+  "stage2_sha256": "4a827520b194ce1ab05d483a8c2228b49370417062d8369d7514e9d5ea98405a",
+  "media_sha256": "5610b0923b958a14ada2ccadfb89c1e0c5da03d84317719e2b6373d99c979c4e",
+  "entry": "ROM -> standalone IPL -> relocated 68060 stage2 -> normal MMU Linux block root"
+}

@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+# The kernel mounts devtmpfs after mounting the block root.
+test -c /dev/console
+test -c /dev/ttyX0
+exec </dev/ttyX0 >/dev/ttyX0 2>&1
+printf 'MMU_DISK_ROOT_READY pid=%s\n' "$$"
+cat /proc/mounts
+/lib/ld.so.1 --version
+exec /bin/sh -i

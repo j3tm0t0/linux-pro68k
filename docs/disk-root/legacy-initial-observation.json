@@ -1,0 +1,14 @@
+{
+  "condition": "host read-only copy of prior known inputs, immediately followed by the first legacy builder invocation in the new dedicated container",
+  "expected_kernel_bytes": 1886604,
+  "expected_kernel_sha256": "2095ba68ac88c9673679aca5055656ba601ac06139ea037308016864a04021d7",
+  "observed_embedded_kernel_bytes": 1048576,
+  "preserved_unbooted_media": "artifacts/legacy-first-unverified.hds",
+  "media_sha256": "85473e95e4c50727e1a347503ca00cc5bbd5b5a29745accad685b8ab2dcc2f44",
+  "encoded_kernel_source": "0x1001a8",
+  "encoded_initrd_source": "0x2001a8",
+  "observed_prefix_matches_expected": true,
+  "result": "first linked image contained only the first1MiB; later stable-input compilation is byte-identical to the original known booted payload",
+  "cause": "not established; no conclusion about copy timing, concurrent writes, compiler, host or cache behavior",
+  "prevention": "both builders inspect the actual linked ELF and exact input bytes before generating media"
+}

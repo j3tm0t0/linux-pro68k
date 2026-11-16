@@ -1,0 +1,12 @@
+[
+  {
+    "case": "truncated expected kernel",
+    "result": "rejected",
+    "error": "linked stage2 does not contain the complete matching kernel input"
+  },
+  {
+    "case": "modified expected kernel",
+    "result": "rejected",
+    "error": "linked stage2 does not contain the complete matching kernel input"
+  }
+]

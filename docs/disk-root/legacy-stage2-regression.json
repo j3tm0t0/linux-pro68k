@@ -1,0 +1,6 @@
+{
+  "case": "default HAVE_INITRD=1",
+  "result": "byte-identical to prior ROM-booted stage2 from Issue50",
+  "sha256": "a30458b1deae6aa7f87aefd44080f259fa0915b31dc036948b5f800c9b2c9d65",
+  "initial_comparison": "initial compile embedded1048576 bytes from the1886604-byte copied input; recompilation matched; exact linked-input verification now rejects such a mismatch"
+}

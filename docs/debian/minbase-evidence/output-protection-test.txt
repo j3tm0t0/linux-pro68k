@@ -1,0 +1,9 @@
+PASS prepare refusal without overwrite: directory
+PASS prepare refusal without overwrite: file
+PASS prepare refusal without overwrite: dangling-output
+PASS prepare refusal without overwrite: manifest-file
+PASS prepare refusal without overwrite: manifest-live-link
+PASS prepare refusal without overwrite: manifest-dangling-link
+PASS foreign refusal without overwrite: directory
+PASS foreign refusal without overwrite: file
+PASS foreign refusal without overwrite: dangling-link

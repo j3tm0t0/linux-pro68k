@@ -1,0 +1,222 @@
+{
+  "tests": [
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .hds file",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .hds link",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .hds dangling",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .json file",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .json link",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .json dangling",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .root.json file",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .root.json link",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .root.json dangling",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .h file",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .h link",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .h dangling",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .elf file",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .elf link",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .elf dangling",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .bin file",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .bin link",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "existing .bin dangling",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "make-root-disk.py",
+      "case": "existing .hds file",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "make-root-disk.py",
+      "case": "existing .hds link",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "make-root-disk.py",
+      "case": "existing .hds dangling",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "make-root-disk.py",
+      "case": "existing .json file",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "make-root-disk.py",
+      "case": "existing .json link",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "make-root-disk.py",
+      "case": "existing .json dangling",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "empty",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "NUL",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "LF",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "CR",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "nonASCII",
+      "exit": 1,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "256ASCII",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "unaligned_end",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "end_at_bootstrap",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "empty explicit initrd",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "build-root-media.py",
+      "case": "large initrd overlaps relocation",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "make-root-disk.py",
+      "case": "usr/sbin escapes seed",
+      "exit": 2,
+      "rejected": true
+    },
+    {
+      "tool": "make-root-disk.py",
+      "case": "init destination is symlink",
+      "exit": 2,
+      "rejected": true
+    }
+  ],
+  "count": 36,
+  "method": "real builder preflights on temporary project copies; no compiler, mke2fs, Docker or VM invoked by rejected cases"
+}

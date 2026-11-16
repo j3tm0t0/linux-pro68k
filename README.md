@@ -23,10 +23,10 @@ FD 2 枚と LOADLIN.X からも起動。512 バイトセクターの SCSI ID 0 �
 - BusyBox と uClibc-ng は 68000 / noMMU / bFLT 用にビルド。
 - 最初の rootfs はカーネル内蔵 initramfs。Linux の SCSI / FS は後続段階。
 
-## Debian Ports（準備中）
+## Debian Ports（段階検証中）
 
-68060・MMUあり・140MiB構成向けに、[Debian Ports m68kのstage1 rootfs](docs/debian/README.md)を準備中。
-署名・ハッシュ検証済みパッケージを展開した段階で、Debianの起動成功や設定済みminbaseはまだ主張しない。
+68060・MMUあり・140MiB構成で、[署名検証済みstage1 rootfs](docs/debian/README.md)の実行を確認した。
+[Debian minbaseの認証済み構成とRAM試験](docs/debian/minbase.md)を記録。RAMだけの標準second stageはPerl再展開時のOOMで未完となり、設定済みminbaseはSCSI/ext2上の後続Issue59で進める。
 既存のMC68000 noMMU構成とは別の実験。
 
 ## ビルド
@@ -155,6 +155,10 @@ XEiJ 用 BootAgent の `format /absolute/path/scsi-template.hds 8` コマンド�
 ## Debian Ports m68k stage1
 
 MMU版の68060/75MHz・140MiB構成で、Debian Portsのglibc 2.43-7、dash、mawkが実行できた。動的ローダー、子プロセスとwait、実シリアル入力、RAM上のファイル読み書きを確認。[実行記録](docs/debian/stage1-runtime.md)を参照。署名確認したパッケージpayloadの段階で、maintainer scriptsを実行したminbaseインストールや永続ディスクrootfsの成功とは区別する。
+
+## MMU版のSCSI disk-root起動
+
+68060/75MHz・140MiBで、ROM→独立IPL0→initrdなしの通常MMU Linux→ID1 ext2を実root→Debian GNU dashまで起動した。独立再起動のroot上ファイルhash一致、rootのread-only再mountと終了後fsckも確認。[配置・実ログ・実画面](docs/disk-root/README.md)を参照。これは認証済み未configured GNUtools seedで、構成済みminbaseとは区別する。
 
 ## MMU版のDebianとSCSI ext2
 

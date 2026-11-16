@@ -1,0 +1,37 @@
+{
+  "CPU": "MC68060",
+  "MHz": 75,
+  "base_MiB": 12,
+  "local_MiB": 128,
+  "entry": "ROM -> standalone SCSI0 IPL -> no-initrd 68060 stage2 -> Linux -> ext2 ID1 root",
+  "RAM_injection": false,
+  "initrd": false,
+  "embedded_init": false,
+  "payload": "authenticated unconfigured Debian GNUtools seed; not configured minbase",
+  "input_sha256": {
+    "linux-mmu-root.bin": "59868d00090d74e89c438b8834837f08f03eaafed18c56e9b05aa477b47d4307",
+    "mmu-root.config": "50f0cbd39d8afdefa5e3f468b7d48bddf7afabe71530d87e4ef4ebfa7fd15f11",
+    "mmu-root-final-id0.bin": "4a827520b194ce1ab05d483a8c2228b49370417062d8369d7514e9d5ea98405a",
+    "mmu-root-final-id0.hds": "5610b0923b958a14ada2ccadfb89c1e0c5da03d84317719e2b6373d99c979c4e"
+  },
+  "results": [
+    {
+      "phase": "write",
+      "PID": 23630,
+      "result": "actual ext2 ID1 root + Debian GNU shell + persistence hash + root remount RO",
+      "proof_sha256": "8aad1e03ebe361c876e13366d9ae24c0e015109442a5c68ab392049fa6e0e34c",
+      "power_to_prompt_host_seconds": 107.648929833,
+      "samples": 1
+    },
+    {
+      "phase": "check",
+      "PID": 75673,
+      "result": "actual ext2 ID1 root + Debian GNU shell + persistence hash + root remount RO",
+      "proof_sha256": "8aad1e03ebe361c876e13366d9ae24c0e015109442a5c68ab392049fa6e0e34c",
+      "power_to_prompt_host_seconds": 107.72059474999998,
+      "samples": 1
+    }
+  ],
+  "ID0_sha256": "5610b0923b958a14ada2ccadfb89c1e0c5da03d84317719e2b6373d99c979c4e",
+  "ID1_final_sha256": "0e2cf9fcfbac2b82ceba0c88f3d4b8b9722df664a862d1dd4c97859cc238ab09"
+}

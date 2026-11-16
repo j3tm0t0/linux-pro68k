@@ -1,0 +1,77 @@
+{
+  "configured_minbase": false,
+  "outcome": "original Debian debs hit RAM-only OOM during Perl unpack/re-unpack",
+  "target": {
+    "CPU": "MC68060",
+    "MHz": 75,
+    "base_RAM_MiB": 12,
+    "local_RAM_MiB": 128,
+    "MMU_evidence": "kernel CONFIG_MMU=y and boot MMU-enabled line; user virtual PCs; raw TCR in trial2"
+  },
+  "package_count": 80,
+  "source_authentication": "prepare-minbase-ram.py independently checks signature/release/full index and every original archive",
+  "trial2": {
+    "phase": "core Perl install",
+    "oom_pid": 761,
+    "decompress_anon_RSS_kB": 19152,
+    "after_removing_old_payload": "same Perl deb installed exit0 and printed PERL_REAL_OK"
+  },
+  "trial4": {
+    "phase": "required packages Perl re-unpack after successful core stage",
+    "oom_pid": 2422,
+    "decompress_anon_RSS_kB": 19540,
+    "initial_MemFree_kB": 59424,
+    "initial_MemAvailable_kB": 58236,
+    "oom_free_kB": 4512,
+    "oom_unevictable_kB": 109008,
+    "second_stage_exit": null,
+    "run_ended": "official emulator quit after OOM and retry began"
+  },
+  "positive_acceptance_checker": {
+    "command": "debian-minbase-test.py --boot",
+    "exit": 1,
+    "reason": "correctly detected actual OOM; no configured success claimed"
+  },
+  "lifecycle": {
+    "all_four_owned_XEiJ_and_serial_capture_exit_codes": 0,
+    "shutdown": "official prgTini and capture close; process waits observed",
+    "screenshots": "not acquired for these failed RAM trials; no reconstructed terminal image"
+  },
+  "next": "Issue59: original archives and untouched foreign tree on a real SCSI/ext2 disk root",
+  "artifacts": {
+    "linux-mmu-minbase.bin": {
+      "bytes": 2020548,
+      "sha256": "b1d79363a829174cdfdd835683b131a9e6898e479048971922b1b4148296b510"
+    },
+    "vmlinux-mmu-minbase": {
+      "bytes": 2273984,
+      "sha256": "0a7850dcfe8298c5955098fb9de4d3fbd8104917d9cb62b0d1d0250de248f8fd"
+    },
+    "mmu-minbase.config": {
+      "bytes": 21926,
+      "sha256": "7bcdf51615cd2fb674f0d3c80737491d19684ebed843c34c158d5c44aa8f50d7"
+    },
+    "System-mmu-minbase.map": {
+      "bytes": 363420,
+      "sha256": "20ee5e871a95dfdb7865b30a4cb6db03f0afd71d13e39e956a5211e7e784b6a1"
+    },
+    "linux-stub.bin": {
+      "bytes": 470,
+      "sha256": "8fbd5956110f05c6e3283796a53087cb6c90edf5d3e75a00d75d9737b5e4c25e"
+    },
+    "debian-minbase-lean-perl-modules.cpio.gz": {
+      "bytes": 49996114,
+      "sha256": "f03b44da6070e81a0277f4d6103ddd44c3716b6bcf20cd5351aab989a24cebf5"
+    }
+  },
+  "raw_logs_sha256": {
+    "attempt1-emulator.log": "9b66b72363ac219e805a5a1927fcfc1c3b75302a51dfe2c79b6599ec15d05c78",
+    "attempt1.log": "91df98347c207b3f451b5f0c26611853da83815d55e5569d7ca4cd3401c19fed",
+    "attempt2-emulator.log": "66ae2a2498c90aae1b87af19914e5947d79bce355ea5c2178e83eed69b5a749c",
+    "attempt2.log": "fc25f9a7ff852e321e30cf7d65d74dff98af014b8f9073efc026965c0f49538d",
+    "attempt3-emulator.log": "cd3093028e58fe5ab06ff13a421c4f2f3c12378dde588743e5cafe3dc23bdd42",
+    "attempt3.log": "cd9b0f9e35bd3afd58bc91a819caedf0b8fdee0772330368055fb7b3ece1e511",
+    "attempt4-emulator.log": "362a8b7f1a4392687e4efa765922380549831147839a6675f3b5c3fd64248941",
+    "attempt4.log": "edd71d21eb3a3cb56fd84c715111eeb92d63f75b24b7a585a8a4c36a843a9bf5"
+  }
+}

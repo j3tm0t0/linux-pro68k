@@ -1,0 +1,8 @@
+{
+  "payload_state": "unconfigured authenticated Debian GNUtools seed",
+  "bytes": 134217728,
+  "filesystem": "whole-disk ext2, no partitions",
+  "init": "/sbin/pro68k-init",
+  "init_sha256": "27a5d3ded380fca0ccb1f0e8ccc4e23859817ea78f1bbacedd202440b2dabf96",
+  "sha256": "4ee6e0efe4637165f99c96081935cac97272c8e5063346ff71a5df9496e9f4b2"
+}

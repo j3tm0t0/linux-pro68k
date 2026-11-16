@@ -1,0 +1,21 @@
+{
+  "authentication_reverification": "80 original debs and captured signed full indexes passed in /work/minbase-pr54-verification",
+  "original_archive_transport": "unchanged in all guest trials; no repacking used",
+  "same_root_cpio_gzip_repack": "byte-identical using cmp",
+  "kernel_build": "passed for Debian MMU profile; known toolchain/source seed copied into owned volume",
+  "python_syntax": "passed for preparation, acceptance, guard and failure-evidence scripts",
+  "shell_syntax": "passed for foreign-minbase.sh",
+  "java_compile": "BootAgent javac passed",
+  "live_option_guards": "NUL, embedded newline, nonASCII, total256 rejected before initrd read/CPU stop; guest continued unpacking",
+  "configured_minbase_acceptance": "FAILED as recorded: OOM during original Perl archive re-unpack",
+  "failure_evidence_checker": "passed; configured_minbase=false",
+  "screenshots": "not acquired for failed RAM attempts",
+  "output_protection": "9 live file/directory/symlink refusal cases passed; sibling manifest uses exclusive creation",
+  "authenticated_positive_prepare_after_protection_fix": "passed in owned /work/minbase-pr54-safe-output",
+  "main_integration": {
+    "origin_main": "6f17a710c08cfff8884326c40621b14b6eb02238",
+    "resolution": "only .gitattributes conflict, both evidence scopes retained",
+    "shared_BootAgent_and_MMU_builder_diff_from_main": "none"
+  },
+  "git_diff_check": "git diff --check origin/main...HEAD exit0 after main merge"
+}

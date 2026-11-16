@@ -1,0 +1,5 @@
+PASS rejected nul before initrd read or CPU stop
+PASS rejected newline before initrd read or CPU stop
+PASS rejected nonascii before initrd read or CPU stop
+PASS rejected total256 before initrd read or CPU stop
+PASS live Debian installation continues

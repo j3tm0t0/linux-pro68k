@@ -1,0 +1,1 @@
+PASS recorded RAM failure, genuine Perl control, guards and lifecycle evidence; configured_minbase=false

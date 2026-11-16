@@ -1,0 +1,30 @@
+{
+  "mmu-root-final-id0.hds": {
+    "bytes": 8388608,
+    "sha256": "5610b0923b958a14ada2ccadfb89c1e0c5da03d84317719e2b6373d99c979c4e"
+  },
+  "gnu-root-wrapper-id1.hds": {
+    "bytes": 134217728,
+    "sha256": "50b294081213b0f4a0fd01c00b35f31f3ef77fdde772307a695739b6c1c1f941"
+  },
+  "linux-mmu-root.bin": {
+    "bytes": 2272268,
+    "sha256": "59868d00090d74e89c438b8834837f08f03eaafed18c56e9b05aa477b47d4307"
+  },
+  "System-mmu-root.map": {
+    "bytes": 414506,
+    "sha256": "4e15b62932d2717a1e73faaae692c0abc4ce9ccc0cb1eb20bb44f30cd9ab7bd2"
+  },
+  "mmu-root.config": {
+    "bytes": 24021,
+    "sha256": "50f0cbd39d8afdefa5e3f468b7d48bddf7afabe71530d87e4ef4ebfa7fd15f11"
+  },
+  "mmu-root-final-id0.bin": {
+    "bytes": 2272716,
+    "sha256": "4a827520b194ce1ab05d483a8c2228b49370417062d8369d7514e9d5ea98405a"
+  },
+  "mmu-root-bad-id0.hds": {
+    "bytes": 8388608,
+    "sha256": "3e00759307ca98f7e4ba9b498d4750ede5b251c788d2c55a656c6462e294bdea"
+  }
+}
