@@ -1,0 +1,13 @@
+{
+  "before": "09348f575a1dd44178d0fd0c4e26c7bd978ad975aaedb013c7857dd923b95bcb",
+  "file": "debian-disk-id1-repaired.hds",
+  "before_exit": 0,
+  "repair_exit": 1,
+  "after_exit": 0,
+  "after": "26fce89d5e91fb2193492359182f69a01f005f979d04d1d397b19598ea5d5f71",
+  "source_unchanged": true,
+  "operations_observed": [
+    "free block/inode counter corrections",
+    "Pass 3A: Optimizing directories, releasing48 blocks"
+  ]
+}

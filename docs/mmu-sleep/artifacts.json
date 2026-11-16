@@ -1,0 +1,75 @@
+{
+  "artifacts": {
+    "linux-mmu-debian-disk.bin": {
+      "bytes": 2528892,
+      "sha256": "bff6052d4c6670a1c22554a115205599c21ba54e6fc1e0ffedee201a6a5b2d1c"
+    },
+    "mmu-debian-disk.config": {
+      "bytes": 24218,
+      "sha256": "e95bcdfeeb2a18d4d2a280102a02ebf48bf332ef14d22298ad63a727ab6b6a75"
+    },
+    "System-mmu-debian-disk.map": {
+      "bytes": 431123,
+      "sha256": "d34a7c1b2580671317a26743e4afaa189faad659009f2c8331e1d26792012da8"
+    },
+    "debian-disk-tools-v2.cpio.gz": {
+      "bytes": 19642804,
+      "sha256": "45279e0b190948b3c86fe1c223a913384d14b83f8c8efc45a130b546ef1882ce"
+    },
+    "sleep-probes-root.cpio.gz": {
+      "bytes": 19642918,
+      "sha256": "8757634db02e3fc884840d8442b43e67f815d41905cf099e57fd10b4bf0a6999"
+    },
+    "time-probe32": {
+      "bytes": 11296,
+      "sha256": "e92e6a92c1b08cd6fab9297252bc31e6305d0c0bc6090f46960601819ff22906"
+    },
+    "time-probe64": {
+      "bytes": 11296,
+      "sha256": "e92e6a92c1b08cd6fab9297252bc31e6305d0c0bc6090f46960601819ff22906"
+    },
+    "sleep-id0.hds": {
+      "bytes": 1048576,
+      "sha256": "7453695a2069f106ccf60c48a9c1056c567ab313cd12f83835043cac58d901a7"
+    },
+    "sleep-id1.hds": {
+      "bytes": 33554432,
+      "sha256": "723f064ae5a9aad64bb29a177289a41fb5cd768dc7f0118ea39ade418d0ce377"
+    }
+  },
+  "kernel_BSP_ABI_changes": false,
+  "GNU_sleep_sha256_original_and_derived": "796faf043890efef0e947a640cf97fd93f8c3abfdc0f70743f5d26790bd2701e",
+  "libc_sha256_original_and_derived": "2e7643d8b58cd5abf05f5f74f9beb2b177cea56534ffedba8d422f3387c8e4b7",
+  "cross_header_macros": {
+    "__WORDSIZE": 32,
+    "__TIMESIZE": 32,
+    "_TIME_BITS": 64,
+    "__USE_TIME_BITS64": 1,
+    "__USE_TIME64_REDIRECTS": 1
+  },
+  "measured_probe_types": {
+    "time_t_bytes": 8,
+    "timespec_bytes": 16
+  },
+  "probe_binary_comparison": "default/no flag and explicit TIME_BITS64 are byte-identical; do not count them as separate libc32/libc64 ABIs",
+  "lifecycle": [
+    {
+      "run": "original-root",
+      "emulator_exit": 0,
+      "capture_exit": 0,
+      "terminal": "headless"
+    },
+    {
+      "run": "probes",
+      "emulator_exit": 0,
+      "capture_exit": 0,
+      "terminal": "headless"
+    },
+    {
+      "run": "PIO",
+      "emulator_exit": 0,
+      "capture_exit": 0,
+      "terminal": "temporary GUI"
+    }
+  ]
+}

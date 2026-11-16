@@ -28,6 +28,14 @@ docs/scsi-write-evidence/kernel-command.txt -text whitespace=-blank-at-eol
 logs/mmu-storage/*.log -text whitespace=-blank-at-eol,cr-at-eol
 # debugfs includes a final blank line in its raw inode report.
 logs/mmu-storage/proof-stat.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+# Exact Debian disk install/check/lifecycle/fsck output.
+logs/debian/disk/*.log -text whitespace=-blank-at-eol,cr-at-eol
 
 # Actual ROM disk-root UART and lifecycle streams.
 logs/disk-root/*.log -text whitespace=-blank-at-eol,cr-at-eol
+
+# Actual sleep/clock diagnostic UART and lifecycle bytes.
+logs/mmu-sleep/*.log -text whitespace=-blank-at-eol,cr-at-eol
+
+# Exact configured-Debian ROM UART, failed predicate and lifecycle evidence.
+logs/debian-root-final/*.log -text whitespace=-blank-at-eol,cr-at-eol

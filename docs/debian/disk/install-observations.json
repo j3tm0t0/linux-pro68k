@@ -1,0 +1,8 @@
+{
+  "original_archives_count": 80,
+  "all_guest_archive_hashes_match_authenticated_manifest": true,
+  "base_system_installed_successfully_message": true,
+  "installer_exit_value_observed": false,
+  "guest_umount_observed": false,
+  "note": "independent configured-state verification is separate from this first run"
+}

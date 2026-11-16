@@ -1,0 +1,19 @@
+{
+  "source": "<project-root>/.codex/worktrees/debian-disk/artifacts/debian-disk-id1-repaired.hds",
+  "source_sha256": "15d19d7284f17db12199e026c5fea8a546e5ed4fd1e254cef7f079c8de6476f3",
+  "bytes": 536870912,
+  "source_stopped_and_readonly_copy_authorized": true,
+  "first_install_exit": "unobserved",
+  "first_stop_guest_umount": "unobserved",
+  "first_stop_free_counts_repaired_on_separate_copy": true,
+  "independent_verify_and_restart_checks": "80 exact Package/Arch/Version/ii, empty audit rc0, Perl/GNU, proof persisted, sync/umount0; owned emulators exit0",
+  "wrapper_sha256": "27a5d3ded380fca0ccb1f0e8ccc4e23859817ea78f1bbacedd202440b2dabf96",
+  "wrapper_path": "/usr/sbin/pro68k-init",
+  "wrapper_mode": "0100755",
+  "preboot_fsck_exit": 0,
+  "header_hex": "58363853435349310200001000000100",
+  "first_stop_repair": "e2fsck counter corrections and Pass3A directory optimization (48 blocks released); original first-stop preserved; independent verification follows repair",
+  "attempt1_prepared_image_sha256": "c987eb17c1b4d5613b4c772a3a08966fd852954a36fb948fb07bf4509506e2d4",
+  "prepared_image_sha256": "e626397565410ffeeb7132922fef15039e7f0580dee4bd85a5829a0ad3c41151",
+  "final_attempt": 2
+}

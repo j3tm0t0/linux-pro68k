@@ -1,0 +1,41 @@
+{
+  "negative_cases": [
+    {
+      "path": "other-worktree",
+      "exit": 2,
+      "rejected_before_emulator": true
+    },
+    {
+      "path": "artifacts/mmu-root-final-id0.hds",
+      "exit": 2,
+      "rejected_before_emulator": true
+    },
+    {
+      "path": "artifacts/disk-guard-876uf4vr/saved-original.hds",
+      "exit": 2,
+      "rejected_before_emulator": true
+    },
+    {
+      "path": "artifacts/disk-guard-876uf4vr/first-stop.hds",
+      "exit": 2,
+      "rejected_before_emulator": true
+    },
+    {
+      "path": "artifacts/disk-guard-876uf4vr/link.hds",
+      "exit": 2,
+      "rejected_before_emulator": true
+    },
+    {
+      "path": "artifacts/disk-guard-876uf4vr/dangling.hds",
+      "exit": 2,
+      "rejected_before_emulator": true
+    },
+    {
+      "path": "artifacts/disk-guard-876uf4vr/hard.hds",
+      "exit": 2,
+      "rejected_before_emulator": true
+    }
+  ],
+  "owned_working_image_passes_guard": true,
+  "emulator_started_by_cases": false
+}

@@ -1,0 +1,11 @@
+{
+  "image": "<project-root>/.codex/worktrees/debian-disk/artifacts/debian-disk-id1-first-stop.hds",
+  "sha256": "09348f575a1dd44178d0fd0c4e26c7bd978ad975aaedb013c7857dd923b95bcb",
+  "bytes": 536870912,
+  "guest_umount": "unobserved",
+  "installer_exit": "unobserved",
+  "guest_installer_message": "Base system installed successfully.",
+  "emulator_exit": 0,
+  "capture_exit": 0,
+  "filesystem_stop": "unclean: official emulator shutdown with mounted guest filesystem"
+}

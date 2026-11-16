@@ -1,0 +1,6 @@
+{
+  "emulator_exit": 0,
+  "capture_exit": 0,
+  "cleanup_errors": [],
+  "shutdown": "official close/quit, no signal fallback"
+}

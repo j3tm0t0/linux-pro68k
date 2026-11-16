@@ -26,7 +26,7 @@ FD 2 枚と LOADLIN.X からも起動。512 バイトセクターの SCSI ID 0 �
 ## Debian Ports（段階検証中）
 
 68060・MMUあり・140MiB構成で、[署名検証済みstage1 rootfs](docs/debian/README.md)の実行を確認した。
-[Debian minbaseの認証済み構成とRAM試験](docs/debian/minbase.md)を記録。RAMだけの標準second stageはPerl再展開時のOOMで未完となり、設定済みminbaseはSCSI/ext2上の後続Issue59で進める。
+[Debian minbaseの認証済み構成とRAM試験](docs/debian/minbase.md)を記録。RAMだけの標準second stageはPerl再展開時のOOMで未完。別のSCSI/ext2上では正規second stage後、全80件の設定済み状態・audit・Perlなどを独立再起動で確認した。[初回終了値未観測・停止後修復と検証記録](docs/debian/disk/README.md)を参照。
 既存のMC68000 noMMU構成とは別の実験。
 
 ## ビルド

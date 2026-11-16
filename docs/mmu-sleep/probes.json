@@ -1,0 +1,88 @@
+{
+  "CPU": "MC68060",
+  "MHz": 75,
+  "base_MiB": 12,
+  "local_MiB": 128,
+  "input_sha256": {
+    "linux-mmu-debian-disk.bin": "bff6052d4c6670a1c22554a115205599c21ba54e6fc1e0ffedee201a6a5b2d1c",
+    "mmu-debian-disk.config": "e95bcdfeeb2a18d4d2a280102a02ebf48bf332ef14d22298ad63a727ab6b6a75",
+    "System-mmu-debian-disk.map": "d34a7c1b2580671317a26743e4afaa189faad659009f2c8331e1d26792012da8",
+    "sleep-probes-root.cpio.gz": "8757634db02e3fc884840d8442b43e67f815d41905cf099e57fd10b4bf0a6999",
+    "linux-stub.bin": "8fbd5956110f05c6e3283796a53087cb6c90edf5d3e75a00d75d9737b5e4c25e",
+    "sleep-id0.hds": "7453695a2069f106ccf60c48a9c1056c567ab313cd12f83835043cac58d901a7",
+    "sleep-id1.hds": "723f064ae5a9aad64bb29a177289a41fb5cd768dc7f0118ea39ade418d0ce377"
+  },
+  "cases": [
+    {
+      "case": "before_date",
+      "set_epoch": null,
+      "returned_within_host_deadline": true,
+      "host_deadline_seconds": 15,
+      "observed_after_launch_wall_seconds": 1.1359464999999886
+    },
+    {
+      "case": "source_epoch",
+      "set_epoch": 1794788621,
+      "returned_within_host_deadline": true,
+      "host_deadline_seconds": 15,
+      "observed_after_launch_wall_seconds": 1.1447887500000036
+    },
+    {
+      "case": "host_UTC",
+      "set_epoch": 1794794151,
+      "returned_within_host_deadline": true,
+      "host_deadline_seconds": 15,
+      "observed_after_launch_wall_seconds": 1.0342290840000032
+    },
+    {
+      "case": "p32_libc_ns",
+      "returned_within_host_deadline": true,
+      "host_deadline_seconds": 15,
+      "observed_after_launch_wall_seconds": 1.2456952080000292
+    },
+    {
+      "case": "p64_libc_ns",
+      "returned_within_host_deadline": true,
+      "host_deadline_seconds": 15,
+      "observed_after_launch_wall_seconds": 1.2533052919999932
+    },
+    {
+      "case": "p32_libc_clock",
+      "returned_within_host_deadline": true,
+      "host_deadline_seconds": 15,
+      "observed_after_launch_wall_seconds": 1.2464676669999903
+    },
+    {
+      "case": "p64_libc_clock",
+      "returned_within_host_deadline": true,
+      "host_deadline_seconds": 15,
+      "observed_after_launch_wall_seconds": 1.228286416000003
+    },
+    {
+      "case": "p32_raw32",
+      "returned_within_host_deadline": true,
+      "host_deadline_seconds": 15,
+      "observed_after_launch_wall_seconds": 1.2402655419999746
+    },
+    {
+      "case": "p32_clock32",
+      "returned_within_host_deadline": true,
+      "host_deadline_seconds": 15,
+      "observed_after_launch_wall_seconds": 1.2433399170000143
+    },
+    {
+      "case": "p64_raw64",
+      "returned_within_host_deadline": true,
+      "host_deadline_seconds": 15,
+      "observed_after_launch_wall_seconds": 1.2464345829999957
+    }
+  ],
+  "derived_root_additions": [
+    "time-probe32",
+    "time-probe64"
+  ],
+  "conditions": "exact #59 kernel and GNU sleep/libc; original #59 RAM-root content plus only two local probe ELFs; independent copies of old #55 ID0/ID1; no debootstrap/monitor workload; RAM-load after official power",
+  "metadata_annotation": "condition string clarified after capture; outcomes/timings/hashes are unchanged",
+  "no_UART_after_launch_during_deadline": true,
+  "probe_label_caveat": "names32/64 denote no TIME_BITS flag versus explicit64; both headers selected time64(sizeof timespec16/time_t8) and binaries are identical; raw32/raw64 requests use distinct explicit structs/syscalls"
+}

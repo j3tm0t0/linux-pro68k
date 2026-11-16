@@ -1,0 +1,10 @@
+{
+  "outcome": "harness false failure after actual root, 80 exact ii, audit clean, Perl succeeded",
+  "cause": "dpkg --version actually says dpkg version 1.23.12 (m68k), predicate required Debian token",
+  "guest_remount_ro": "not reached",
+  "guest_clean_umount": "not observed",
+  "emulator_capture_exit": 0,
+  "evidence": "build/disk-root-attempt1-tools-predicate",
+  "media": "artifacts/debian-root-attempt1-tools-predicate.hds",
+  "rerun": "fresh owner-authorized source copy, not reuse first attempt"
+}

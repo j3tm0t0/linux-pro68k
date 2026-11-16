@@ -1,0 +1,510 @@
+{
+  "phase": "check",
+  "CPU": "MC68060",
+  "MHz": 75,
+  "base_MiB": 12,
+  "local_MiB": 128,
+  "MMU_enabled": true,
+  "package_count": 80,
+  "states": [
+    {
+      "Package": "apt",
+      "Architecture": "m68k",
+      "Version": "3.3.4",
+      "Status": "ii "
+    },
+    {
+      "Package": "base-files",
+      "Architecture": "m68k",
+      "Version": "14.2",
+      "Status": "ii "
+    },
+    {
+      "Package": "base-passwd",
+      "Architecture": "m68k",
+      "Version": "3.6.8",
+      "Status": "ii "
+    },
+    {
+      "Package": "bash",
+      "Architecture": "m68k",
+      "Version": "5.3-4",
+      "Status": "ii "
+    },
+    {
+      "Package": "bsdutils",
+      "Architecture": "m68k",
+      "Version": "1:2.42.4-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "ca-certificates",
+      "Architecture": "all",
+      "Version": "20260816+nmu1",
+      "Status": "ii "
+    },
+    {
+      "Package": "coreutils",
+      "Architecture": "m68k",
+      "Version": "9.12-0.3",
+      "Status": "ii "
+    },
+    {
+      "Package": "dash",
+      "Architecture": "m68k",
+      "Version": "0.5.12-13",
+      "Status": "ii "
+    },
+    {
+      "Package": "debconf",
+      "Architecture": "all",
+      "Version": "1.5.92",
+      "Status": "ii "
+    },
+    {
+      "Package": "debian-archive-keyring",
+      "Architecture": "all",
+      "Version": "2025.1",
+      "Status": "ii "
+    },
+    {
+      "Package": "debian-ports-archive-keyring",
+      "Architecture": "all",
+      "Version": "2026.02.04",
+      "Status": "ii "
+    },
+    {
+      "Package": "debianutils",
+      "Architecture": "m68k",
+      "Version": "5.24",
+      "Status": "ii "
+    },
+    {
+      "Package": "diffutils",
+      "Architecture": "m68k",
+      "Version": "1:3.12-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "dpkg",
+      "Architecture": "m68k",
+      "Version": "1.23.12",
+      "Status": "ii "
+    },
+    {
+      "Package": "findutils",
+      "Architecture": "m68k",
+      "Version": "4.11.0-3",
+      "Status": "ii "
+    },
+    {
+      "Package": "gcc-16-base",
+      "Architecture": "m68k",
+      "Version": "16.2.0-3",
+      "Status": "ii "
+    },
+    {
+      "Package": "gpgv",
+      "Architecture": "m68k",
+      "Version": "2.4.9-8",
+      "Status": "ii "
+    },
+    {
+      "Package": "grep",
+      "Architecture": "m68k",
+      "Version": "3.12-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "gzip",
+      "Architecture": "m68k",
+      "Version": "1.14-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "hostname",
+      "Architecture": "m68k",
+      "Version": "3.25",
+      "Status": "ii "
+    },
+    {
+      "Package": "init-system-helpers",
+      "Architecture": "all",
+      "Version": "1.69+nmu3",
+      "Status": "ii "
+    },
+    {
+      "Package": "libacl1",
+      "Architecture": "m68k",
+      "Version": "2.4.0-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libapt-pkg7.0",
+      "Architecture": "m68k",
+      "Version": "3.3.4",
+      "Status": "ii "
+    },
+    {
+      "Package": "libatomic1",
+      "Architecture": "m68k",
+      "Version": "16.2.0-3",
+      "Status": "ii "
+    },
+    {
+      "Package": "libattr1",
+      "Architecture": "m68k",
+      "Version": "1:2.6.0-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libaudit-common",
+      "Architecture": "all",
+      "Version": "1:4.2.1-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libaudit1",
+      "Architecture": "m68k",
+      "Version": "1:4.2.1-1+b1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libblkid1",
+      "Architecture": "m68k",
+      "Version": "2.42.4-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libbsd0",
+      "Architecture": "m68k",
+      "Version": "0.12.2-3",
+      "Status": "ii "
+    },
+    {
+      "Package": "libbz2-1.0",
+      "Architecture": "m68k",
+      "Version": "1.0.8-6+b2",
+      "Status": "ii "
+    },
+    {
+      "Package": "libc-bin",
+      "Architecture": "m68k",
+      "Version": "2.43-7",
+      "Status": "ii "
+    },
+    {
+      "Package": "libc-gconv-modules-extra",
+      "Architecture": "m68k",
+      "Version": "2.43-7",
+      "Status": "ii "
+    },
+    {
+      "Package": "libc6",
+      "Architecture": "m68k",
+      "Version": "2.43-7",
+      "Status": "ii "
+    },
+    {
+      "Package": "libcap-ng0",
+      "Architecture": "m68k",
+      "Version": "0.9.6-1+b1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libcap2",
+      "Architecture": "m68k",
+      "Version": "1:2.78-1+b2",
+      "Status": "ii "
+    },
+    {
+      "Package": "libcrypt1",
+      "Architecture": "m68k",
+      "Version": "1:4.5.2+20251210-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libdb5.3t64",
+      "Architecture": "m68k",
+      "Version": "5.3.28+dfsg2-12",
+      "Status": "ii "
+    },
+    {
+      "Package": "libdebconfclient0",
+      "Architecture": "m68k",
+      "Version": "0.283",
+      "Status": "ii "
+    },
+    {
+      "Package": "libgcc-s2",
+      "Architecture": "m68k",
+      "Version": "16.2.0-3",
+      "Status": "ii "
+    },
+    {
+      "Package": "libgcrypt20",
+      "Architecture": "m68k",
+      "Version": "1.12.4-2",
+      "Status": "ii "
+    },
+    {
+      "Package": "libgmp10",
+      "Architecture": "m68k",
+      "Version": "2:6.3.0+dfsg-5+b2",
+      "Status": "ii "
+    },
+    {
+      "Package": "libgpg-error0",
+      "Architecture": "m68k",
+      "Version": "1.61-5",
+      "Status": "ii "
+    },
+    {
+      "Package": "liblz4-1",
+      "Architecture": "m68k",
+      "Version": "1.10.0-10",
+      "Status": "ii "
+    },
+    {
+      "Package": "liblzma5",
+      "Architecture": "m68k",
+      "Version": "5.8.4-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libmd0",
+      "Architecture": "m68k",
+      "Version": "1.3.0-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libmount1",
+      "Architecture": "m68k",
+      "Version": "2.42.4-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libpam-modules",
+      "Architecture": "m68k",
+      "Version": "1.7.0-8",
+      "Status": "ii "
+    },
+    {
+      "Package": "libpam-modules-bin",
+      "Architecture": "m68k",
+      "Version": "1.7.0-8",
+      "Status": "ii "
+    },
+    {
+      "Package": "libpam-runtime",
+      "Architecture": "all",
+      "Version": "1.7.0-8",
+      "Status": "ii "
+    },
+    {
+      "Package": "libpam0g",
+      "Architecture": "m68k",
+      "Version": "1.7.0-8",
+      "Status": "ii "
+    },
+    {
+      "Package": "libpcre2-8-0",
+      "Architecture": "m68k",
+      "Version": "10.49-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libselinux1",
+      "Architecture": "m68k",
+      "Version": "3.11-2.1+b1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libsemanage-common",
+      "Architecture": "all",
+      "Version": "3.11-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libsemanage2",
+      "Architecture": "m68k",
+      "Version": "3.11-1+b2",
+      "Status": "ii "
+    },
+    {
+      "Package": "libsepol2",
+      "Architecture": "m68k",
+      "Version": "3.11-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libsmartcols1",
+      "Architecture": "m68k",
+      "Version": "2.42.4-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libssl3t64",
+      "Architecture": "m68k",
+      "Version": "3.6.5-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libstdc++6",
+      "Architecture": "m68k",
+      "Version": "16.2.0-3",
+      "Status": "ii "
+    },
+    {
+      "Package": "libsystemd0",
+      "Architecture": "m68k",
+      "Version": "262.2-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libtinfo6",
+      "Architecture": "m68k",
+      "Version": "6.6+20260608-2",
+      "Status": "ii "
+    },
+    {
+      "Package": "libudev1",
+      "Architecture": "m68k",
+      "Version": "262.2-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libuuid1",
+      "Architecture": "m68k",
+      "Version": "2.42.4-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "libxxhash0",
+      "Architecture": "m68k",
+      "Version": "0.8.3-2+b2",
+      "Status": "ii "
+    },
+    {
+      "Package": "libzstd1",
+      "Architecture": "m68k",
+      "Version": "1.5.7+dfsg-4",
+      "Status": "ii "
+    },
+    {
+      "Package": "login",
+      "Architecture": "m68k",
+      "Version": "1:4.16.0-2+really2.42.4-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "login.defs",
+      "Architecture": "all",
+      "Version": "1:4.20.3-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "mawk",
+      "Architecture": "m68k",
+      "Version": "1.3.4.20260302-2",
+      "Status": "ii "
+    },
+    {
+      "Package": "mount",
+      "Architecture": "m68k",
+      "Version": "2.42.4-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "ncurses-base",
+      "Architecture": "all",
+      "Version": "6.6+20260608-2",
+      "Status": "ii "
+    },
+    {
+      "Package": "ncurses-bin",
+      "Architecture": "m68k",
+      "Version": "6.6+20260608-2",
+      "Status": "ii "
+    },
+    {
+      "Package": "openssl",
+      "Architecture": "m68k",
+      "Version": "3.6.5-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "openssl-provider-legacy",
+      "Architecture": "m68k",
+      "Version": "3.6.5-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "passwd",
+      "Architecture": "m68k",
+      "Version": "1:4.20.3-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "perl-base",
+      "Architecture": "m68k",
+      "Version": "5.44.0-3",
+      "Status": "ii "
+    },
+    {
+      "Package": "sed",
+      "Architecture": "m68k",
+      "Version": "4.9-3",
+      "Status": "ii "
+    },
+    {
+      "Package": "sysvinit-utils",
+      "Architecture": "m68k",
+      "Version": "3.18-2",
+      "Status": "ii "
+    },
+    {
+      "Package": "tar",
+      "Architecture": "m68k",
+      "Version": "1.35+dfsg-7",
+      "Status": "ii "
+    },
+    {
+      "Package": "tzdata",
+      "Architecture": "all",
+      "Version": "2026f-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "util-linux",
+      "Architecture": "m68k",
+      "Version": "2.42.4-1",
+      "Status": "ii "
+    },
+    {
+      "Package": "zlib1g",
+      "Architecture": "m68k",
+      "Version": "1:1.3.dfsg+really1.3.2-4",
+      "Status": "ii "
+    }
+  ],
+  "audit_exit": 0,
+  "audit_bytes": 0,
+  "status_sha256": "efd72197b1e001592eecd3b01463089e7cec699d59174edf279b0c11e0fcdee5",
+  "proof_sha256": "9bbe288fbe68510003c3fd51b17e0ee4929e7ef3f41e51fcd4746f437819868a",
+  "host_UTC_epoch_injected": 1794796007,
+  "clock_note": "epoch sampled before UART typing at0.15s/char; no RTC synchronization claimed",
+  "host_seconds_stage": 61.807737125,
+  "host_seconds_boot_through_stage": 156.615473125,
+  "entry": "debugger RAM boot, chroot on whole-disk ID1 ext2; not IPL/root boot",
+  "PID": 82707,
+  "configured": true,
+  "original_archive_hashes_on_guest_verified": false,
+  "tools_input": "debian-disk-tools-v4.cpio.gz",
+  "disk_input": "debian-disk-id1-repaired.hds",
+  "first_install_exit": "unobserved; original helper stalled after installer success message; first-stop repair recorded separately",
+  "emulator_exit": 0,
+  "capture_exit": 0,
+  "ID1_post_close_sha256": "15d19d7284f17db12199e026c5fea8a546e5ed4fd1e254cef7f079c8de6476f3",
+  "post_close_host_fsck": 0
+}

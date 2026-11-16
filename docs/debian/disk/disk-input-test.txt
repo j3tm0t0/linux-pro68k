@@ -1,0 +1,19 @@
+PASS rejected <temporary>/other.hds
+PASS rejected ../other.hds
+PASS rejected nested/file.hds
+PASS rejected nested//file.hds
+PASS rejected ./debian-disk-id1-repaired.hds
+PASS rejected linked.hds
+PASS rejected dangling.hds
+PASS rejected directory.hds
+PASS rejected fifo.hds
+PASS rejected hardlinked.hds
+PASS rejected missing.hds
+PASS rejected debian-disk-id0.hds
+PASS rejected debian-disk-id1-first-stop.hds
+PASS rejected debian-disk-id1-original.hds
+PASS rejected DEBIAN-DISK-ID0.hds
+PASS rejected DEBIAN-DISK-ID1-FIRST-STOP.hds
+PASS rejected DEBIAN-DISK-ID1-ORIGINAL.hds
+PASS rejected symlink artifacts directory
+PASS own regular working disk accepted; all fixture contents unchanged; no VM launched

@@ -1,0 +1,6 @@
+PASS cleanup slot waits for pending command without reading guest panic log
+PASS always attempted quit and saved raw/fds: none
+PASS always attempted quit and saved raw/fds: capture-wait
+PASS always attempted quit and saved raw/fds: emulator-wait
+PASS always attempted quit and saved raw/fds: close-command
+PASS always attempted quit and saved raw/fds: quit-command

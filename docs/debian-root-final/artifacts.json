@@ -1,0 +1,42 @@
+{
+  "artifacts/mmu-root-final-id0.hds": {
+    "bytes": 8388608,
+    "sha256": "5610b0923b958a14ada2ccadfb89c1e0c5da03d84317719e2b6373d99c979c4e"
+  },
+  "artifacts/linux-mmu-root.bin": {
+    "bytes": 2272268,
+    "sha256": "59868d00090d74e89c438b8834837f08f03eaafed18c56e9b05aa477b47d4307"
+  },
+  "artifacts/System-mmu-root.map": {
+    "bytes": 414506,
+    "sha256": "4e15b62932d2717a1e73faaae692c0abc4ce9ccc0cb1eb20bb44f30cd9ab7bd2"
+  },
+  "artifacts/mmu-root.config": {
+    "bytes": 24021,
+    "sha256": "50f0cbd39d8afdefa5e3f468b7d48bddf7afabe71530d87e4ef4ebfa7fd15f11"
+  },
+  "artifacts/mmu-root-final-id0.bin": {
+    "bytes": 2272716,
+    "sha256": "4a827520b194ce1ab05d483a8c2228b49370417062d8369d7514e9d5ea98405a"
+  },
+  "artifacts/debian-configured-id1.hds": {
+    "bytes": 536870912,
+    "sha256": "59a39a765c148ede7b38e21246346ea4bc492da5480e27c91c63b0576987f010"
+  },
+  "artifacts/debian-root-attempt1-tools-predicate.hds": {
+    "bytes": 536870912,
+    "sha256": "697275d864e2d15d43a87d8871242ff1f8ac60daf04318fbac7b3e0484f1ac79"
+  },
+  "tests/xeij/mmu/disk-root-init": {
+    "bytes": 302,
+    "sha256": "27a5d3ded380fca0ccb1f0e8ccc4e23859817ea78f1bbacedd202440b2dabf96"
+  },
+  "docs/debian/minbase-packages.json": {
+    "bytes": 38459,
+    "sha256": "7322e956465a2f7c38c87c608ac9c1ab0c70416d821666c6142c09190a6732d9"
+  },
+  "docs/images/debian-configured-root.png": {
+    "bytes": 18189,
+    "sha256": "4088ad9af5ab50dc4bd48052febe18a149024e9b9a3167d87ce0523a1dbf1416"
+  }
+}

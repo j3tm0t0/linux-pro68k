@@ -1,0 +1,56 @@
+{
+  "worktree": "<project-root>/.codex/worktrees/debian-disk",
+  "files": {
+    "linux-mmu-debian-disk.bin": {
+      "bytes": 2528892,
+      "sha256": "bff6052d4c6670a1c22554a115205599c21ba54e6fc1e0ffedee201a6a5b2d1c"
+    },
+    "vmlinux-mmu-debian-disk": {
+      "bytes": 2858812,
+      "sha256": "8671eee873ab95240b77e16f5dbb51fa2685b13c22d5c603b09a6e996e2a26c4"
+    },
+    "System-mmu-debian-disk.map": {
+      "bytes": 431123,
+      "sha256": "d34a7c1b2580671317a26743e4afaa189faad659009f2c8331e1d26792012da8"
+    },
+    "mmu-debian-disk.config": {
+      "bytes": 24218,
+      "sha256": "e95bcdfeeb2a18d4d2a280102a02ebf48bf332ef14d22298ad63a727ab6b6a75"
+    },
+    "linux-stub.bin": {
+      "bytes": 470,
+      "sha256": "8fbd5956110f05c6e3283796a53087cb6c90edf5d3e75a00d75d9737b5e4c25e"
+    },
+    "debian-disk-tools-v2.cpio.gz": {
+      "bytes": 19642804,
+      "sha256": "45279e0b190948b3c86fe1c223a913384d14b83f8c8efc45a130b546ef1882ce"
+    },
+    "debian-disk-tools-v4.cpio.gz": {
+      "bytes": 19620009,
+      "sha256": "b15ce89ae4055440c28539f082c0da34f3305b0bc808413d1aeda6e0b45f83cf"
+    },
+    "debian-disk-options.txt": {
+      "bytes": 38,
+      "sha256": "d27cb6bf4a1c2ca191c57c7767d320043d41f49b29679247b80d91fda1e1430b"
+    },
+    "debian-disk-id0.hds": {
+      "bytes": 1048576,
+      "sha256": "7453695a2069f106ccf60c48a9c1056c567ab313cd12f83835043cac58d901a7"
+    },
+    "debian-disk-id1-original.hds": {
+      "bytes": 536870912,
+      "sha256": "c7d2c5daf9d6f927586731a32d18b9e70b82a6ad6ea3ab7b6dba718d718f7889"
+    },
+    "debian-disk-id1-first-stop.hds": {
+      "bytes": 536870912,
+      "sha256": "09348f575a1dd44178d0fd0c4e26c7bd978ad975aaedb013c7857dd923b95bcb"
+    },
+    "debian-disk-id1-repaired.hds": {
+      "bytes": 536870912,
+      "sha256": "15d19d7284f17db12199e026c5fea8a546e5ed4fd1e254cef7f079c8de6476f3"
+    }
+  },
+  "handoff": "repaired disk configured-state independently verified; all emulator/capture processes exit0; no subsequent writer; first installer exit unobserved",
+  "wrapper": "not installed; integration owner adds /usr/sbin/pro68k-init to own copy",
+  "source_volume": "pro68k-debian-disk-source /work/minbase and /work/minbase-audit, full original metadata+80 debs, preserved"
+}

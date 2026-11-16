@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "output": "root",
+      "existing_kind": "file",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "root",
+      "existing_kind": "link",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "root",
+      "existing_kind": "dangling",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disk-id0.hds",
+      "existing_kind": "file",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disk-id0.hds",
+      "existing_kind": "link",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disk-id0.hds",
+      "existing_kind": "dangling",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disk-id1-original.hds",
+      "existing_kind": "file",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disk-id1-original.hds",
+      "existing_kind": "link",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disk-id1-original.hds",
+      "existing_kind": "dangling",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disk-id1.hds",
+      "existing_kind": "file",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disk-id1.hds",
+      "existing_kind": "link",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disk-id1.hds",
+      "existing_kind": "dangling",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disks-initial.json",
+      "existing_kind": "file",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disks-initial.json",
+      "existing_kind": "link",
+      "refused_before_creation": true,
+      "preserved": true
+    },
+    {
+      "output": "debian-disks-initial.json",
+      "existing_kind": "dangling",
+      "refused_before_creation": true,
+      "preserved": true
+    }
+  ],
+  "count": 15,
+  "formatting": "never reached in these negative cases; real ext2 is covered by fsck/VM"
+}

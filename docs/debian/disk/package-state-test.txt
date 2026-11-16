@@ -1,0 +1,10 @@
+PASS rejected duplicate
+PASS rejected extra_nonii
+PASS rejected wrong_arch
+PASS rejected alternate_arch_extra
+PASS rejected wrong_version
+PASS rejected unconfigured
+PASS rejected reinstreq
+PASS rejected missing
+PASS rejected malformed
+PASS valid full identity/version/exact ii status
