@@ -20,7 +20,16 @@ void __init trap_init(void);
 #define DATA REG(0xe98007)
 static void delay_scc(void) { asm volatile("nop; nop; nop; nop; nop; nop; nop; nop" ::: "memory"); }
 static void wr(unsigned char r, unsigned char v) { SCC=r; delay_scc(); SCC=v; delay_scc(); }
-static void x68k_putc(unsigned char c) { while (!(SCC & 4)) cpu_relax(); DATA=c; delay_scc(); }
+/* The status check and the data write must not be split by the diagnostic
+ * heartbeat in the timer interrupt, or a byte is written to a full buffer. */
+static void x68k_putc(unsigned char c)
+{
+ unsigned long flags;
+ local_irq_save(flags);
+ while (!(SCC & 4)) ;
+ DATA=c; delay_scc();
+ local_irq_restore(flags);
+}
 static void puts_serial(const char *s) { while (*s) { if (*s=='\n') x68k_putc('\r'); x68k_putc(*s++); } }
 static struct tty_driver *driver;
 static struct tty_port port;
@@ -54,8 +63,92 @@ static u32 ticks;
 static u64 read_clock(struct clocksource *cs) { return ticks; }
 static struct clocksource clock={ .name="mfp-c", .rating=100, .read=read_clock,
  .mask=CLOCKSOURCE_MASK(32), .flags=CLOCK_SOURCE_IS_CONTINUOUS };
-static irqreturn_t tick(int irq, void *unused) { ++ticks; legacy_timer_tick(1); return IRQ_HANDLED; }
-void process_int(int vec, struct pt_regs *regs) { do_IRQ(vec==0x70 ? 6 : vec==0x4c ? 7 : 5, regs); }
+#ifdef CONFIG_X68000_DIAG
+static u8 diag_tick_start;
+/* Timer C counts down; elapsed 50 us counts since irq entry, modulo one tick. */
+static u32 diag_since(u8 start) { return ((int)start-(int)MFP(17)+200)%200; }
+static u32 diag_hard_sum, diag_hard_n;
+/* Cumulative 50 us counts from timer irq entry to each stage of the tick:
+ * 0 wall time, 1 account+timers, 2 rcu+irq_work, 3 before sched_tick, 4 after sched_tick,
+ * 5 before update_wall_time. */
+static u32 diag_stage[6];
+void x68k_diag_stamp(int n) { diag_stage[n]+=diag_since(diag_tick_start); }
+#endif
+static irqreturn_t tick(int irq, void *unused)
+{
+ ++ticks;
+#if HZ == 50
+ /* Timer C cannot count below 78 Hz; run the kernel tick every second interrupt. */
+ if (ticks & 1) return IRQ_HANDLED;
+#endif
+ legacy_timer_tick(1);
+#ifdef CONFIG_X68000_DIAG
+ /* Time spent in the timer tick itself, before irq_exit runs softirqs. */
+ diag_hard_sum+=diag_since(diag_tick_start); ++diag_hard_n;
+ /* One raw byte per second, independent of printk and the console lock. */
+ if (!(ticks%100)) { while (!(SCC & 4)) ; DATA='.'; delay_scc(); }
+#endif
+ return IRQ_HANDLED;
+}
+#ifdef CONFIG_X68000_DIAG
+/* Real-hardware diagnostics (#44): interrupt counts and MFP state at boot
+ * milestones, plus a tick-rate check against the display's vertical period. */
+static u32 diag_irqs[3];
+#define DIAG_COUNT(n) (++diag_irqs[(n)-5])
+static u32 diag_tick_sum, diag_tick_max, diag_tick_n, diag_tick_pending;
+void x68k_diag(const char *where)
+{
+ u32 n=READ_ONCE(diag_tick_n), h=READ_ONCE(diag_hard_n);
+ /* Times are modulo the 10 ms timer C period. */
+ pr_info("x68k-diag %s: timer irq avg=%uus max=%uus (mod 10ms) pending-at-exit=%u of %u; kernel tick avg=%uus of %u\n", where,
+  n ? READ_ONCE(diag_tick_sum)/n*50 : 0, READ_ONCE(diag_tick_max)*50,
+  READ_ONCE(diag_tick_pending), n, h ? READ_ONCE(diag_hard_sum)/h*50 : 0, h);
+ pr_info("x68k-diag %s: ticks=%u irq5=%u irq6=%u irq7=%u IERA=%02x IERB=%02x IPRA=%02x IPRB=%02x ISRA=%02x ISRB=%02x IMRA=%02x IMRB=%02x VR=%02x TCDCR=%02x\n",
+  where, ticks, diag_irqs[0], diag_irqs[1], diag_irqs[2], MFP(3), MFP(4), MFP(5), MFP(6),
+  MFP(7), MFP(8), MFP(9), MFP(10), MFP(11), MFP(14));
+}
+/* GPIP bit 4 is V-DISP. Count timer ticks and polling iterations across 64
+ * vertical periods: the first is independent of CPU speed, the second is
+ * independent of the timer. Each wait is bounded. */
+void x68k_diag_rate(void)
+{
+ u32 t0=READ_ONCE(ticks), loops=0, limit; int frames;
+ for (frames=0; frames<64; ++frames) {
+  for (limit=2000000; (MFP(0)&0x10) && --limit; ++loops) ;
+  if (!limit) break;
+  for (limit=2000000; !(MFP(0)&0x10) && --limit; ++loops) ;
+  if (!limit) break;
+ }
+ pr_info("x68k-diag rate: %d vertical periods, %u ticks, %u polls\n", frames, READ_ONCE(ticks)-t0, loops);
+}
+#else
+#define DIAG_COUNT(n) do { } while (0)
+#endif
+#ifdef CONFIG_X68000_DIAG
+/* Timer C counts 200 -> 1 at 20 kHz, so one count is 50 us of the 10 ms tick.
+ * A timer C request still pending on exit means the next period has started
+ * before the handler returned: a long handler, or one that began late. */
+static void diag_tick_end(u8 start)
+{
+ u32 t=diag_since(start);
+ diag_tick_sum+=t; ++diag_tick_n;
+ if (t>diag_tick_max) diag_tick_max=t;
+ if (MFP(6)&0x20) ++diag_tick_pending;
+}
+#endif
+void process_int(int vec, struct pt_regs *regs)
+{
+ int irq = vec==0x70 ? 6 : vec==0x4c ? 7 : 5;
+#ifdef CONFIG_X68000_DIAG
+ u8 start=MFP(17);
+ diag_tick_start=start;
+#endif
+ DIAG_COUNT(irq);
+ do_IRQ(irq, regs);
+#ifdef CONFIG_X68000_DIAG
+ if (irq==5) diag_tick_end(start);
+#endif
+}
 static void __init timer_init(void)
 {
  if (request_irq(5, tick, IRQF_TIMER, "mfp-c", NULL)) panic("MFP timer IRQ");

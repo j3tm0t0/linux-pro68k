@@ -110,6 +110,7 @@ public class BootAgent {
    cpu.getField("prgTiniLog").setBoolean(null,true);
    cpu.getMethod("prgTini").invoke(null);
   }else if(a[0].equals("stop")){cpu.getMethod("mpuStop",String.class).invoke(null,(Object)null);
+  }else if(a[0].equals("cont")){cpu.getMethod("mpuStart").invoke(null);
   }else if(a[0].equals("text")){Class.forName("xeij.TextCopy").getMethod("txcCopy").invoke(null);
   }else throw new IllegalArgumentException(Arrays.toString(a));
  }

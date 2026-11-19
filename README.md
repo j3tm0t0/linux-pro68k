@@ -18,7 +18,7 @@ FD 2 枚と LOADLIN.X からも起動。512 バイトセクターの SCSI ID 0 �
 
 - Linux 7.3.4 に最小の X68000 BSP を追加。
 - SCC-A: 78125 bps、8N1、フロー制御なし。コンソールは `ttyX0`。
-- MFP タイマー C: 100 Hz。
+- MFP タイマー C: 割り込みは 100 Hz。カーネルの HZ は 50 で、2 回に 1 回だけタイマー処理を行う ([理由](docs/timer-tick.md))。
 - RAM: `0x000000–0xbfffff`、カーネルは `0x100000` に配置。
 - BusyBox と uClibc-ng は 68000 / noMMU / bFLT 用にビルド。
 - 最初の rootfs はカーネル内蔵 initramfs。Linux の SCSI / FS は後続段階。

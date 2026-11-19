@@ -17,6 +17,8 @@ case "${PRO68K_SCSI_WRITE_ID1:-0}" in
  1) sed -i 's/rdinit=\/init"/rdinit=\/init x68k_scsi_write_id=1"/' /work/kernel-seed.config ;;
  *) echo "PRO68K_SCSI_WRITE_ID1 must be 0 or 1" >&2; exit 2 ;;
 esac
+# PRO68K_DIAG=1 adds boot milestones, interrupt counts and printk times (#44).
+if [ "${PRO68K_DIAG:-0}" = 1 ]; then printf 'CONFIG_X68000_DIAG=y\nCONFIG_PRINTK_TIME=y\n' >> /work/kernel-seed.config; fi
 make O=/work/kernel-out ARCH=m68k CROSS_COMPILE=m68k-linux-gnu- allnoconfig KCONFIG_ALLCONFIG=/work/kernel-seed.config
 make O=/work/kernel-out ARCH=m68k CROSS_COMPILE=m68k-linux-gnu- -j8 vmlinux
 m68k-linux-gnu-objcopy -O binary /work/kernel-out/vmlinux /project/artifacts/linux.bin
