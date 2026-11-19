@@ -33,11 +33,11 @@ static void number(long value)
 }
 static int failure(const char *code,const char *message,const char *path,long dos)
 {
- report("LOADLIN ERROR ");report(code);report(": ");report(message);
+ report("LOADLINU ERROR ");report(code);report(": ");report(message);
  if(path){report(" ");report(path);}
  if(dos<0){report(" (DOS=");number(dos);report(")");}
  report("\r\nLinux has not been entered; returning to Human68k.\r\n"
-        "Check files, media and free RAM, then run LOADLIN again.\r\n"
+        "Check files, media and free RAM, then run LOADLINU again.\r\n"
         "If DOS does not respond, reset and boot the Human68k disk.\r\n");
  return 1;
 }
@@ -59,8 +59,8 @@ int loader_main(const unsigned char *cmd)
  char names[2][128];int count=0;unsigned int j;
  long total=0,n;unsigned char *buffer;
  unsigned int pos=1;
- serial_init();serial_message("LOADLIN START 78125 8N1\r\n");
- report("LOADLIN.X - X68000 Linux/noMMU loader\r\n");
+ serial_init();serial_message("LOADLINU START 78125 8N1\r\n");
+ report("LOADLINU.X - X68000 Linux/noMMU loader\r\n");
  while(pos<=cmd[0]){
   while(pos<=cmd[0] && cmd[pos]==' ')++pos;
   if(pos>cmd[0])break;
@@ -69,16 +69,16 @@ int loader_main(const unsigned char *cmd)
   if(pos<=cmd[0] && cmd[pos]!=' ')return failure("E_ARGS","filename exceeds 127 bytes",0,0);
   names[count++][j]=0;
  }
- if(!count){report("Usage: LOADLIN LINUX.BIN\r\n       LOADLIN A:LINUX.001 B:LINUX.002\r\n");return failure("E_ARGS","no image filename",0,0);}
+ if(!count){report("Usage: LOADLINU LINUX.BIN\r\n       LOADLINU A:LINUX.001 B:LINUX.002\r\n");return failure("E_ARGS","no image filename",0,0);}
  buffer=_dos_malloc(0x700000);
  if((intptr_t)buffer<0)return failure("E_MEMORY","need 7 MiB contiguous free DOS RAM (12 MiB target)",0,(long)buffer);
- for(int i=0;i<count;++i){report("LOADLIN READ ");report(names[i]);report("\r\n");
+ for(int i=0;i<count;++i){report("LOADLINU READ ");report(names[i]);report("\r\n");
   n=append(names[i],buffer+total,0x700000-total);
   if(n<0){_dos_mfree(buffer);return 1;}total+=n;
  }
  if(total<64 || buffer[0]!=0x46 || buffer[1]!=0xfc){_dos_mfree(buffer);return failure("E_IMAGE","expected raw 68000 kernel (>=64 bytes, entry 46fc); ELF/gzip are not supported",0,0);}
  say("Entering Linux. Serial: 78125 8N1, no flow control.\r\n");
- serial_message("LOADLIN ENTER LINUX\r\n");
+ serial_message("LOADLINU ENTER LINUX\r\n");
  _dos_super(0);
  /* The 0x8000 stub is below kernel and DOS allocations, with IRQs masked
     before it overwrites any DOS state. It is consumed immediately. */

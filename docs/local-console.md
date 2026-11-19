@@ -32,7 +32,7 @@ Build a preset with:
 scripts/docker-exec.sh env PRO68K_VIDEO_MODE=18 /project/scripts/build-kernel.sh
 ```
 
-The mode is currently selected in the built-in kernel command line. LOADLIN.X
+The mode is currently selected in the built-in kernel command line. LOADLINU.X
 has no runtime command-line override yet. Each kernel/media image must be
 rebuilt for its selected mode. `/init` mounts devtmpfs, procfs and sysfs, then executes BusyBox init.
 The inittab starts independent interactive shells on tty1, tty2, tty3 and ttyX0.

@@ -1,6 +1,6 @@
-# LOADLIN.X failure reporting and retry
+# LOADLINU.X failure reporting and retry
 
-`LOADLIN.X` is the Human68k loader for the fixed MC68000/noMMU configuration.
+`LOADLINU.X` (named `LOADLIN.X` before #84) is the Human68k loader for the fixed MC68000/noMMU configuration.
 It reports failures on the X68000 screen and SCC-A (78125 bps, 8N1, no flow
 control), then returns exit status 1 to Human68k. Every reported failure is
 before IRQ masking, low-RAM stub installation and the jump to Linux.
@@ -35,15 +35,15 @@ loader does not load the separate 68060/MMU kernel or external initrd.
 2. At the Human68k prompt, fix the media/filename or free memory. A failed
    two-part load discards the staging allocation; retry both parts from the
    beginning rather than treating a failed second part as a successful boot.
-3. Run `LOADLIN LINUX.BIN` from the SCSI boot drive, or
-   `LOADLIN A:LINUX.001 B:LINUX.002` with both floppies inserted.
+3. Run `LOADLINU LINUX.BIN` from the SCSI boot drive, or
+   `LOADLINU A:LINUX.001 B:LINUX.002` with both floppies inserted.
 4. If Human68k has stopped responding, use the machine's reset operation (or
    XEiJ's reset operation) and boot the known Human68k system media again.
    This reset is for the emulated/guest machine; do not terminate Java with
    killall, name-based pkill, SIGINT or a forced kill.
 
 A Human68k critical-device-error prompt may appear before a DOS read/open
-returns to LOADLIN. Follow that prompt to cancel the failing operation; the
+returns to the loader. Follow that prompt to cancel the failing operation; the
 loader can report the DOS error only after Human68k returns it. A missing file
 on a present floppy and an actual unreadable sector are different cases.
 
@@ -51,6 +51,7 @@ on a present floppy and an actual unreadable sector are different cases.
 
 [Machine-readable record and hashes](boot-errors-validation.json).
 
+The validation below used the loader under its old name, LOADLIN.X.
 XEiJ MC68000/24MHz/12MiB ran an AUTOEXEC sequence of no arguments, missing
 file, empty part, invalid entry, extra argument and a missing second part on
 a present B: floppy. Each failure returned to DOS and the next LOADLIN ran;

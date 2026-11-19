@@ -7,8 +7,9 @@ log=console/'console.log';offset=log.stat().st_size;start=time.monotonic();event
 cmd=root/'build/xeij/agent.cmd';tmp=cmd.with_suffix('.tmp');tmp.write_text('power\n');tmp.replace(cmd)
 while time.monotonic()-start<180:
  data=log.read_bytes()[offset:]
- for token,key in [(b'LIN START','loader_start'),(b'LOADLIN ENTER LINUX','handover_message')]:
-  if token in data and key not in events:events[key]=time.monotonic()-start
+ # LOADLINU.X was named LOADLIN.X before #84; accept both loader messages.
+ for tokens,key in [((b'LIN START',b'LINU START'),'loader_start'),((b'LOADLIN ENTER LINUX',b'LOADLINU ENTER LINUX'),'handover_message')]:
+  if any(t in data for t in tokens) and key not in events:events[key]=time.monotonic()-start
  if data.endswith(b'~ # ') or data.endswith(b'/ # '):break
  if data.endswith(b'!'):raise SystemExit('fatal exception')
  time.sleep(.05)

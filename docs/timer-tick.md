@@ -45,8 +45,8 @@ bit at a time.
 
 - `kernel/x68k-math.c`: `mul_u32_u32` (four `mulu.w`), `__muldi3`, and
   `__div64_32` (`divu.w` per 16-bit digit for divisors up to 16 bits, a
-  32-step register loop otherwise). The diagnostic build runs a 3000-case
-  self-test against bit-serial references at boot. Gain: about 10%
+  32-step register loop otherwise). The diagnostic build runs a self-test of
+  3000 pseudo-random cases plus 32 fixed divisor-boundary cases against bit-serial references at boot. Gain: about 10%
   (3.7 -> 3.35 ms at 24 MHz).
 - HZ=50. Timer C cannot run below 78 Hz (4 MHz / 200 / 256), so the
   interrupt stays at 100 Hz and `tick()` calls `legacy_timer_tick` on every

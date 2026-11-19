@@ -13,7 +13,7 @@ def fix_extended_names(img):
  b=bytearray(img.read_bytes())
  # rb-cli locates root entries itself. Only patch directory entries whose
  # complete 8.3 names belong to our generated files, never file contents.
- for name in [b'AUTOEXECBAT',b'CONFIG  SYS',b'LOADLIN X  ',b'LINUX   001',b'LINUX   002',b'LINUX   BIN']:
+ for name in [b'AUTOEXECBAT',b'CONFIG  SYS',b'LOADLINUX  ',b'LINUX   001',b'LINUX   002',b'LINUX   BIN']:
   for i in range(0,len(b)-32,32):
    if b[i:i+11]==name and b[i+12:i+22]==b' '*10:b[i+12:i+22]=b'\0'*10
  img.write_bytes(b)
@@ -28,12 +28,18 @@ image=(out/'linux.bin').read_bytes()
 media=[]
 if not a.hdd_only:
  fd0=out/'pro68k-boot.xdf';fd1=out/'pro68k-data.xdf'
- shutil.copyfile(base,fd0);shutil.copyfile(base,fd1)
- split=1_050_000
+ # FD 0 holds Human68k, the loader, AUTOEXEC.BAT and the first part; a
+ # 1,155,000-byte part was the largest that fit in a test. FD 1 is only read
+ # by the loader, so it carries no system files and takes up to 1,250,000.
+ # Check the size before any output image is written.
+ split=1_140_000
  if len(image)<=split:raise RuntimeError('Adjust split: expected a two-part image')
+ if len(image)-split>1_250_000:raise RuntimeError(f'linux.bin is {len(image)} bytes; two 1.2 MB floppies hold about {split+1_250_000}')
+ shutil.copyfile(base,fd0);shutil.copyfile(base,fd1)
+ for f in ('HUMAN.SYS','COMMAND.X','CONFIG.SYS'):rb('rm',fd1,'/'+f)
  parts=[work/'LINUX.001',work/'LINUX.002'];parts[0].write_bytes(image[:split]);parts[1].write_bytes(image[split:])
- put(fd0,out/'LOADLIN.X','/LOADLIN.X');put(fd0,parts[0],'/LINUX.001');put(fd1,parts[1],'/LINUX.002')
- (work/'AUTOEXEC.BAT').write_bytes(b'ECHO OFF\r\nLOADLIN A:LINUX.001 B:LINUX.002\r\n\x1a');put(fd0,work/'AUTOEXEC.BAT','/AUTOEXEC.BAT')
+ put(fd0,out/'LOADLINU.X','/LOADLINU.X');put(fd0,parts[0],'/LINUX.001');put(fd1,parts[1],'/LINUX.002')
+ (work/'AUTOEXEC.BAT').write_bytes(b'ECHO OFF\r\nLOADLINU A:LINUX.001 B:LINUX.002\r\n\x1a');put(fd0,work/'AUTOEXEC.BAT','/AUTOEXEC.BAT')
  for img in (fd0,fd1):fix_extended_names(img);rb('fsck',img)
  media += [fd0,fd1]
 hd=out/'pro68k-scsi0.hds'
@@ -46,8 +52,8 @@ if a.hdd_template:
  put(hd,work/'CONFIG.SYS','/CONFIG.SYS')
 else:
  raise SystemExit('FD images complete. For SCSI, provide --hdd-template with a bootable 512-byte-sector XEiJ HDS.')
-put(hd,out/'LOADLIN.X','/LOADLIN.X');put(hd,out/'linux.bin','/LINUX.BIN')
-(work/'AUTOEXEC.BAT').write_bytes(b'ECHO OFF\r\nLOADLIN LINUX.BIN\r\n\x1a');put(hd,work/'AUTOEXEC.BAT','/AUTOEXEC.BAT');fix_extended_names(hd);rb('fsck',hd)
+put(hd,out/'LOADLINU.X','/LOADLINU.X');put(hd,out/'linux.bin','/LINUX.BIN')
+(work/'AUTOEXEC.BAT').write_bytes(b'ECHO OFF\r\nLOADLINU LINUX.BIN\r\n\x1a');put(hd,work/'AUTOEXEC.BAT','/AUTOEXEC.BAT');fix_extended_names(hd);rb('fsck',hd)
 manifest={img.name:{'bytes':img.stat().st_size,'sha256':hashlib.sha256(img.read_bytes()).hexdigest()} for img in media+[hd]}
 manifest['linux.bin']={'bytes':len(image),'sha256':hashlib.sha256(image).hexdigest()}
 (out/'media-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest,indent=2))

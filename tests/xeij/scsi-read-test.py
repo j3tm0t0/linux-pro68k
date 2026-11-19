@@ -15,7 +15,7 @@ while '--already-booted' not in sys.argv and time.monotonic()<end:
  time.sleep(.2)
 else:
  if '--already-booted' not in sys.argv:raise SystemExit('SCSI shell boot timeout')
-results={'route':'SCSI ID0 / Human68k / LOADLIN.X boot; Linux MB89352 PIO for data; no RAM injection','cpu':'MC68000','MHz':24,'RAM_MiB':12,'serial_baud':78125,'read_only':True,'sectors':[]}
+results={'route':'SCSI ID0 / Human68k / LOADLINU.X boot; Linux MB89352 PIO for data; no RAM injection','cpu':'MC68000','MHz':24,'RAM_MiB':12,'serial_baud':78125,'read_only':True,'sectors':[]}
 images={dev:root/'artifacts'/name for dev,name in [('sda','pro68k-scsi0.hds'),('sdb','scsi-read-fixture.hds')]}
 before={dev:hashlib.sha256(p.read_bytes()).hexdigest() for dev,p in images.items()}
 seq=0

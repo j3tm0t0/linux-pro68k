@@ -65,7 +65,7 @@ scripts/docker-exec.sh sh -c 'cd /work/buildroot && make O=/work/buildroot-out l
 
 - カーネルはDockerのDebian `gcc-m68k-linux-gnu` でビルドする。確認環境はGCC
   `14.2.0-19cross1`、binutils `2.44-3`。上のBuildroot GCC 15.3.0とは別。
-- `LOADLIN.X` はホストの `m68k-xelf-gcc` (elf2x68k) を使う。
+- `LOADLINU.X` (#84 までの名前は `LOADLIN.X`) はホストの `m68k-xelf-gcc` (elf2x68k) を使う。
   確認環境はHomebrewの[elf2x68k `20261004`](https://github.com/yunkya2/elf2x68k/tree/20261004)、GCC `13.5.0`。
   bFLT用のelf2fltとHuman68k用のelf2x68kは別の変換ツール。
 - `Dockerfile` の `debian:trixie` とaptパッケージ、ホストのelf2x68kは現状では
