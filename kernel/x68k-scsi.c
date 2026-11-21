@@ -56,78 +56,216 @@ static int __init enable_write_id(char *value)
  return 1;
 }
 __setup("x68k_scsi_write_id=",enable_write_id);
+/* The BSP's vector 0x6c handler moves asserted INTS bits into
+ * x68k_spc_ints and acknowledges them at the SPC (#88). Read and clear both. */
+extern u8 x68k_spc_ints;
+extern int x68k_spc_busy;
+static u8 ints_read(void)
+{
+ unsigned long flags; u8 v;
+ local_irq_save(flags); v=x68k_spc_ints|SPC(INTS); local_irq_restore(flags);
+ return v;
+}
+static void ints_clear(u8 mask)
+{
+ unsigned long flags;
+ local_irq_save(flags); x68k_spc_ints&=~mask; SPC(INTS)=mask; local_irq_restore(flags);
+}
+/* Each command runs at IPL 1 from selection to bus free: the real XVI
+ * raised the level-1 SPC interrupt in states the handler cannot
+ * acknowledge (#88), and the handler must not clear INTS bits that this
+ * polled state machine is about to act on. Timer, SCC and keyboard
+ * (levels 5-6) are still taken; nothing here sleeps or reschedules. */
+static unsigned long mask_level1(void)
+{
+ unsigned long sr;
+ asm volatile("movew %%sr,%0\n\toriw #0x0100,%%sr" : "=d"(sr) : : "memory");
+ return sr;
+}
+static void unmask_level1(unsigned long sr)
+{
+ asm volatile("movew %0,%%sr" : : "d"(sr) : "memory");
+}
+/* The sequences below follow the X68000 SCSI ROM (XEiJ misc/scsi16.s),
+ * which is what the real hardware is known to work with.
+ * misc/scsi16.s is Copyright (C) 2003-2025 Makoto Kamada, part of XEiJ
+ * (X68000 Emulator in Java, https://stdkmd.net/xeij/) under the XEiJ
+ * License. The C code here was written by studying it. */
 static void controller_reset(void)
 {
- SPC(SCTL)=0xc0; SPC(SCMD)=0; SPC(TMOD)=0; SPC(PCTL)=0;
+ SPC(SCTL)=0x90; /* Reset and disable, arbitration (ROM: RD|AE). */
+ SPC(SCMD)=0; SPC(TMOD)=0; SPC(PCTL)=0;
  SPC(TEMP)=0; SPC(TCH)=0; SPC(TCM)=0; SPC(TCL)=0;
- SPC(INTS)=0xff; SPC(BDID)=7;
+ ints_clear(0xff); SPC(BDID)=7;
+ SPC(SCTL)=0x10; /* Arbitration; no parity check, interrupts or reselection. */
+ SPC(PSNS)=0; /* SDGC (write side of PSNS), as the XVI ROM does. */
  udelay(400);
- SPC(SCTL)=0x18; /* Arbitration + parity; no interrupts or reselection. */
 }
 static void reset_bus(void)
 {
  controller_reset();
- SPC(SCMD)=0x10; /* Assert SCSI RST, then allow target recovery. */
- udelay(500); SPC(SCMD)=0; msleep(250); SPC(INTS)=0xff;
+ SPC(SCMD)=0x10; /* Assert SCSI RST. */
+ udelay(500); SPC(SCMD)=0;
+ msleep(2000); /* ROM: 2 s for targets to recover. */
+ ints_clear(0xff);
 }
 static void set_count(unsigned int n)
 { SPC(TCH)=n>>16; SPC(TCM)=n>>8; SPC(TCL)=n; }
+static unsigned int get_count(void)
+{ return SPC(TCH)<<16 | SPC(TCM)<<8 | SPC(TCL); }
 static int wait_phase(unsigned long deadline)
 {
  for (;;) {
-  u8 phase=SPC(PSNS), ints=SPC(INTS);
+  u8 phase=SPC(PSNS), ints=ints_read();
   if (ints & (I_TIMEOUT|I_ERROR)) return -EIO;
   if (phase & 0x80) return phase&7;
-  if (!(phase&8)) return -ENOTCONN;
+  if (!(phase&0x18)) return -ENOTCONN; /* Neither BSY nor SEL. */
   if (time_after_eq(jiffies,deadline)) return -ETIMEDOUT;
-  cond_resched(); cpu_relax();
+  cpu_relax();
  }
 }
-/* Return the bytes actually transferred. FIFO status takes precedence over
- * SERVICE REQUIRED, so the last bytes are drained after the target changes phase.
- */
+/* Wait for REQ in the expected phase (ROM: PCTL from PSNS, then REQ=1). */
+static int wait_req(unsigned int phase, unsigned long deadline)
+{
+ u8 p;
+ SPC(PCTL)=phase;
+ while (!((p=SPC(PSNS))&0x80)) {
+  if (!(p&0x08)) return -ENOTCONN;
+  if (time_after_eq(jiffies,deadline)) return -ETIMEDOUT;
+  cpu_relax();
+ }
+ return (p&7)==phase ? 0 : -EIO;
+}
+/* One byte by manual REQ/ACK through TEMP (ROM dataout_cpu/datain_cpu),
+ * used for command, status and message in. With TRANSFER the SPC kept ACK
+ * asserted after the last message-in byte on the real XVI (INTS=10
+ * PSNS=4f, #88). */
+static int handshake(unsigned int phase, u8 *byte, unsigned long deadline)
+{
+ int ret=wait_req(phase,deadline);
+ if (ret) return ret;
+ if (!(phase&1)) SPC(TEMP)=*byte;
+ SPC(SCMD)=0xec; /* Set ACK (intercept, program transfer). */
+ while (SPC(PSNS)&0x80) {
+  if (time_after_eq(jiffies,deadline)) { SPC(SCMD)=0xcc; return -ETIMEDOUT; }
+  cpu_relax();
+ }
+ if (phase&1) *byte=SPC(TEMP);
+ SPC(SCMD)=0xcc; /* Reset ACK. */
+ return 0;
+}
+static int send_command(const u8 *cdb, unsigned int len, unsigned long deadline)
+{
+ unsigned int i;
+ int ret;
+ for (i=0;i<len;i++) {
+  ret=handshake(PH_COMMAND,(u8 *)&cdb[i],deadline);
+  if (ret) return ret;
+ }
+ return 0;
+}
+/* Data phases use TRANSFER without the Program Transfer bit (SCMD=$80) and
+ * the CPU moving each byte through DREG: the board makes DTACK for DREG
+ * from the SPC's DREQ, so with SCMD bit 2 set a DREG access ended in a bus
+ * error on the real XVI (#88). DREG is only touched while the FIFO has
+ * room/data and no interrupt condition has been raised. Returns the bytes
+ * that crossed the SCSI bus. */
 static int transfer(unsigned int phase, u8 *buffer, unsigned int length,
  unsigned long deadline)
 {
- unsigned int done=0;
- SPC(INTS)=0xff; set_count(length); SPC(PCTL)=0x80|phase;
- SPC(SCMD)=0x84; /* TRANSFER, programmed I/O. */
- for (;;) {
-  u8 state=SPC(SSTS), ints=SPC(INTS);
-  if (phase&1) {
-   if (done<length && !(state&S_EMPTY)) buffer[done++]=SPC(DREG);
-  } else if (done<length && !(state&S_FULL)) {
-   SPC(DREG)=buffer[done++];
-  }
-  if (ints & (I_ERROR|I_TIMEOUT)) return -EIO;
-  if (ints&I_DISCONNECT) {
-   if (phase==PH_MESSAGE_IN && done==length) { SPC(INTS)=ints; return done; }
-   return -EIO;
-  }
-  if (ints & (I_COMPLETE|I_SERVICE)) {
-   if ((phase&1) && done<length && !(SPC(SSTS)&S_EMPTY)) continue;
-   SPC(INTS)=ints;
-   return done;
-  }
+ unsigned int done=0, sent;
+ u8 ints;
+ int ret=wait_req(phase,deadline);
+ if (ret) return ret;
+ ints_clear(0xff); set_count(length);
+ SPC(SCMD)=0x80;
+ while ((SPC(SSTS)&0xf0)!=0xb0) { /* ROM: wait for INIT|BUSY|TRIP. */
+  if (ints_read()) break;
   if (time_after_eq(jiffies,deadline)) return -ETIMEDOUT;
-  if (!(done&255)) cond_resched();
  }
+ if (phase&1) {
+  for (;;) {
+   ints=ints_read();
+   if (ints & (0xc0|I_ERROR|I_TIMEOUT|I_DISCONNECT)) return -EIO;
+   /* Drain the FIFO first: SERVICE REQUIRED can precede the last bytes. */
+   if (done<length && !(SPC(SSTS)&S_EMPTY)) { buffer[done++]=SPC(DREG); continue; }
+   if (ints & (I_COMPLETE|I_SERVICE)) break;
+   if (time_after_eq(jiffies,deadline)) return -ETIMEDOUT;
+  }
+  ints_clear(ints);
+  return done;
+ }
+ for (;;) {
+  ints=ints_read();
+  if (ints) break; /* ROM: stop feeding DREG on any interrupt condition. */
+  if (done<length && !(SPC(SSTS)&S_FULL)) { SPC(DREG)=buffer[done++]; continue; }
+  if (time_after_eq(jiffies,deadline)) return -ETIMEDOUT;
+ }
+ /* ROM: Command Complete is the normal end; SERVICE REQUIRED means the
+  * target changed phase early (status is still collected). */
+ if (ints & ~(I_COMPLETE|I_SERVICE)) return -EIO;
+ /* The FIFO may hold bytes the target never took: count from TC, read
+  * before INTS is cleared. */
+ sent=get_count();
+ ints_clear(ints);
+ if (sent>length || length-sent>done) return -EIO;
+ return length-sent;
 }
 static int select_target(unsigned int id, unsigned long deadline)
 {
- SPC(INTS)=0xff; SPC(PCTL)=0; SPC(TEMP)=0x80|(1U<<id);
- /* About 250 ms at the x68k 5 MHz SPC clock (NetBSD x68k values). */
- SPC(TCH)=2; SPC(TCM)=113; SPC(TCL)=3; SPC(SCMD)=0x20;
- while (!(SPC(INTS)&(I_COMPLETE|I_TIMEOUT|I_ERROR))) {
+ u8 ints;
+ /* ROM: wait until the previous command has really ended (no
+  * INIT/TARG/BUSY/TRIP/RST in SSTS). Otherwise a late Command Complete
+  * was taken for this selection on the real XVI (SEL without BSY, #88). */
+ while (SPC(SSTS)&0xf8) {
   if (time_after_eq(jiffies,deadline)) return -ETIMEDOUT;
-  cond_resched(); cpu_relax();
+  cpu_relax();
  }
- if (SPC(INTS)&I_TIMEOUT) {
-  SPC(TEMP)=0; set_count(0); SPC(INTS)=0xff;
-  return -ENODEV;
+ SPC(PCTL)=0; SPC(TEMP)=0x80|(1U<<id);
+ /* ROM values: response timeout (9*65536+196*256+15)*400 ns = about 256 ms. */
+ SPC(TCH)=9; SPC(TCM)=196; SPC(TCL)=3;
+ ints_clear(0xff);
+ SPC(SCMD)=0x20;
+ while (!(ints=ints_read())) {
+  if (time_after_eq(jiffies,deadline)) return -ETIMEDOUT;
+  cpu_relax();
  }
- if (SPC(INTS)&I_ERROR) return -EIO;
- SPC(INTS)=0xff;
+ if (ints&I_TIMEOUT) {
+  /* ROM: drop the target ID, give about 240 us for a late BSY, clear TO
+   * only after that, then wait for the second TO or a late CC. */
+  SPC(TEMP)=0; SPC(TCH)=0; SPC(TCM)=2; SPC(TCL)=88;
+  ints_clear(I_TIMEOUT);
+  while (!(ints=ints_read())) {
+   if (time_after_eq(jiffies,deadline)) return -ETIMEDOUT;
+   cpu_relax();
+  }
+  if (ints & ~(I_COMPLETE|I_TIMEOUT)) return -EIO;
+  if (!(ints&I_COMPLETE)) {
+   /* ROM selection_timeout_2nd: clearing this second TO (TC now 0)
+    * ends the selection; wait for the SPC to go non-busy, clear again,
+    * and a late BSY may still have made us initiator. */
+   ints_clear(ints);
+   while (SPC(SSTS)&0x20) { /* SPC busy */
+    if (time_after_eq(jiffies,deadline)) return -ETIMEDOUT;
+    cpu_relax();
+   }
+   ints_clear(0xff);
+   return SPC(SSTS)&0x80 ? 0 : -ENODEV;
+  }
+ }
+ if (ints&I_ERROR) return -EIO;
+ ints_clear(0xff);
+ /* Command Complete without becoming initiator is not a selection. */
+ return SPC(SSTS)&0x80 ? 0 : -EIO;
+}
+/* After COMMAND COMPLETE the target releases BSY; report completion only
+ * once the bus is free so the next selection starts from an idle bus. */
+static int wait_bus_free(unsigned long deadline)
+{
+ while ((SPC(PSNS)&0x18) || (SPC(SSTS)&0xf8)) {
+  if (time_after_eq(jiffies,deadline)) return -ETIMEDOUT;
+  cpu_relax();
+ }
  return 0;
 }
 /* 0: permitted, 1: write protected, 2: malformed/unsupported direction.
@@ -167,15 +305,13 @@ static int command_policy(struct scsi_cmnd *cmd)
  default: return 1; /* Includes FORMAT, MODE SELECT, WRITE SAME and UNMAP. */
  }
 }
-static int execute_command(unsigned int target, const u8 *cdb, unsigned int cdb_len,
+static int run_command(unsigned int target, const u8 *cdb, unsigned int cdb_len,
  u8 *buffer, unsigned int length, enum dma_data_direction direction,
- unsigned int *received, u8 *status)
+ unsigned int *received, u8 *status, unsigned long deadline)
 {
- unsigned long deadline=jiffies+5*HZ;
  int ret, phase, count;
  u8 message=0;
- bool got_status=false, got_message=false;
- *received=0; *status=0;
+ bool got_status=false;
  ret=select_target(target,deadline);
  if (ret) return ret;
  for (count=0;count<8;count++) {
@@ -183,8 +319,7 @@ static int execute_command(unsigned int target, const u8 *cdb, unsigned int cdb_
   if (phase<0) return phase;
   switch (phase) {
   case PH_COMMAND:
-   ret=transfer(phase,(u8 *)cdb,cdb_len,deadline);
-   if (ret==cdb_len) ret=0; else if (ret>=0) ret=-EIO;
+   ret=send_command(cdb,cdb_len,deadline);
    break;
   case PH_DATA_OUT:
   case PH_DATA_IN:
@@ -193,23 +328,41 @@ static int execute_command(unsigned int target, const u8 *cdb, unsigned int cdb_
        (phase==PH_DATA_OUT && direction!=DMA_TO_DEVICE)) return -EIO;
    ret=transfer(phase,buffer,length,deadline);
    if (ret>=0) {
-    *received=ret;
-    ret=phase==PH_DATA_OUT && ret!=length?-EIO:0;
+    *received=ret; /* A short transfer is reported through resid. */
+    ret=0;
    }
    break;
   case PH_STATUS:
-   ret=transfer(phase,status,1,deadline);
-   got_status=ret==1; ret=got_status?0:-EIO;
+   ret=handshake(phase,status,deadline);
+   got_status=!ret;
    break;
   case PH_MESSAGE_IN:
-   ret=transfer(phase,&message,1,deadline);
-   got_message=ret==1 && message==0; ret=got_message?0:-EIO;
-   break;
+   ret=handshake(phase,&message,deadline);
+   if (ret) return ret;
+   if (message || !got_status) return -EIO;
+   return wait_bus_free(deadline);
   default: return -EIO;
   }
-  if (ret || got_message) break;
+  if (ret) return ret;
  }
- return ret?ret:(got_status && got_message?0:-EIO);
+ return -EIO;
+}
+static int execute_command(unsigned int target, const u8 *cdb, unsigned int cdb_len,
+ u8 *buffer, unsigned int length, enum dma_data_direction direction,
+ unsigned int *received, u8 *status)
+{
+ unsigned long sr=mask_level1();
+ int ret;
+ x68k_spc_busy=1;
+ *received=0; *status=0;
+ ret=run_command(target,cdb,cdb_len,buffer,length,direction,received,status,
+  jiffies+5*HZ);
+ /* An aborted command may leave the SPC mid-transfer; quiesce the chip
+  * before level 1 is allowed again. queue_command resets the bus. */
+ if (ret && ret!=-ENODEV) controller_reset();
+ x68k_spc_busy=0;
+ unmask_level1(sr);
+ return ret;
 }
 static enum scsi_qc_status queue_command(struct Scsi_Host *host,
  struct scsi_cmnd *cmd)
@@ -253,15 +406,20 @@ static enum scsi_qc_status queue_command(struct Scsi_Host *host,
   sense_cdb[0]=REQUEST_SENSE; sense_cdb[4]=SCSI_SENSE_BUFFERSIZE;
   ret=execute_command(cmd->device->id,sense_cdb,sizeof(sense_cdb),
    spc->buffer,SCSI_SENSE_BUFFERSIZE,DMA_FROM_DEVICE,&sense_length,&sense_status);
-  if (!ret && sense_status==SAM_STAT_GOOD) {
+  /* Accept only fixed (70h/71h, >=8 bytes) or descriptor (72h/73h) sense. */
+  if (!ret && sense_status==SAM_STAT_GOOD && sense_length>=8 &&
+      (spc->buffer[0]&0x7c)==0x70) {
    memset(cmd->sense_buffer,0,SCSI_SENSE_BUFFERSIZE);
    memcpy(cmd->sense_buffer,spc->buffer,sense_length);
    cmd->sense_len=sense_length;
-  } else if (!ret) ret=-EIO;
+  }
+  /* A sense reply that is not in fixed/descriptor format leaves CHECK
+   * CONDITION without sense data: the command itself completed, so it is
+   * not a transport error and needs no bus reset. */
  }
  if (ret && ret!=-ENODEV) {
   pr_warn_ratelimited("x68k-spc: target %u opcode %02x error %d, INTS=%02x PSNS=%02x SERR=%02x\n",
-   cmd->device->id,cmd->cmnd[0],ret,SPC(INTS),SPC(PSNS),SPC(SERR));
+   cmd->device->id,cmd->cmnd[0],ret,ints_read(),SPC(PSNS),SPC(SERR));
   reset_bus();
  }
  cmd->result=ret==0?status:(ret==-ENODEV?DID_NO_CONNECT:

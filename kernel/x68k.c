@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /* Minimal Sharp X68000 noMMU BSP: SCC-A console, MFP-C 100 Hz tick. */
+#include <asm/irq_regs.h>
 #include <linux/init.h>
 #include <linux/console.h>
 #include <linux/interrupt.h>
@@ -39,25 +40,70 @@ static void console_write(struct console *co, const char *s, unsigned int n)
 static struct tty_driver *x68k_console_device(struct console *co, int *idx) { *idx=0; return driver; }
 static struct console con = { .name="ttyX", .write=console_write, .device=x68k_console_device,
  .flags=CON_PRINTBUFFER, .index=-1 };
+/* Called from x68k_fault_common with interrupts masked; polled serial only. */
+static void puthex(u32 v, int digits)
+{
+ while (digits--) x68k_putc("0123456789abcdef"[(v>>(4*digits))&15]);
+}
+static void put_u32_be(const u16 *p) { puthex(((u32)p[0]<<16)|p[1], 8); }
+void x68k_fault_report(unsigned long vec, const u16 *frame);
+void x68k_fault_report(unsigned long vec, const u16 *frame)
+{
+ const u32 *regs=(const u32 *)0x804;
+ int i;
+ puts_serial("\nX68000 fatal exception: vector ");
+ puthex(vec,2);
+ puts_serial(vec==2 ? " bus error" : vec==3 ? " address error" : vec==4 ? " illegal instruction"
+  : vec==5 ? " zero divide" : vec==15 ? " uninitialized interrupt" : vec==24 ? " spurious interrupt"
+  : (vec>=25 && vec<=31) ? " autovector" : (vec>=32 && vec<=47) ? " trap" : "");
+ if (!vec) {
+  /* head.S's entry before trap_init(): the frame format is unknown. */
+  puts_serial("(before trap_init) raw frame:");
+  for (i=0; i<7; i++) { x68k_putc(' '); puthex(frame[i],4); }
+  puts_serial("\n");
+  return;
+ }
+ if (vec==2 || vec==3) {
+  puts_serial(" fc/rw="); puthex(frame[0],4);
+  puts_serial(" addr="); put_u32_be(frame+1);
+  puts_serial(" ir="); puthex(frame[3],4);
+  frame+=4;
+ }
+ puts_serial(" sr="); puthex(frame[0],4);
+ puts_serial(" pc="); put_u32_be(frame+1);
+ puts_serial("\n");
+ for (i=0; i<15; i++) {
+  puts_serial(i<8 ? " d" : " a"); x68k_putc('0'+(i&7)); x68k_putc('='); puthex(regs[i],8);
+  if (i==7) puts_serial("\n");
+ }
+ /* Supervisor stack before the exception; USP is what A7 was in user mode. */
+ puts_serial(" ssp="); puthex((u32)(frame+3),8);
+ puts_serial(" usp="); puthex(*(const u32 *)0x840,8);
+ puts_serial(frame[0]&0x2000 ? " (supervisor)\n" : " (user)\n");
+}
 static void halt(void) { local_irq_disable(); puts_serial("\nX68000 halted. Reset to restart.\n"); for (;;) asm volatile("stop #0x2700"); }
-extern void system_call(void), x68k_timer_entry(void), x68k_scc_entry(void), x68k_kbd_entry(void), x68k_fault_entry(void);
+extern void system_call(void), x68k_timer_entry(void), x68k_scc_entry(void), x68k_kbd_entry(void), x68k_spc_entry(void);
+extern char x68k_fault_stubs[];
 void __init trap_init(void)
 {
  unsigned int i;
- for (i=2; i<256; i++) _ramvec[i] = (e_vector)x68k_fault_entry;
+ for (i=2; i<256; i++) _ramvec[i] = (e_vector)(x68k_fault_stubs + 8*(i-2));
  _ramvec[32] = system_call;
  _ramvec[0x45] = x68k_timer_entry;
  _ramvec[0x70] = x68k_scc_entry;
  _ramvec[0x4c] = x68k_kbd_entry;
+ _ramvec[0x6c] = x68k_spc_entry;
 }
-static void mask_irq(struct irq_data *d) { if (d->irq==6) wr(1,0); else if (d->irq==7) MFP(9) &= ~0x10; else MFP(10) &= ~0x20; }
-static void unmask_irq(struct irq_data *d) { if (d->irq==6) wr(1,0x10); else if (d->irq==7) MFP(9) |= 0x10; else MFP(10) |= 0x20; }
+/* IRQ 9 (SPC) has no mask here; the handler acknowledges it at the SPC. */
+static void mask_irq(struct irq_data *d) { if (d->irq==9) return; if (d->irq==6) wr(1,0); else if (d->irq==7) MFP(9) &= ~0x10; else MFP(10) &= ~0x20; }
+static void unmask_irq(struct irq_data *d) { if (d->irq==9) return; if (d->irq==6) wr(1,0x10); else if (d->irq==7) MFP(9) |= 0x10; else MFP(10) |= 0x20; }
 static struct irq_chip chip={ .name="X68K-MFP", .irq_mask=mask_irq, .irq_unmask=unmask_irq };
 void __init init_IRQ(void)
 {
  irq_set_chip_and_handler(5, &chip, handle_simple_irq);
  irq_set_chip_and_handler(6, &chip, handle_simple_irq);
  irq_set_chip_and_handler(7, &chip, handle_simple_irq);
+ irq_set_chip_and_handler(9, &chip, handle_simple_irq);
 }
 static u32 ticks;
 static u64 read_clock(struct clocksource *cs) { return ticks; }
@@ -94,7 +140,7 @@ static irqreturn_t tick(int irq, void *unused)
 /* Real-hardware diagnostics (#44): interrupt counts and MFP state at boot
  * milestones, plus a tick-rate check against the display's vertical period. */
 static u32 diag_irqs[3];
-#define DIAG_COUNT(n) (++diag_irqs[(n)-5])
+#define DIAG_COUNT(n) do { if ((n)-5 < ARRAY_SIZE(diag_irqs)) ++diag_irqs[(n)-5]; } while (0)
 static u32 diag_tick_sum, diag_tick_max, diag_tick_n, diag_tick_pending;
 void x68k_diag(const char *where)
 {
@@ -138,7 +184,7 @@ static void diag_tick_end(u8 start)
 #endif
 void process_int(int vec, struct pt_regs *regs)
 {
- int irq = vec==0x70 ? 6 : vec==0x4c ? 7 : 5;
+ int irq = vec==0x70 ? 6 : vec==0x4c ? 7 : vec==0x6c ? 9 : 5;
 #ifdef CONFIG_X68000_DIAG
  u8 start=MFP(17);
  diag_tick_start=start;
@@ -172,6 +218,44 @@ void __init config_BSP(char *command, int len)
  register_console(&con);
  pr_info("X68000: MC68000, no MMU, 12 MiB RAM, SCC-A %d 8N1\n", CONFIG_X68000_BAUD);
 }
+/* Internal SPC interrupt (#88). The SCSI driver polls INTS and does not
+ * enable SPC interrupts, but the real XVI still delivers vector 0x6c. Keep
+ * the asserted INTS bits for the driver (x68k-scsi.c reads and clears them
+ * together with the register) and acknowledge them so the request drops. */
+#define SPC_INTS REG(0xe96029)
+u8 x68k_spc_ints;
+/* Set by x68k-scsi.c while a command runs at IPL 1. irq_exit() can still
+ * run softirqs with IPL 0, which lets this handler in mid-command. */
+int x68k_spc_busy;
+static irqreturn_t spc_interrupt(int irq, void *unused)
+{
+ static unsigned int empty;
+ u8 v;
+ if (x68k_spc_busy) {
+  /* Leave INTS to the polled state machine; resume the interrupted code
+   * with level 1 masked until it next enables interrupts. */
+  get_irq_regs()->sr |= 0x0100;
+  return IRQ_HANDLED;
+ }
+ v=SPC_INTS;
+ if (v) { x68k_spc_ints|=v; SPC_INTS=v; empty=0; return IRQ_HANDLED; }
+ /* A request that INTS does not explain cannot be acknowledged here and
+  * would re-enter forever at level 1. Stop with the SPC state instead. */
+ if (++empty>=1000) {
+  local_irq_disable();
+  puts_serial("\nX68000: SPC interrupt with INTS=0 repeated; halting. SCTL=");
+  puthex(REG(0xe96023),2); puts_serial(" PSNS="); puthex(REG(0xe9602b),2);
+  puts_serial(" SSTS="); puthex(REG(0xe9602d),2); puts_serial(" SERR="); puthex(REG(0xe9602f),2);
+  puts_serial("\n");
+  for (;;) asm volatile("stop #0x2700");
+ }
+ return IRQ_HANDLED;
+}
+static int __init spc_interrupt_init(void)
+{
+ return request_irq(9,spc_interrupt,0,"spc",NULL);
+}
+arch_initcall(spc_interrupt_init);
 static int tty_open(struct tty_struct *tty, struct file *f) { return tty_port_open(&port,tty,f); }
 static void tty_close(struct tty_struct *tty, struct file *f) { tty_port_close(&port,tty,f); }
 static ssize_t tty_write(struct tty_struct *tty, const u8 *s, size_t n)

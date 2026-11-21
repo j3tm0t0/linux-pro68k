@@ -181,3 +181,5 @@ XEiJのMC68000・24MHz・12MiBでSCSI単独起動と画面・キー・3VTを確�
 シリアルの生ログ (`logs/`) は含めていない。文書の中の `logs/` への参照は、この公開版では読めない。
 検証記録の JSON などにあった作業環境の絶対パスは、`<project-root>` と `~` に置き換えた。
 Issue、PR、Wiki へのリンクは非公開の作業リポジトリ (`linux-pro68k-private`) を指す。
+
+SCSI ドライバー (`kernel/x68k-scsi.c`) の SPC の手順は、XEiJ (Makoto Kamada 氏、https://stdkmd.net/xeij/) の `misc/scsi16.s` を参考に書いた。
