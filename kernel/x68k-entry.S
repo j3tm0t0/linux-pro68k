@@ -27,6 +27,15 @@ x68k_kbd_entry:
  jsr process_int
  addql #8,%sp
  jmp ret_from_exception
+/* MFP GPIP2: the front power switch was turned off. */
+.globl x68k_power_entry
+x68k_power_entry:
+ SAVE_ALL_INT
+ movel %sp,%sp@-
+ pea 0x42:w
+ jsr process_int
+ addql #8,%sp
+ jmp ret_from_exception
 /* Vector 0x6c: internal MB89352 SPC (level 1). Real hardware raises it even
  * with SCTL interrupts disabled; XEiJ does not. */
 .globl x68k_spc_entry

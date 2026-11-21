@@ -3,3 +3,5 @@ tty1::respawn:-/bin/sh
 tty2::respawn:-/bin/sh
 tty3::respawn:-/bin/sh
 ttyX0::respawn:-/bin/sh
+# Run on poweroff, halt and reboot (including the front power switch).
+::shutdown:/bin/umount -a -r

@@ -13,6 +13,13 @@ public class BootAgent {
   if(a[0].equals("power")){
    System.out.println("POWER emulated_ps="+get(cpu,"mpuClockTime")+" wall_ns="+System.nanoTime());
    Class.forName("xeij.PowerControl").getMethod("pwcSetPower",boolean.class).invoke(null,true);
+  }else if(a[0].equals("switchoff")){
+   // Turn the front power switch off, as a user would (#86).
+   System.out.println("SWITCHOFF emulated_ps="+get(cpu,"mpuClockTime")+" wall_ns="+System.nanoTime());
+   Class.forName("xeij.PowerControl").getMethod("pwcSetPower",boolean.class).invoke(null,false);
+  }else if(a[0].equals("vcc")){
+   Class<?> pwc=Class.forName("xeij.PowerControl");
+   System.out.println("VCC1 on="+pwc.getField("pwcVcc1On").getBoolean(null)+" switch="+pwc.getField("pwcPowerOn").getBoolean(null)+" systemOffStep="+pwc.getField("pwcSystemOffStep").getInt(null)+" emulated_ps="+get(cpu,"mpuClockTime"));
   }else if(a[0].equals("boot")){
    cpu.getMethod("mpuStop",String.class).invoke(null,(Object)null);
    byte[] b=Files.readAllBytes(Path.of(a[1])); int addr=Integer.decode(a[2]);
