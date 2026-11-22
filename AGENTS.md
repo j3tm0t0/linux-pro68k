@@ -50,7 +50,7 @@
 - Human68k上の **LOADLINU.X** (#84 までの名前は LOADLIN.X) がLinuxとinitramfsをRAMへ読み込み、Linuxへ制御を渡す。
 - 起動は **1.2 MB FD二枚**、または小さな **Human68k用SCSI ID 0** を想定する。
 - Linuxの永続ストレージは **SCSI ID 1以降の別ディスク**で進める。ユーザーの既存HDDのパーティションを変更しない。
-- 最初はエミュレータ用の新しいテストディスクを使い、ディスク全体のext2を先に成立させてからext4を評価する。これは計画であり、実装済みとみなさない。
+- 68000版の既定のビルドは、ラベル `pro68k-data` のディスク全体のext2を `/data` に自動でmountする。書き込めるのはカーネルで指定した一つのID（既定はID 4、実機のBlueSCSIでLinux用に割り当てたもの）だけ（`docs/data-disk.md`）。FD版は `PRO68K_STORAGE_PROFILE=baseline` で、ext2を含まない。ext4は未評価。
 - 生成物は担当worktreeのignoredな `artifacts/` 以下。主な名前は `pro68k-scsi0.hds`、`pro68k-boot.xdf`、`pro68k-data.xdf`、`LOADLINU.X`、`linux.bin`。
 - 新規媒体生成ツールでは、画像・原本コピー・manifestの全出力を既存ファイルとsymlink（danglingも含む）に対して事前拒否し、最後の作成も `x`／`xb` で排他にする。存在確認だけに頼った `write_bytes`／`write_text` で上書きしない。拒否試験は一時領域で行い、検証済み媒体のハッシュ不変を確認する。
 - 起動確認済みのイメージを案内するときは、存在するworktree、版、ハッシュ、起動経路を確認する。ルートのmainにも同じファイルがあるとは仮定しない。

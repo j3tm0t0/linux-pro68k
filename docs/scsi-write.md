@@ -1,5 +1,7 @@
 # Opt-in SCSI ID 1 writes (#49)
 
+> #79 以降: 書き込める ID は `PRO68K_SCSI_WRITE_ID=1〜6` (既定 4、`0` で無効) で選ぶ。`PRO68K_SCSI_WRITE_ID1` は廃止。現在の構成は `docs/data-disk.md`。以下は #49 時点の記録。
+
 The MC68000/noMMU MB89352 PIO host can write a disposable target at SCSI ID 1.
 Every target remains read-only by default. Add `x68k_scsi_write_id=1` to the
 kernel command line to enable ID 1 only; other values keep writes disabled.

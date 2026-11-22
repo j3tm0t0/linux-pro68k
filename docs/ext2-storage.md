@@ -1,5 +1,7 @@
 # Whole-disk ext2 on an independent SCSI ID 1 (#29)
 
+> #79 以降: ext2 は既定のビルドに入り (`PRO68K_STORAGE_PROFILE` の既定は `ext2`、FD 版は `baseline`)、書き込める ID は `PRO68K_SCSI_WRITE_ID` (既定 4) で選ぶ。現在の構成は `docs/data-disk.md`。以下は #29 時点の記録。
+
 The two-process media-boot test passed on MC68000/noMMU, 24 MHz, 12 MiB.
 Linux mounted ID 1 read-write, read the host seed, created a 64-KiB binary file
 and a text file, called sync and unmounted. A separate XEiJ process reopened the

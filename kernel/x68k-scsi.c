@@ -47,12 +47,14 @@ struct x68k_spc {
  struct mutex mutex;
  u8 *buffer;
 };
-/* ID 0 is never writable. Opt-in applies only to a disposable ID 1 disk. */
-static bool write_id1;
+/* One target from 1 to 6 may be written (x68k_scsi_write_id=, #79); every
+ * other target, and always ID 0 (the Human68k boot disk), stays read-only. */
+static int write_id=-1;
 static int __init enable_write_id(char *value)
 {
- write_id1=!strcmp(value,"1");
- if (!write_id1) pr_warn("x68k-spc: write target must be 1; keeping all targets read-only\n");
+ write_id=-1; /* a later invalid value disables writes again */
+ if (value[0]>='1' && value[0]<='6' && !value[1]) write_id=value[0]-'0';
+ else pr_warn("x68k-spc: write target must be 1-6; keeping all targets read-only\n");
  return 1;
 }
 __setup("x68k_scsi_write_id=",enable_write_id);
@@ -275,7 +277,7 @@ static int command_policy(struct scsi_cmnd *cmd)
 {
  const u8 *cdb=cmd->cmnd;
  unsigned int blocks;
- bool writable=write_id1 && cmd->device->id==1;
+ bool writable=cmd->device->id==write_id;
  if (cmd->cmd_len!=COMMAND_SIZE(cdb[0]) || cdb[cmd->cmd_len-1]) return 2;
  switch (cdb[0]) {
  case WRITE_6: case WRITE_10:
@@ -390,10 +392,10 @@ static enum scsi_qc_status queue_command(struct Scsi_Host *host,
  if (!ret && received && cmd->sc_data_direction==DMA_FROM_DEVICE) {
   /* Reflect the same host policy in sd and raw SG_IO MODE SENSE replies. */
   if (cmd->cmnd[0]==MODE_SENSE && received>=3) {
-   if (!write_id1 || cmd->device->id!=1) spc->buffer[2]|=0x80;
+   if (cmd->device->id!=write_id) spc->buffer[2]|=0x80;
   }
   if (cmd->cmnd[0]==MODE_SENSE_10 && received>=4) {
-   if (!write_id1 || cmd->device->id!=1) spc->buffer[3]|=0x80;
+   if (cmd->device->id!=write_id) spc->buffer[3]|=0x80;
   }
   if (sg_copy_from_buffer(scsi_sglist(cmd),scsi_sg_count(cmd),
       spc->buffer,received)!=received) ret=-EIO;
@@ -455,8 +457,10 @@ static int __init x68k_scsi_init(void)
  controller_reset();
  ret=scsi_add_host(host,NULL);
  if (ret) { kfree(spc->buffer); scsi_host_put(host); return ret; }
- pr_info("x68k-spc: internal MB89352 at 0xe96020, initiator 7, PIO, writable target %s\n",
-  write_id1?"1 (explicit opt-in)":"none");
+ if (write_id>0)
+  pr_info("x68k-spc: internal MB89352 at 0xe96020, initiator 7, PIO, writable target %d\n",write_id);
+ else
+  pr_info("x68k-spc: internal MB89352 at 0xe96020, initiator 7, PIO, writable target none\n");
  scsi_scan_host(host);
  return 0;
 }

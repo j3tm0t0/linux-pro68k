@@ -34,7 +34,7 @@ if not a.hdd_only:
  # Check the size before any output image is written.
  split=1_140_000
  if len(image)<=split:raise RuntimeError('Adjust split: expected a two-part image')
- if len(image)-split>1_250_000:raise RuntimeError(f'linux.bin is {len(image)} bytes; two 1.2 MB floppies hold about {split+1_250_000}')
+ if len(image)-split>1_250_000:raise RuntimeError(f'linux.bin is {len(image)} bytes; two 1.2 MB floppies hold about {split+1_250_000}. Build the FD kernel with PRO68K_STORAGE_PROFILE=baseline (no ext2/vi), or pass --hdd-only')
  shutil.copyfile(base,fd0);shutil.copyfile(base,fd1)
  for f in ('HUMAN.SYS','COMMAND.X','CONFIG.SYS'):rb('rm',fd1,'/'+f)
  parts=[work/'LINUX.001',work/'LINUX.002'];parts[0].write_bytes(image[:split]);parts[1].write_bytes(image[split:])

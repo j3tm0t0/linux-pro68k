@@ -1,10 +1,13 @@
 #!/bin/sh
 set -eu
-case "${PRO68K_STORAGE_PROFILE:-baseline}" in
+case "${PRO68K_STORAGE_PROFILE:-ext2}" in
  baseline) cp /project/configs/buildroot.config /work/buildroot-seed.config ;;
  ext2)
   sed -e 's/^# CONFIG_SYNC is not set/CONFIG_SYNC=y/' \
       -e 's/^# CONFIG_SHA256SUM is not set/CONFIG_SHA256SUM=y/' \
+      -e 's/^# CONFIG_VI is not set/CONFIG_VI=y/' \
+      -e 's/^CONFIG_FEATURE_VI_MAX_LEN=0/CONFIG_FEATURE_VI_MAX_LEN=1024/' \
+      -e 's/^# CONFIG_FEATURE_VI_\(COLON\|YANKMARK\|SEARCH\|DOT_CMD\|READONLY\|SETOPTS\|SET\|WIN_RESIZE\|UNDO\) is not set/CONFIG_FEATURE_VI_\1=y/' \
       /project/configs/busybox.config > /work/busybox-ext2.config
   sed 's|BR2_PACKAGE_BUSYBOX_CONFIG=.*|BR2_PACKAGE_BUSYBOX_CONFIG="/work/busybox-ext2.config"|' \
       /project/configs/buildroot.config > /work/buildroot-seed.config ;;

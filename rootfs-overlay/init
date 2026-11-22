@@ -2,6 +2,27 @@
 mount -t devtmpfs devtmpfs /dev
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
+msg() { echo "$1"; echo "$1" > /dev/ttyX0; }
+# #79: mount the first whole SCSI disk that is ext2 (magic 53ef at byte 1080)
+# with the volume label pro68k-data (byte 1144) on /data. The kernel decides
+# which SCSI ID is writable; any other disk mounts read-only. Never stop boot.
+for d in /dev/sd[a-z]; do
+ [ -b "$d" ] || continue
+ [ "$(hexdump -s 1080 -n 2 -e '2/1 "%02x"' "$d" 2>/dev/null)" = 53ef ] || continue
+ [ "$(hexdump -s 1144 -n 16 -e '16/1 "%02x"' "$d" 2>/dev/null)" = 70726f36386b2d646174610000000000 ] || continue  # pro68k-data, NUL padded
+ mkdir -p /data
+ # BusyBox mount here has no option parsing (FEATURE_MOUNT_FLAGS is off), so
+ # pass no -o: ext2 rejects "noatime" as a filesystem parameter.
+ if mount -t ext2 "$d" /data 2>/dev/null; then
+  mode=?
+  while read dev dir type opts rest; do [ "$dir" = /data ] && mode=${opts%%,*}; done < /proc/mounts
+  msg "pro68k: mounted $d (ext2 pro68k-data) on /data $mode"
+ else
+  rmdir /data  # so files are not silently written to the RAM rootfs
+  msg "pro68k: $d has the pro68k-data label but did not mount"
+ fi
+ break
+done
 echo "pro68k: starting tty1-tty3 and ttyX0 shells"
 echo "pro68k: starting tty1-tty3 and ttyX0 shells" > /dev/ttyX0
 exec /sbin/init
