@@ -165,6 +165,10 @@ MMU版の68060/75MHz・140MiB構成で、Debian Portsのglibc 2.43-7、dash、ma
 
 68060/75MHz・140MiBの通常MMU Linuxから、Debian GNUツールで新規SCSI ID1全体のext2をmount/read/write/sync/umountし、独立したXEiJプロセスで再起動後もファイルのSHA256一致を確認した。ID0常時保護とSG_IOエラー後の正常読み出しも検証。[構成・再現手順・生ログ](docs/mmu-storage/README.md)を参照。この試験はRAMロードで、設定済みminbaseやディスクroot起動とは分けている。
 
+## MMU版の X Window System
+
+68060/75MHz・本体12MiB＋local128MiBの pix68k で、Xvfb、本体のグラフィック VRAM に描く Xorg、TS-6BGA に描く Xorg の 3 通りで X を動かし、twm と xterm などの窓が出るところまで確かめた。実機では試していない。[手順と結果](docs/x11.md)を参照。
+
 ## MMU版のSCSI直接起動
 
 68060/75MHz・本体12MiB＋local128MiBでは、ROMから独立IPLと060用stage2を経て、通常のMMU LinuxとDebian stage1 dashをSCSI0だけで起動できる。FD/HFS/Human68kやデバッガーRAM注入を使わず、MMU有効状態と対話コマンドまで確認。[配置・再現手順と実測ログ](docs/mmu-media/README.md)を参照。MMU版の画面・キーボードや永続rootfsはまだ対象外。

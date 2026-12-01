@@ -5,18 +5,47 @@
 # prints X11_TEST_FAIL with the reason and exits 1.
 mode=$1
 fail() { echo "X11_TEST_FAIL $*"; tail -20 /root/xserver.log; exit 1; }
+# X11_SWAP=FILE: swapon FILE first (a swap file made by tools/x11/put-swap.sh)
+if [ -n "${X11_SWAP:-}" ]; then
+  swapon "$X11_SWAP" || fail "swapon $X11_SWAP"
+  echo "X11_SWAP_ON $(grep SwapTotal /proc/meminfo)"
+fi
+# X11_SLIM=1: turn off server extensions the test does not use, to save memory
+ext=
+if [ -n "${X11_SLIM:-}" ]; then
+  for e in GLX Composite RECORD XVideo XVideo-MotionCompensation DOUBLE-BUFFER SELinux X-Resource DRI3 XINERAMA; do
+    ext="$ext -extension $e"
+  done
+fi
 case $mode in
-xvfb) Xvfb :0 -screen 0 512x512x16 -nolisten tcp -s 0 -dpms >/root/xserver.log 2>&1 & ;;
-fbdev) ls -l /dev/fb0 /dev/tty0; cat /proc/fb; Xorg :0 -config /etc/X11/xorg.conf -nolisten tcp -novtswitch -sharevts -s 0 -dpms -verbose 7 -logverbose 7 >/root/xserver.log 2>&1 & ;;
+xvfb) Xvfb :0 -screen 0 512x512x16 -nolisten tcp -s 0 -dpms $ext >/root/xserver.log 2>&1 & ;;
+fbdev) ls -l /dev/fb0 /dev/tty0; cat /proc/fb; Xorg :0 -config /etc/X11/xorg.conf -nolisten tcp -novtswitch -sharevts -s 0 -dpms -verbose 7 -logverbose 7 $ext >/root/xserver.log 2>&1 & ;;
 *) echo "X11_TEST unknown mode $mode"; exit 1 ;;
 esac
 srv=$!
+# X11_MEMLOG=N: print memory and paging counters every N seconds
+if [ -n "${X11_MEMLOG:-}" ]; then
+  case $X11_MEMLOG in *[!0-9]*|0*) kill $srv; fail "X11_MEMLOG must be a positive number of seconds" ;; esac
+  while :; do
+    echo "X11_MEM t=$(cut -d' ' -f1 /proc/uptime) $(awk '/^(MemFree|MemAvailable|Cached|SwapFree):/{printf "%s%s ", $1, $2}' /proc/meminfo)$(awk '/^(pgmajfault|pswpin|pswpout) /{printf "%s=%s ", $1, $2}' /proc/vmstat)"
+    # with X11_PS=1 also the state, CPU time, RSS and wait channel of X and the clients
+    [ -z "${X11_PS:-}" ] || ps -eo pid,stat,time,rss,wchan:18,comm | awk '/Xorg|Xvfb|twm|xterm|xclock|xeyes|xlogo|xkbcomp|xwininfo|kworker\/u|kswapd/{print "X11_PS " $0}'
+    # with X11_PS=1 also the X server's minflt, majflt, utime and stime (ticks) and its syscall
+    if [ -n "${X11_PS:-}" ] && [ -n "${srv:-}" ] && [ -r /proc/$srv/stat ]; then
+      echo "X11_SRV $(awk '{print "minflt=" $10, "majflt=" $12, "utime=" $14, "stime=" $15, "state=" $3}' /proc/$srv/stat) syscall=$(cat /proc/$srv/syscall 2>/dev/null | cut -d' ' -f1-3) wchan=$(cat /proc/$srv/wchan 2>/dev/null)"
+    fi
+    sleep "$X11_MEMLOG" || break
+  done &
+  log=$!
+  # stop the logger when the test ends, whether it passed or failed
+  trap 'kill $log 2>/dev/null' EXIT
+fi
 t0=$(cut -d' ' -f1 /proc/uptime)
-i=0; while [ ! -S /tmp/.X11-unix/X0 ] && [ $i -lt 600 ]; do sleep 1; i=$((i+1)); done
+i=0; while [ ! -S /tmp/.X11-unix/X0 ] && [ $i -lt ${X11_START:-600} ]; do sleep 1; i=$((i+1)); done
 [ -S /tmp/.X11-unix/X0 ] || fail "no server socket"
 export DISPLAY=:0
 # The socket file appears at bind(), before the server listens and accepts.
-i=0; while ! xdpyinfo >/dev/null 2>&1 && [ $i -lt 600 ] && kill -0 $srv 2>/dev/null; do sleep 2; i=$((i+2)); done
+i=0; while ! xdpyinfo >/dev/null 2>&1 && [ $i -lt ${X11_START:-600} ] && kill -0 $srv 2>/dev/null; do sleep 2; i=$((i+2)); done
 xdpyinfo >/dev/null 2>&1 || fail "server does not accept connections"
 echo "X11_SERVER_UP mode=$mode uptime=$(cut -d' ' -f1 /proc/uptime) start=$t0"
 fb=$(sed -n 's/^0 //p' /proc/fb)
@@ -24,7 +53,7 @@ W=$(xdpyinfo | sed -n 's/.*dimensions: *\([0-9]*\)x.*/\1/p')
 if [ "${W:-0}" -ge 1024 ]; then
   term=100x30+8+340 clock=200x200+700+8 eyes=200x140+700+250 logo=160x160+8+8
 else
-  term=60x12+4+300 clock=150x150+346+8 eyes=150x90+346+200 logo=120x120+8+8
+  term=62x14+4+290 clock=150x150+346+8 eyes=150x90+346+200 logo=120x120+8+8
 fi
 echo "X11_SCREEN width=$W fb=${fb:-none}"
 twm >/root/twm.log 2>&1 &
@@ -32,9 +61,20 @@ wm=$!
 sleep 5
 kill -0 $wm 2>/dev/null || fail "twm exited"
 exec 3>/root/clients.log
-xterm -geometry $term -e sh -c 'uname -a; echo; free; echo; echo "X on X68000 ($0)"; exec sleep 100000' "$mode ${fb:-no fb}" >&3 2>&3 &
+# what this boot runs with, shown in the xterm and on the serial console
+cpu() { sed -n "s/^$1:[[:space:]]*//p" /proc/cpuinfo | head -1; }
+{
+  echo "X on X68000: $mode, fb ${fb:-none}"
+  echo "CPU $(cpu CPU) $(cpu Clocking)  FPU $(cpu FPU)  MMU $(cpu MMU)"
+  echo "RAM $(awk '/^MemTotal:/{print $2}' /proc/meminfo) kB  swap $(awk '/^SwapTotal:/{print $2}' /proc/meminfo) kB${X11_SWAP:+ ($X11_SWAP)}"
+  echo "Linux $(uname -r) $(uname -v)"
+  echo "X ext: $([ -n "${X11_SLIM:-}" ] && echo slim || echo all)  ${W}x$(xdpyinfo | sed -n 's/.*dimensions: *[0-9]*x\([0-9]*\).*/\1/p')"
+} >/root/x11-info.txt || fail "cannot write /root/x11-info.txt"
+sed 's/^/X11_INFO /' /root/x11-info.txt || fail "cannot read /root/x11-info.txt"
+# if cat fails the xterm exits, and the window checks below fail
+xterm -geometry $term -e sh -c 'cat /root/x11-info.txt || exit 1; echo; free | awk "NR==1{print \"kB      total     used     free\"} NR>1{printf \"%-6s%9s%9s%9s\\n\", \$1, \$2, \$3, \$4}"; exec sleep 100000' >&3 2>&3 &
 sleep 5
-xclock -geometry $clock -update 1 >&3 2>&3 &
+xclock -geometry $clock -update 1 ${X11_SLIM:+-norender} >&3 2>&3 &
 sleep 5
 xeyes -geometry $eyes >&3 2>&3 &
 sleep 5
@@ -64,12 +104,13 @@ done
 check
 sleep 20
 check
-ps -eo pid,etime,time,args | grep -E 'X|twm|xterm|xclock|xeyes|xlogo' | grep -v grep
+ps -eo pid,rss,vsz,etime,time,args | grep -E 'X|twm|xterm|xclock|xeyes|xlogo' | grep -v grep
 xwininfo -root -tree | grep '"' | sed 's/^/X11_WIN /'
 xdpyinfo | sed -n '1,4p;/dimensions/p;/depth of root/p'
 xwininfo -root -tree | grep -c '"' | sed 's/^/X11_WINDOWS /'
 xwd -root -silent -out /root/$mode.xwd || fail "xwd"
 echo "X11_XWD_OK $(ls -l /root/$mode.xwd | awk '{print $5}') $(sha256sum /root/$mode.xwd | cut -d' ' -f1)"
 check
+head -3 /proc/meminfo; grep -E "^(SwapTotal|SwapFree)" /proc/meminfo
 sync
 echo "X11_TEST_DONE uptime=$(cut -d' ' -f1 /proc/uptime)"
