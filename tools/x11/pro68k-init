@@ -1,0 +1,13 @@
+#!/bin/sh
+# PID 1 for the X test disk: mount the API filesystems, run the X test named
+# by pro68k_x11= on the kernel command line, then give a shell on the console.
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/root
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t tmpfs -o mode=1777 tmpfs /tmp
+mkdir -p /dev/shm /dev/pts && mount -t tmpfs tmpfs /dev/shm && mount -t devpts devpts /dev/pts
+echo "X11_INIT_READY pid=$$"
+mode=$(sed -n 's/.*pro68k_x11=\([a-z]*\).*/\1/p' /proc/cmdline)
+[ -n "$mode" ] && /sbin/x11-test "$mode"
+cd /root
+exec /bin/sh -i

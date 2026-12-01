@@ -15,6 +15,7 @@ cd /work/linux-7.3.4
 if ! test -f arch/m68k/x68k-mmu/x68k-mmu.c; then python3 /project/scripts/mmu/patch-kernel.py "$PWD"; fi
 cp /project/kernel/mmu/x68k-mmu.c arch/m68k/x68k-mmu/
 python3 /project/scripts/mmu/enable-scsi.py "$PWD"
+python3 /project/scripts/mmu/enable-fb.py "$PWD"
 make O=/work/mmu-kernel ARCH=m68k CROSS_COMPILE=m68k-linux-gnu- allnoconfig KCONFIG_ALLCONFIG=/work/mmu-seed.config
 make O=/work/mmu-kernel ARCH=m68k CROSS_COMPILE=m68k-linux-gnu- -j4 vmlinux
 m68k-linux-gnu-objcopy -O binary /work/mmu-kernel/vmlinux /project/artifacts/linux-$prefix.bin

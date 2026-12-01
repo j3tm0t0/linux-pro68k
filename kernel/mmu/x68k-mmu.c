@@ -4,6 +4,7 @@
 #include <linux/console.h>
 #include <linux/interrupt.h>
 #include <linux/irq.h>
+#include <asm/irq_regs.h>
 #include <linux/clocksource.h>
 #include <linux/tty.h>
 #include <linux/tty_driver.h>
@@ -33,8 +34,12 @@ static struct console con = { .name="ttyX", .write=console_write, .device=x68k_c
 static void halt(void) { local_irq_disable(); puts_serial("\nX680x0 MMU test halted. Reset to restart.\n"); for (;;) asm volatile("stop #0x2700"); }
 #define TIMER_IRQ (IRQ_USER+5)
 #define SERIAL_IRQ (IRQ_USER+0x30)
-static void mask_irq(struct irq_data *d) { if (d->irq==SERIAL_IRQ) wr(1,0); else MFP(10)&=~0x20; }
-static void unmask_irq(struct irq_data *d) { if (d->irq==SERIAL_IRQ) wr(1,0x10); else MFP(10)|=0x20; }
+/* Vector 0x6c: internal MB89352 SPC, level 1. */
+#define SPC_IRQ (IRQ_USER+0x2c)
+/* The SPC has no mask in this BSP: the driver never enables its interrupts,
+ * so the request is acknowledged at INTS in spc_interrupt(). */
+static void mask_irq(struct irq_data *d) { if (d->irq==SERIAL_IRQ) wr(1,0); else if (d->irq!=SPC_IRQ) MFP(10)&=~0x20; }
+static void unmask_irq(struct irq_data *d) { if (d->irq==SERIAL_IRQ) wr(1,0x10); else if (d->irq!=SPC_IRQ) MFP(10)|=0x20; }
 static unsigned int start_irq(struct irq_data *d) { m68k_irq_startup(d); unmask_irq(d); return 0; }
 static void stop_irq(struct irq_data *d) { mask_irq(d); m68k_irq_shutdown(d); }
 static struct irq_chip chip={ .name="X68K-MMU", .irq_startup=start_irq, .irq_shutdown=stop_irq,
@@ -44,7 +49,40 @@ static void __init x68k_irq_init(void)
  m68k_setup_user_interrupt(0x40,64);
  irq_set_chip_and_handler(TIMER_IRQ,&chip,handle_simple_irq);
  irq_set_chip_and_handler(SERIAL_IRQ,&chip,handle_simple_irq);
+ irq_set_chip_and_handler(SPC_IRQ,&chip,handle_simple_irq);
 }
+/* Internal SPC interrupt, as in the 68000 BSP (kernel/x68k.c). The SCSI
+ * driver polls INTS and does not enable SPC interrupts, but real hardware
+ * (the XVI, and the X68030 at "unexpected interrupt from" vector 0x6c) still
+ * delivers it. Keep the asserted INTS bits for x68k-scsi.c and acknowledge
+ * them so the request drops. */
+#define SPC_INTS (*(volatile u8 *)0xe96029)
+u8 x68k_spc_ints;
+/* Set by x68k-scsi.c while a command runs at IPL 1. */
+int x68k_spc_busy;
+static irqreturn_t spc_interrupt(int irq, void *unused)
+{
+ static unsigned int empty;
+ u8 v;
+ if (x68k_spc_busy) {
+  /* Leave INTS to the polled state machine; resume with level 1 masked. */
+  get_irq_regs()->sr |= 0x0100;
+  return IRQ_HANDLED;
+ }
+ v=SPC_INTS;
+ if (v) { x68k_spc_ints|=v; SPC_INTS=v; empty=0; return IRQ_HANDLED; }
+ if (++empty>=1000) {
+  local_irq_disable();
+  puts_serial("\nX680x0: SPC interrupt with INTS=0 repeated; halting.\n");
+  for (;;) asm volatile("stop #0x2700");
+ }
+ return IRQ_HANDLED;
+}
+static int __init spc_interrupt_init(void)
+{
+ return request_irq(SPC_IRQ,spc_interrupt,0,"spc",NULL);
+}
+arch_initcall(spc_interrupt_init);
 static u32 ticks;
 static u64 read_clock(struct clocksource *cs) { return ticks; }
 static struct clocksource clock={ .name="mfp-c", .rating=100, .read=read_clock,
