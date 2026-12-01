@@ -3,17 +3,19 @@
 X68000 Compact XVI REDZONE 相当の **MC68000 / MMU なし / 12 MB** で、
 Linux 7.3.4 と BusyBox を動かす実験的な移植。
 
-現在は **XEiJ で BusyBox のシリアルシェルが動作**。
-`uname`、procfs、CPU・RAM 情報、RAM 上のファイル読み書きを確認済み。
-FD 2 枚と LOADLIN.X からも起動。512 バイトセクターの SCSI ID 0 のみからも起動。媒体込みの初回計測は下記。
-実機動作は未確認。
+XEiJ と実機の Compact XVI (24 MHz、本体 RAM 2 MB + 増設 RAM 10 MB、BlueSCSI v2) で、BusyBox のシェルまで起動する。
 
-このブランチではテキストVRAMのfbconと標準キーボードを追加。
+- 起動経路: FD 2 枚または SCSI ID 0 から Human68k と LOADLINU.X で起動する。Human68k を使わずに SCSI ID 0 のブートセクタから起動する経路もある ([独立IPL](docs/standalone-boot.md))。実機ではどちらの SCSI の経路も確認した。FD からの起動は XEiJ だけで確かめている。FD 版には ext2 と `/data` が入らない。
+- SCSI: 内蔵の MB89352 を CPU の転送 (PIO) で使うドライバーがある。手順を SCSI ROM (XEiJ 同梱の `misc/scsi16.s`) に合わせ、実機 XVI でも読み書きできる。
+- 保存: ラベル `pro68k-data` の ext2 のディスク (既定では SCSI ID 4) を `/data` に mount する ([データディスク](docs/data-disk.md))。実機 XVI で書いたファイルが、電源を入れ直した後も読めることを確かめた。
+- 前面の電源スイッチを切ると、シャットダウンしてから電源が切れる。`reboot` は IPL ROM から起動し直す。
+
+画面はテキスト VRAM の fbcon と標準キーボードを使う。
 640×480を初期値とし、Opt.1＋テンキーの`+`／`-`で8×8・8×16・16×32の
 フォントを切り替える。Opt.1＋F1〜F3でtty1〜tty3へ切り替え。
 各VTとシリアルには独立したシェルを起動する。1024×848インターレースも選択可能。
 操作・設定・検証範囲は [ローカルコンソール](docs/local-console.md) を参照。
-前面の電源スイッチを切ると、シャットダウンしてから電源が切れる。シェルの `poweroff` は、電源スイッチが ON のままなら電源を切れないので、その旨を表示する (#86)。
+シェルの `poweroff` は、電源スイッチが ON のままなら電源を切れないので、その旨を表示する (#86)。
 
 ## 構成
 
@@ -22,7 +24,7 @@ FD 2 枚と LOADLIN.X からも起動。512 バイトセクターの SCSI ID 0 �
 - MFP タイマー C: 割り込みは 100 Hz。カーネルの HZ は 50 で、2 回に 1 回だけタイマー処理を行う ([理由](docs/timer-tick.md))。
 - RAM: `0x000000–0xbfffff`、カーネルは `0x100000` に配置。
 - BusyBox と uClibc-ng は 68000 / noMMU / bFLT 用にビルド。
-- 最初の rootfs はカーネル内蔵 initramfs。Linux の SCSI / FS は後続段階。
+- rootfs はカーネル内蔵 initramfs。永続的な保存は SCSI 上の ext2 (`/data`)。
 
 ## Debian Ports（段階検証中）
 
@@ -73,17 +75,17 @@ XEiJ の受信 FIFO の制約を避ける試験では、150 ms の文字間隔�
 SCC は 5 MHz / (32 × (時定数 + 2))。時定数 0 で 78125 bps となる。
 作者の別の (非公開の) X68000 用リポジトリにある、実機 XVI のシリアル設定を参照した。
 `CONFIG_X68000_BAUD` でブート時の速度を選ぶ。`stty` による速度変更は未実装。
-起動失敗時の `!` は独自の致命例外マーカー。成功の印ではない。
+起動失敗時の `!` は独自の致命例外マーカーで、成功を表すものではない。
 
 ## 想定する起動媒体
 
-Human68k の `LOADLINU.X` がファイルを RAM にロードしてから Linux に移る。#84 より前の名前は `LOADLIN.X` で、それ以前の検証記録やログにはこの名前が出てくる。
-Linux 移行後に Human68k へ戻る機能はない。再起動はリセットを使用する。
+Human68k の `LOADLINU.X` がファイルを RAM にロードしてから Linux に移る (Human68k を使わない経路は [独立IPL](docs/standalone-boot.md))。#84 より前の名前は `LOADLIN.X` で、それ以前の検証記録やログにはこの名前が出てくる。
+Linux 移行後に Human68k へ戻る機能はない。`reboot` は IPL ROM から起動し直す。
 
 - FD: 1.2 MB × 2 枚に分割した Linux イメージを読み込む。
 - SCSI: ID 0 を小さな Human68k 起動用 HDD にし、ローダーとイメージを置く。
-- ID 1 以降: 将来の Linux 用独立ディスク。既存 HDD のパーティション変更は行わない。
-- ext2 / ext4 は SCSI ドライバー移植後に評価する。
+- ID 1 以降: Linux 用の独立したディスク。68000 版は、ラベル `pro68k-data` の ext2 (ディスク全体) を `/data` に mount する。書き込めるのはカーネルで指定した一つの ID (既定は ID 4) だけで、ID 0 には書かない。既存 HDD のパーティションは変更しない。
+- ext4 は評価していない。
 
 ## 記録
 
@@ -139,9 +141,12 @@ SCSI は XEiJ のフォーマッターで作った **512 バイトセクター**
 イメージは今回の XEiJ では受け付けられない。
 
 ```sh
+# 既定のビルド (ext2 と /data を含む) は FD 2 枚に入らないので、SCSI だけを作る
 python3 scripts/make-media.py --human /path/to/HUMAN302.XDF \
-  --rb-cli /path/to/rb-cli --hdd-template /path/to/scsi-template.hds
+  --rb-cli /path/to/rb-cli --hdd-template /path/to/scsi-template.hds --hdd-only
 ```
+
+FD 版は、`build-userland.sh` と `build-kernel.sh` の両方を `env PRO68K_STORAGE_PROFILE=baseline` で実行してから、`--hdd-only` を付けずに `make-media.py` を実行する。FD 版には ext2 が入らず、`/data` は使えない ([データディスク](docs/data-disk.md) の「ビルドの種類」)。
 
 XEiJ 用 BootAgent の `format /absolute/path/scsi-template.hds 8` コマンドで、
 内蔵フォーマッターから 8 MiB のテンプレートを作成できる。
@@ -157,6 +162,10 @@ XEiJ 用 BootAgent の `format /absolute/path/scsi-template.hds 8` コマンド�
 
 MMU版の68060/75MHz・140MiB構成で、Debian Portsのglibc 2.43-7、dash、mawkが実行できた。動的ローダー、子プロセスとwait、実シリアル入力、RAM上のファイル読み書きを確認。[実行記録](docs/debian/stage1-runtime.md)を参照。署名確認したパッケージpayloadの段階で、maintainer scriptsを実行したminbaseインストールや永続ディスクrootfsの成功とは区別する。
 
+## MMU版のswapファイル
+
+ext2 のルート上の 64 MiB の swap ファイルを使う、選んで使う設定 (`CONFIG_SWAP=y`) がある。XEiJ の 060 (75 MHz、140 MiB) で、ページが swap に追い出されて読み戻されることを確かめた。[記録](docs/swapfile/README.md)を参照。
+
 ## MMU版のSCSI disk-root起動
 
 68060/75MHz・140MiBで、ROM→独立IPL0→initrdなしの通常MMU Linux→ID1 ext2を実root→Debian GNU dashまで起動した。独立再起動のroot上ファイルhash一致、rootのread-only再mountと終了後fsckも確認。[配置・実ログ・実画面](docs/disk-root/README.md)を参照。これは認証済み未configured GNUtools seedで、構成済みminbaseとは区別する。
@@ -171,7 +180,7 @@ MMU版の68060/75MHz・140MiB構成で、Debian Portsのglibc 2.43-7、dash、ma
 
 ## MMU版のSCSI直接起動
 
-68060/75MHz・本体12MiB＋local128MiBでは、ROMから独立IPLと060用stage2を経て、通常のMMU LinuxとDebian stage1 dashをSCSI0だけで起動できる。FD/HFS/Human68kやデバッガーRAM注入を使わず、MMU有効状態と対話コマンドまで確認。[配置・再現手順と実測ログ](docs/mmu-media/README.md)を参照。MMU版の画面・キーボードや永続rootfsはまだ対象外。
+68060/75MHz・本体12MiB＋local128MiBでは、ROMから独立IPLと060用stage2を経て、通常のMMU LinuxとDebian stage1 dashをSCSI0だけで起動できる。FD/HFS/Human68kやデバッガーRAM注入を使わず、MMU有効状態と対話コマンドまで確認。[配置・再現手順と実測ログ](docs/mmu-media/README.md)を参照。MMU版のコンソールはシリアルだけで、テキスト画面とキーボードには対応していない (X の画面は「MMU版の X Window System」の節)。
 
 ## Human68kを使わない直接起動
 

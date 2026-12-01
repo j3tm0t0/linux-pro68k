@@ -79,7 +79,7 @@ RAM注入は使わない。カーネルは#4の空volumeから生成したもの
 [異常系の記録](standalone-runtime-negative.json)と
 [生ログ](../logs/2026-11-16-standalone-bad-checksum.log)を参照。
 SCSIハードウェア障害や他の異常系は未検証。
-FD、MMUあり版、実機は未検証。
+FD と MMUあり版は未検証。実機の Compact XVI (24 MHz、BlueSCSI) では、#93 の検証時の main (7eea176) のカーネルで作り直した媒体で起動を確かめた (#93。記録は `logs/2026-11-standalone-realhw/`)。
 
 
 ## XEiJの正常終了
